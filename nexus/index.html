@@ -45,9 +45,9 @@
 </section>
 
 <section class="grid" aria-label="What I built">
-  <div><h3>Features across the business</h3><p>HR requests, payroll approvals, finance, inventory, sales and customer onboarding, plus 21 print and email templates.</p></div>
-  <div><h3>Tools for the floor</h3><p>Barcode scanning for stock, and clock-in with a selfie and GPS.</p></div>
+  <div><h3>Features across the business</h3><p>HR requests, payroll approvals, finance, inventory, sales and customer onboarding. That includes barcode scanning, clock-in with a selfie and GPS, and 21 print and email templates.</p></div>
   <div><h3>Spreadsheets into a live system</h3><p>I built the kits that moved a client's inventory and customer records from Excel into the database, with checks that the totals matched.</p></div>
+  <div><h3>Working with clients</h3><p>I joined client meetings, took notes and suggested ideas. One client also called me directly for help with the inventory system.</p></div>
 </section>
 
 <article class="study" id="case-billing">
@@ -62,7 +62,7 @@
   <h2>Building a test suite from scratch</h2>
   <h4>The problem</h4><p>HR, finance, inventory and sales all share the same data, so a change in one place can affect another. Checking all of it by hand takes too long to do after every change.</p>
     <h4>What I built</h4><p>Unit tests cover the rules without a database. Integration tests save and load real records. When a test finds a defect, it keeps failing until the defect is fixed, so it is the bug report first and the safety net later. One command runs everything and exports the results to Excel for the team.</p>
-    <h4>What went wrong</h4><p>The report tool itself was dropping rows without saying so. I found it by comparing the report with the raw test run.</p>
+    <h4>Testing the tests</h4><p>At one point everything passed, so I checked the tests themselves. Five of them could never fail. I replaced them, then broke the app on purpose to make sure the new ones caught it.</p>
     <h4>The result</h4><p>3,389 cases, handed over to the team with a guide.</p>
 </article>
 <div class="bar" aria-hidden="true"><span style="flex:2772"></span><span style="flex:617"></span></div>
