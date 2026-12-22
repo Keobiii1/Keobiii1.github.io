@@ -8,47 +8,71 @@
 <meta property="og:title" content="Kirby Gonatice, software developer">
 <meta property="og:description" content="Booking apps, business systems and a few machines. Open a project and try it.">
 <meta property="og:image" content="https://keobiii1.github.io/img/share.png">
-<link rel="icon" href="img/room-boss.png">
-<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="img/icon.svg">
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#eceef2;--ink:#151823;--soft:#545b6e;--card:#fff;--line:#c9cfdb;--red:#c8102e;--hot:#b30d28;--head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
-:root[data-theme=dark]{color-scheme:dark;--bg:#151823;--ink:#eef0f5;--soft:#aab1c4;--card:#212637;--line:#3a4157;--hot:#ff8294}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151823;--ink:#eef0f5;--soft:#aab1c4;--card:#212637;--line:#3a4157;--hot:#ff8294}}
+@property --tint{syntax:"<color>";inherits:true;initial-value:#ffffff00}
+:root{color-scheme:light;--bg:#e7eaf7;--ink:#171625;--soft:#525770;--card:#f7f8fe;--line:#bfc5dc;--faint:#17162514;--wl:.925;--wc:.05;
+ --haven:#ac2666;--scribe:#1b7557;--nexus:#2b5fd9;--office:#7340d0;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
+ --head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
+ --haven:#ff86bb;--scribe:#66d3a6;--nexus:#8fb2ff;--office:#b79bff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
+ --haven:#ff86bb;--scribe:#66d3a6;--nexus:#8fb2ff;--office:#b79bff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:clip}
+/* The faint dots are the commits I haven't made yet */
+body,#projects,.sheet{background-image:radial-gradient(circle,var(--faint) 2.2px,transparent 2.7px);background-size:34px 34px}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:clip}
 h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance;letter-spacing:-.025em}
-h2{font-size:clamp(34px,5.2vw,68px);font-weight:800;line-height:1.02}
+h2{font-size:clamp(32px,4.6vw,60px);font-weight:700;line-height:1.05}
 h3{font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin-bottom:6px}
 h4{font:700 17px/1.4 var(--body);margin:0}
 p{margin:0 0 16px;max-width:66ch}img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--p,var(--ink));outline-offset:3px;border-radius:6px}
 .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55}
-.btn,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:99px;font:700 16px var(--body);text-decoration:none;cursor:pointer;background:var(--b,var(--red));color:var(--c,#fff);transition:background .2s,color .2s}
-.btn:hover{background:var(--ink);color:var(--bg)}
+.btn,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:99px;font:700 16px var(--body);text-decoration:none;cursor:pointer;background:var(--b,var(--p,var(--ink)));color:var(--c,var(--bg));transition:background .2s,color .2s,scale .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn:active,.pill:active,.chip:active{scale:.96}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 .wrap{padding-inline:max(20px,calc((100% - 1360px)/2))}
 section{padding-block:clamp(72px,10vw,150px)}
 /* menu */
-.menu{position:fixed;z-index:10;top:16px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:2px;padding:6px;border-radius:99px;background:#151823;color:#fff;box-shadow:0 0 0 1px #ffffff24}
+.menu{position:fixed;z-index:10;--p:#fff;top:16px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:2px;padding:6px;border-radius:99px;background:#171625;color:#fff;box-shadow:0 0 0 1px #ffffff2b}
 .menu a,.menu button{display:grid;place-items:center;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:inherit;font:600 15px var(--body);text-decoration:none;cursor:pointer}
-.menu a:hover,.menu button:hover{background:#ffffff1f}.menu a.on{background:#fff;color:#151823}
-.menu .mail{background:var(--red)}.menu .mail:hover{background:#fff;color:#151823}
+.menu a:hover,.menu button:hover{background:#ffffff1f}.menu a.on{background:#fff;color:#171625}
 .menu button{width:44px;padding:0}.menu svg{width:20px;height:20px}
-/* opening */
-.top{background:var(--red);color:#fff;min-height:100svh;padding-block:84px 32px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:28px;overflow:clip}
-.stack{position:relative;display:grid;justify-items:center;align-items:end}
-.face{height:min(72svh,760px);aspect-ratio:1000/1150;overflow:hidden;border-radius:28px;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
-.face img{width:100%;height:100%;object-fit:cover}
-.top h1{position:absolute;left:50%;bottom:7%;translate:-50% 0;white-space:nowrap;font-size:min(11.6vw,190px);font-weight:800;line-height:.9;letter-spacing:-.045em;display:flex;gap:.2em}
-.top-foot{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
-.top-foot p{margin:0;max-width:46ch}.row{display:flex;flex-wrap:wrap;gap:10px}
-.top .btn{--b:#fff;--c:#151823}.top .btn+.btn{--b:#151823;--c:#fff}.top .btn:hover{background:#fff;color:var(--red)}
-@supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){.top h1 span{animation:apart linear both;animation-timeline:scroll();animation-range:0 90svh}.top h1 span+span{--to:9vw}.top h1 span{--to:-9vw}.top h1 span+span{--to:9vw}@keyframes apart{to{transform:translateX(var(--to))}}}}
-/* projects */
+/* opening: every dot is a commit */
+.story{position:relative;height:330svh}
+.pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:clip}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.scene{position:absolute;inset:auto 0;z-index:1;opacity:0;visibility:hidden;translate:0 14px;transition:opacity .35s,translate .45s,visibility .35s;pointer-events:none}
+.scene>*{pointer-events:auto}
+[data-stage="0"] .s0,[data-stage="1"] .s1,[data-stage="2"] .s2{opacity:1;visibility:visible;translate:none}
+.s0{bottom:92px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,auto);gap:16px 28px;align-items:end}
+.s0 .me{width:clamp(110px,10vw,150px);aspect-ratio:1/1.12;border-radius:20px;object-fit:cover}
+.s0 h1{font-size:clamp(23px,2.35vw,34px);font-weight:700;line-height:1.18;max-width:21em}
+.s0{grid-template-areas:"me h1 key" "me row key";grid-template-rows:auto auto}.s0 .me{grid-area:me}.s0 h1{grid-area:h1}.s0 .row{grid-area:row}.s0 .key{grid-area:key}.s0 .btn+.btn{--b:transparent;--c:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.s0 .btn+.btn:hover{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.s0 .who{grid-area:h1}.s0 .who p{margin:10px 0 0;color:var(--soft);max-width:36em}
+.key{max-width:25em;margin:0;font-size:15px;line-height:1.5;color:var(--soft)}.key b{display:block;font:700 clamp(40px,4.4vw,62px)/1 var(--head);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.s1,.s2{top:96px}.s1 h2,.s2 h2{font-size:clamp(28px,3.6vw,48px)}.s1 p,.s2 p{margin:10px 0 0;color:var(--soft);max-width:56ch;font-size:16px;line-height:1.5}
+.steps-nav{position:absolute;z-index:2;left:50%;bottom:24px;translate:-50% 0;display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--card)}
+.steps-nav button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:inherit;font:600 15px var(--body);cursor:pointer}
+.steps-nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tip{position:absolute;z-index:3;left:0;top:0;pointer-events:none;white-space:nowrap;padding:9px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font:600 15px/1.3 var(--body);opacity:0;transition:opacity .15s}#tip.on{opacity:1}
+#bars{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s}[data-stage="1"] #bars{opacity:1;visibility:visible;transition-delay:.35s}
+#bars li{position:absolute;left:0;top:0;font:700 17px/1.3 var(--head);white-space:nowrap}#bars b{margin-left:10px;color:var(--soft);font:600 16px var(--body)}
+#nodes{position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;transition:opacity .3s}[data-stage="2"] #nodes{opacity:1;visibility:visible;transition-delay:.45s}
+.node{position:absolute;display:block;text-align:center;text-decoration:none;border-radius:20px;padding-top:calc(var(--d) + 10px);font:700 15px/1.2 var(--head)}
+.node small{white-space:nowrap;display:block;margin-top:3px;font:600 14px/1.3 var(--body);color:var(--soft)}.node:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--p)}
+.node.hollow::before{content:"";position:absolute;left:50%;top:0;width:var(--d);height:var(--d);translate:-50% 0;border:2.5px solid var(--p);border-radius:50%}.node.hollow:hover::before{background:var(--p)}
+html:not(.js) .story{height:auto}html:not(.js) .pin{position:static;height:auto;min-height:0;padding-top:90px}html:not(.js) .s0{position:static;opacity:1;visibility:visible}html:not(.js) :is(#field,#bars,.s1,.s2,.steps-nav){display:none}
+/* projects: the page has no colour of its own, it borrows the one you are looking at */
+#projects{--p:var(--ink);--tint:var(--bg);background-color:var(--tint);transition:--tint .6s ease-out}
+.tile{--p:var(--c1)}
 .work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(32px,4vw,56px)}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:99px;background:none;color:inherit;font:600 15px var(--body);cursor:pointer}
@@ -57,66 +81,71 @@ section{padding-block:clamp(72px,10vw,150px)}
 .tile{grid-column:span var(--w,4);text-decoration:none;display:flex;flex-direction:column}
 .tile .pic{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:var(--ar,4/3);background:var(--t,#212637)}
 .tile .pic>img,.tile .pic>canvas{width:100%;height:100%;object-fit:cover;display:block;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
-.tile .pic>canvas{image-rendering:pixelated}html:not(.play) .tile canvas{display:none}.play .tile canvas+img{display:none}
+.tile .pic>canvas{image-rendering:pixelated}html:not(.play) .tile .pic>canvas{display:none}.play .tile canvas+img{display:none}
 .tile:hover .pic>img,.tile:hover .pic>canvas{scale:1.04}
 .tile h3{margin:16px 0 2px;font-size:clamp(20px,1.7vw,25px)}.tile p{margin:0;color:var(--soft);font-size:16px;line-height:1.5}
-.tile:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.tile:hover h3{color:var(--p);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .lead-tile{grid-row:span 2}.lead-tile .pic{flex:1;aspect-ratio:auto;min-height:420px}
 .lead-tile .pic .a{position:absolute;left:7%;top:9%;width:74%;height:auto;border-radius:14px}.lead-tile .pic .b{position:absolute;right:6%;top:22%;width:25%;height:auto;border-radius:20px;box-shadow:0 0 0 5px #451330;transition:translate .6s cubic-bezier(.2,.7,.2,1)}
 .lead-tile:hover .pic .a{scale:1}.lead-tile:hover .pic .b{translate:0 -5%;scale:1}
 .grid.few .tile{grid-column:span 4;grid-row:auto}.grid.few .pic{aspect-ratio:4/3;min-height:0;flex:none}
-.art{position:absolute;inset:0;padding:clamp(18px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;font:700 16px var(--body)}
-.art b{font:800 clamp(56px,6.6vw,104px)/.9 var(--head);letter-spacing:-.06em}
-.art ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.art li{display:flex;justify-content:space-between;gap:8px;background:#fff;color:#151823;padding:9px 14px;border-radius:12px;font-size:15px}
-.art li span{color:#8a4b00}.tile:hover .art li span{color:#0f6b36}.art li span::after{content:"On this phone"}.tile:hover .art li span::after{content:"On the server"}
-.art .sig::before{content:"No signal"}.tile:hover .art .sig::before{content:"Signal is back"}
-.sign{position:absolute;inset:0;width:100%;height:100%}.sign path{fill:none;stroke:#1733a6;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
-@media(prefers-reduced-motion:no-preference){.tile:hover .sign path{animation:sign 1.3s ease-in-out}@keyframes sign{from{stroke-dashoffset:1}}}
+.art{position:absolute;inset:0;padding:clamp(16px,1.6vw,24px);display:flex;flex-direction:column;gap:10px;color:#fff;font:600 16px/1.3 var(--body)}
+.art canvas{flex:1;min-height:0;width:100%;display:block}.art b{font:700 clamp(38px,3.8vw,56px)/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.play .tile .art canvas{display:block}
+.sign{position:absolute;inset:0;width:100%;height:100%}.sign path{fill:none;stroke:#1733a6;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}.js .sign:not(.in) path:first-child{stroke-dashoffset:1}
+@media(prefers-reduced-motion:no-preference){.sign.in path:first-child,.tile:hover .sign path:first-child{animation:sign 1.6s ease-in-out}.tile:hover .sign.in path:first-child{animation-name:sign2}@keyframes sign2{from{stroke-dashoffset:1}}@keyframes sign{from{stroke-dashoffset:1}}}
 .three{position:absolute;inset:0;display:flex;justify-content:center;gap:4%;padding:8% 8% 0}.three img{width:29%;height:auto;border-radius:12px;align-self:start}.three img:nth-child(2){margin-top:9%}
-.cursor{position:fixed;z-index:9;left:0;top:0;pointer-events:none;padding:12px 20px;border-radius:99px;background:var(--red);color:#fff;font:700 15px var(--body);opacity:0;transition:opacity .15s}
+.cursor{position:fixed;z-index:9;left:0;top:0;pointer-events:none;padding:12px 20px;border-radius:99px;background:var(--p,var(--ink));color:var(--bg);font:700 15px var(--body);opacity:0;transition:opacity .15s}
 .cursor.on{opacity:1}
 .none{grid-column:1/-1}
 /* booking demo */
-.try{background:var(--card)}
+.try{--p:var(--haven)}
 .clash{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:clamp(16px,2.4vw,36px);align-items:center}
 .clash h2{margin-bottom:18px}.clash-say{padding-right:clamp(0px,3vw,48px)}.tiny{font-size:15px;color:var(--soft);margin:18px 0 0}#clash-say{font-weight:700;min-height:5em}
-.phone{align-self:stretch;background:var(--bg);border:8px solid #151823;outline:1px solid var(--line);border-radius:36px;padding:26px 16px 18px;min-height:460px;display:flex;flex-direction:column;gap:10px}
-.phone b{font:700 19px var(--head)}.phone button{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:600 16px var(--body);cursor:pointer}
-.phone button:hover:enabled{border-color:var(--ink)}.phone button[aria-pressed=true]{border:2.5px solid var(--hot)}
+.phone{align-self:stretch;background:var(--card);border:8px solid light-dark(#171625,#3b404d);border-radius:36px;padding:26px 16px 18px;min-height:460px;display:flex;flex-direction:column;gap:10px}
+.phone b{font:700 19px var(--head)}.phone button{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:inherit;font:600 16px var(--body);cursor:pointer}
+.phone button:hover:enabled{border-color:var(--ink)}.phone button[aria-pressed=true]{border:2.5px solid var(--p)}
 .phone button:disabled{cursor:default;text-decoration:line-through;color:var(--soft);background:none}
-.phone .send{margin-top:auto;background:var(--red);border-color:var(--red);color:#fff;font-weight:700}.phone .send:disabled{text-decoration:none;border-color:var(--line)}
-.phone p{margin:0;font-size:15px;line-height:1.4;min-height:4.2em}.phone p.bad{color:var(--hot);font-weight:700}.phone p.ok{color:light-dark(#0f6b36,#7fe0a3);font-weight:700}
+.phone .send{margin-top:auto;background:var(--p);border-color:var(--p);color:var(--bg);font-weight:700}.phone .send:disabled{background:none;color:var(--soft);text-decoration:none;border-color:var(--line)}
+.phone p{margin:0;font-size:15px;line-height:1.4;min-height:4.2em}.phone p.bad{color:light-dark(#b3261e,#ff9185);font-weight:700}.phone p.ok{color:light-dark(#0f6b36,#7fe0a3);font-weight:700}
 /* experience */
 .exp-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;margin-bottom:56px;align-items:end}.exp-intro p{margin:0}
 .job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr) auto;gap:12px 32px;align-items:center;padding:34px 0;border-top:2px solid var(--ink);text-decoration:none}
 .job:last-of-type{border-bottom:2px solid var(--ink)}.job h3{font-size:clamp(34px,4.4vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:0;transition:translate .3s ease-out}
-.job p{margin:0}.job .pill{--b:var(--ink);--c:var(--bg)}.job:hover h3{translate:14px 0;color:var(--hot)}.job:hover .pill{background:var(--red);color:#fff}
+.job p{margin:0}.job .pill{--b:var(--ink);--c:var(--bg)}.job:hover h3{translate:14px 0;color:var(--p)}.job:hover .pill{background:var(--p);color:var(--bg)}
 /* office */
-.walk{background:#151823;color:#eef0f5;--hot:#ff8294}
+.walk{background:#171625;color:#f1f2f5;--p:#f1f2f5}
+:root[data-theme=dark] .walk{background:var(--card)}
 .walk-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,5vw,80px);align-items:center}
 .walk-in h2{margin-bottom:18px}
 .stage{display:none;flex-direction:column;border-radius:24px;overflow:hidden;background:#0d0f17}.play .stage{display:flex}.play .still{display:none}.still{border-radius:24px}
 #world{display:block;width:100%;aspect-ratio:5/4;cursor:pointer;touch-action:pan-y;outline-offset:-4px}
 .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;min-height:96px;padding:14px 20px;background:#fff;color:#151823}
-.card h3{margin:0;font-size:21px}.card p{margin:0;font-size:16px;line-height:1.45}.card .btn:hover{background:#151823;color:#fff}
+.card h3{margin:0;font-size:21px}.card p{margin:0;font-size:16px;line-height:1.45}.card .btn{--b:#171625;--c:#fff}.card .btn:hover{background:#7340d0;color:#fff}
 .tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 20px;padding:4px 20px;font-size:15px}
 .tools button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 15px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(32px,6vw,100px)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;gap:40px clamp(32px,6vw,100px)}
 .tools-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.flip{display:block;width:100%;max-width:520px;aspect-ratio:1/1.1;padding:0;border:0;background:none;color:inherit;cursor:pointer;perspective:1400px;border-radius:28px}
+.flip span{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.35,.5,1)}.flip[aria-pressed=true] span{transform:rotateY(180deg)}
+.flip :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:28px;backface-visibility:hidden}.flip canvas{image-rendering:pixelated;transform:rotateY(180deg);background:#6b1626}
+.flip-say{margin:14px 0 0;font-weight:600}
+.about h2{margin-bottom:22px}
 /* contact */
-.contact{background:var(--red);color:#fff;padding-bottom:120px}
-.contact h2{margin-bottom:36px;max-width:16ch}
-.address{display:inline-block;font:800 clamp(21px,5.6vw,84px)/1.1 var(--head);letter-spacing:-.05em;text-decoration-thickness:.06em;text-underline-offset:.14em}
-.address:hover{text-decoration:none}.contact .row{margin-top:36px}.contact .btn{--b:#fff;--c:#151823}.contact .btn:hover{background:#151823;color:#fff}.contact :focus-visible,.top :focus-visible{outline-color:#fff}
+.contact{--p:var(--office);background:var(--card);background:light-dark(oklch(from var(--p) .885 .07 h),oklch(from var(--p) .3 .075 h));padding-bottom:120px}
+.contact h2{margin-bottom:32px;max-width:18ch}
+.address{display:inline-block;font:700 clamp(21px,5.4vw,80px)/1.1 var(--head);letter-spacing:-.045em;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.address:hover{text-decoration:none}.contact .row{margin-top:36px}.wink{margin:44px 0 0;font-weight:600}.contact .btn+.btn{--b:transparent;--c:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.contact .btn+.btn:hover{background:var(--ink);color:var(--bg)}
 /* project sheet */
-.sheet{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
-.sheet::backdrop{background:var(--bg)}html:has(.sheet[open]){overflow:hidden}
-.sheet-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:14px max(20px,calc((100% - 1160px)/2));background:var(--bg)}
+.sheet{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;--wash:oklch(from var(--p) var(--wl) var(--wc) h);background-color:color-mix(in oklab,var(--p) 11%,var(--bg));background-color:var(--wash);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+.sheet::backdrop{background:none}html:has(.sheet[open]){overflow:hidden}
+.sheet-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:14px max(20px,calc((100% - 1160px)/2));background:var(--wash,var(--bg))}
 .sheet-bar .pill{--b:var(--ink);--c:var(--bg);white-space:nowrap}.sheet-bar a.pill{--b:transparent;--c:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden;text-overflow:ellipsis;display:block;line-height:48px}
-.sheet-bar .pill:hover{background:var(--red);color:#fff}
+.sheet-bar .pill:hover{background:var(--p);color:var(--bg)}
 .sheet-in{padding:clamp(28px,5vw,72px) max(20px,calc((100% - 1160px)/2)) 110px}
-.sheet header{margin-bottom:30px}.sheet header h2{font-size:clamp(38px,6.4vw,88px);overflow-wrap:break-word}.sheet .role{margin:16px 0 0;font-weight:700;color:var(--hot)}
+.sheet header{margin-bottom:30px}.sheet header h2{font-size:clamp(38px,6.4vw,88px);overflow-wrap:break-word}.sheet .role{margin:16px 0 0;font-weight:700;color:var(--p)}
+.commits{margin:26px 0 0}.commits canvas{display:block;width:100%;height:74px}.commits p{margin:10px 0 0;font-size:15px;color:var(--soft)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:start}
 .sheet .btn{margin:4px 8px 4px 0}.stack-line{color:var(--soft);font-size:15px;margin-top:24px}
 figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
@@ -129,14 +158,14 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 .case summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;list-style:none;font:700 19px/1.35 var(--head);letter-spacing:-.01em}
 .case summary::-webkit-details-marker{display:none}
 .case summary::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat;transition:background-size .2s}
-.case[open] summary::after{background-size:100% 3px,3px 0}.case summary:hover{color:var(--hot)}
+.case[open] summary::after{background-size:100% 3px,3px 0}.case summary:hover{color:var(--p)}
 .case::details-content{height:0;overflow:clip;transition:height .3s ease-out,content-visibility .3s allow-discrete}.case[open]::details-content{height:auto}
 .file{padding:0 24px 18px}.file h4{margin:14px 0 2px}.file p{margin-bottom:8px}
 @container(min-width:640px){.file{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:0 28px}.file p{margin:14px 0 8px}}
 .paper{background:#fff;color:#14213d;border-radius:18px;padding:24px;font-size:15px}.paper h3{border-bottom:2px solid;padding-bottom:10px;margin:0}.paper dl{display:grid;grid-template-columns:1fr 1fr;margin:0}.paper dl div{border-bottom:1px solid #c9cfdb;padding:8px 0}.paper dt{font-size:14px;color:#4c5a78}.paper dd{margin:0;font-weight:600}
 #pad{display:block;width:100%;height:170px;background:#eef3ff;border-radius:12px;touch-action:none;cursor:crosshair;margin:6px 0 14px}
 .banner{width:100%;height:clamp(170px,30vw,340px);object-fit:cover;border-radius:22px;margin-bottom:44px}.film{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}.steps li{counter-increment:s;border-top:3px solid var(--hot);padding-top:12px;line-height:1.45;font-size:16px}.steps li::before{content:counter(s);display:block;font:800 34px/1.1 var(--head)}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}.steps li{counter-increment:s;border-top:3px solid var(--p);padding-top:12px;line-height:1.45;font-size:16px}.steps li::before{content:counter(s);display:block;font:800 34px/1.1 var(--head)}
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.phones img{border-radius:14px}
 .zoomable{cursor:zoom-in}
 #viewer{border:0;border-radius:16px;padding:0;background:#151823;max-width:min(96vw,1280px);max-height:94svh;overflow:auto;overscroll-behavior:contain}#viewer::backdrop{background:#0d0f17e6}#viewer img{width:auto;max-width:none}#viewer .fit{max-width:100%}
@@ -151,8 +180,6 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 @media(max-width:640px){
  html{scroll-padding-top:20px}
  .menu{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}.menu a{padding:0 12px}.menu .mail{display:none}
- .top{padding-block:16px 96px;gap:22px}.stack{align-items:start}.face{width:100%;height:auto;aspect-ratio:1/1.12;border-radius:24px}.top h1{left:0;translate:none;bottom:-3%;flex-direction:column;gap:0;font-size:19vw;padding-left:12px}
- .top h1 span{animation:none!important}.top-foot{padding-top:12px}
  .tile,.grid.few .tile{grid-column:1/-1!important}.tile .pic{aspect-ratio:4/3}
  .two,.facts,.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:240px}
  .clash{gap:16px 10px}.phone{padding:20px 9px 12px;border-width:6px;border-radius:28px;min-height:400px}.phone button{font-size:15px;padding:0 2px}
@@ -160,8 +187,15 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding:20px}.phones img{flex:none;width:64%;scroll-snap-align:start}
  .sheet-bar a.pill{padding:0 18px}
 }
-@media(max-height:500px) and (min-width:641px){.face{height:92svh}#world{aspect-ratio:auto;height:calc(100svh - 130px)}.walk-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:500px) and (min-width:641px){.pin{min-height:0}.s0{bottom:76px!important;gap:10px 16px!important;grid-template-areas:"h1 row"!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center}.s0 h1{font-size:20px}.s0 :is(.me,.btn+.btn,.who p),.s0 .key,.s1 p,.s2>*{display:none}.s1{top:78px}.s1 h2{display:none}.steps-nav{bottom:12px}.node{font-size:14px}#bars li{font-size:14px}#world{aspect-ratio:auto;height:calc(100svh - 130px)}.walk-in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){.menu a{padding:0 9px;font-size:14px}.menu button{width:36px}}
+@media(max-width:1100px) and (min-width:761px){.s0{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me h1" "me row" "key key"}.s0 .key{max-width:none}.s0 .key b{display:inline;font-size:30px;margin-right:8px}}
+@media(max-width:760px){
+ .s0{bottom:152px;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me h1" "key key" "row row";gap:14px 16px}.s0 .me{width:92px;border-radius:16px;align-self:start}.s0 h1{font-size:22px}.s0 .key{max-width:none}.s0 .key b{display:inline;font-size:26px;margin-right:6px}
+ .s1,.s2{top:24px}.s1 p,.s2 p{font-size:15px;margin-top:6px}#bars li{font-size:15px}.steps-nav{bottom:86px}.steps-nav button{padding:0 15px}.node{font-size:14px}.pin{min-height:560px}
+}
+@media(max-width:760px) and (max-height:740px){.s2 p,.s0 .who p{display:none}.s0 .me,.s0 .btn+.btn{display:none}.s0{grid-template-areas:"h1 h1" "key key" "row row"}}
+@media(max-width:360px){.steps-nav button{padding:0 12px}.node{font-size:13px}.s2 h2,.s1 h2{font-size:25px}}
 @view-transition{navigation:auto}
 ::view-transition-group(shot){animation-duration:.4s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
@@ -175,16 +209,21 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   <button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </nav>
 
-<header class="top wrap" id="top">
-  <div class="stack">
-    <div class="face" id="face"><img src="img/kirby.webp" width="1000" height="1150" alt="Portrait of Kirby in a gray suit and maroon tie." fetchpriority="high"></div>
-    <h1><span>Kirby</span> <span>Gonatice</span></h1>
-  </div>
-  <div class="top-foot">
-    <p class="lead">I'm a junior software developer in Quezon City, Philippines. I build booking apps, business systems and the occasional machine that eats plastic bottles.</p>
+<header class="story" id="story" data-stage="0"><div class="pin" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="scene s0 wrap">
+    <img class="me" src="img/kirby.webp" width="1000" height="1150" alt="Portrait of Kirby in a gray suit and maroon tie.">
+    <div class="who"><h1>I'm Kirby Gonatice, a junior software developer in Quezon City, Philippines.</h1><p>I build booking apps, business systems and one machine that eats plastic bottles. I also fix bugs, including the ones I made.</p></div>
     <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+    <p class="key"><b id="count" data-total>732</b>Each dot is a commit I made, in its project's color. AI agents helped write many of the newer ones.</p>
   </div>
-</header>
+  <div class="scene s1 wrap"><h2>What I build with</h2><p>Sorted by each project's main language. My day job is C# too, but that code belongs to the company, so it isn't counted.</p></div>
+  <ul id="bars" aria-label="Commits by language"></ul>
+  <div class="scene s2 wrap"><h2>What the dots became</h2><p>Pick a project to open it. Scribe and Nexus are company code, so their circles stay empty. The faint dots behind everything are commits I haven't made yet.</p></div>
+  <nav id="nodes" aria-label="Projects by number of commits"></nav>
+  <div class="steps-nav" role="group" aria-label="Arrange the dots"><button type="button" data-stage="0" aria-pressed="true">Name</button><button type="button" data-stage="1" aria-pressed="false">Tools</button><button type="button" data-stage="2" aria-pressed="false">Projects</button></div>
+  <div id="tip" aria-hidden="true"></div>
+</div></header>
 
 <main>
 <section class="wrap" id="projects">
@@ -193,18 +232,18 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
       <button class="chip" type="button" data-f="" aria-pressed="true">All</button><button class="chip" type="button" data-f="work" aria-pressed="false">Work</button><button class="chip" type="button" data-f="personal" aria-pressed="false">Personal</button><button class="chip" type="button" data-f="school" aria-pressed="false">School</button><button class="chip" type="button" id="made" aria-pressed="true" hidden></button>
     </div></div>
   <div class="grid" id="grid">
-    <a class="tile lead-tile" href="#haven" data-tags="personal,C#,Blazor,PostgreSQL,Playwright" style="--w:8;--t:#f3bcd6"><div class="pic"><img class="a" src="img/haven-admin.webp" width="1180" height="1073" alt=""><img class="b" src="img/haven-book.webp" width="640" height="1386" alt=""></div><h3>Haven Claws</h3><p>A live booking app for a nail studio, from first commit to launch in 46 days.</p></a>
-    <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--t:#1f5c4d;--ar:3/2"><div class="pic"><div class="art"><span class="sig"></span><ul><li>Visit 1 <span></span></li><li>Visit 2 <span></span></li></ul></div></div><h3>Scribe</h3><p>A healthcare app that saves patient visits with no signal.</p></a>
-    <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--t:#2c4fae;--ar:3/2"><div class="pic"><div class="art"><b>3,389</b>automated tests</div></div><h3>Nexus</h3><p>HR, finance, inventory and sales in one business system.</p></a>
-    <a class="tile" href="#office" data-tags="personal,C#,Blazor,JavaScript" style="--w:5;--ar:5/4"><div class="pic"><canvas data-room="about" data-view="146,160,174,126"></canvas><img src="img/room-boss.png" width="324" height="234" alt=""></div><h3>Keobi's Office and my-brain</h3><p>A pixel office that shows what my AI agents are doing.</p></a>
-    <a class="tile" href="#elsewhere" data-tags="personal" style="--w:7;--ar:7/3.92"><div class="pic"><img src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt=""></div><h3>The Elsewhere</h3><p>A channel of strange short stories, built like a software project.</p></a>
-    <a class="tile" href="#cis" data-tags="personal,C#,Blazor,SQL Server" style="--t:#dfe7fb"><div class="pic"><svg class="sign" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" d="M92 92c-4 38-10 82-16 122M150 88c-24 30-50 48-72 58 26 10 48 36 74 62 14 12 22-6 30-22 6-12 12-20 14-10 2 14-4 30 6 28 12-4 16-34 24-34 6 2-2 14 6 14 10 0 14-16 22-14 6 4-4 26 6 26 16-2 24-60 28-96 0 40-8 92 2 94 12 2 20-32 14-38-8-6-14 4-12 14 6 16 34 2 44-22-6 26-4 40 6 36 12-6 20-20 26-36-2 40-10 78-26 84-16 4-14-20 10-34"/><path d="M60 246h280" style="stroke:#14213d;stroke-width:2"/></svg></div><h3>Bank CIS form</h3><p>A long paper form turned into guided registration.</p></a>
-    <a class="tile" href="#bottle2print" data-tags="school,PHP,Arduino"><div class="pic"><img src="img/bottle2print.webp" width="714" height="835" loading="lazy" alt=""></div><h3>Bottle2Print</h3><p>Trade empty bottles for printed pages.</p></a>
-    <a class="tile" href="#jof" data-tags="school,PHP,JavaScript"><div class="pic"><img src="img/jof-booking.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>Jack of Fades</h3><p>Bookings for a barbershop with several barbers.</p></a>
-    <a class="tile" href="#tictactoe" data-tags="school,JavaScript" style="--w:3"><div class="pic"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt=""></div><h3>Under the Sea TicTacToe</h3><p>Play it here, if you can beat Expert.</p></a>
-    <a class="tile" href="#notibin" data-tags="school" style="--w:3"><div class="pic"><img src="img/notibin.webp" width="560" height="420" loading="lazy" alt=""></div><h3>NotiBin</h3><p>A trash bin that tells you when it's filling up.</p></a>
-    <a class="tile" href="#lab" data-tags="school,Java" style="--w:3;--t:#27408b"><div class="pic"><div class="three"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt=""></div></div><h3>Lab reservation app</h3><p>Four computer labs on one live schedule.</p></a>
-    <a class="tile" href="#websites" data-tags="school,PHP,JavaScript" style="--w:3"><div class="pic"><img src="img/web-home.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>My first websites</h3><p>Where I started, "Keobi the Great" included.</p></a>
+    <a class="tile lead-tile" href="#haven" data-tags="personal,C#,Blazor,PostgreSQL,Playwright" style="--c1:var(--haven);--w:8;--t:#f3bcd6"><div class="pic"><img class="a" src="img/haven-admin.webp" width="1180" height="1073" alt=""><img class="b" src="img/haven-book.webp" width="640" height="1386" alt=""></div><h3>Haven Claws</h3><p>A live booking app for a nail studio, built in 46 days. Yes, I can explain Gel-X now.</p></a>
+    <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--scribe);--t:#1f5c4d;--ar:3/2"><div class="pic"><div class="art"><canvas id="sync" aria-hidden="true"></canvas><span id="sync-say">No signal. Saved on the phone.</span></div></div><h3>Scribe</h3><p>A healthcare app that saves patient visits with no signal.</p></a>
+    <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--nexus);--t:#2c4fae;--ar:3/2"><div class="pic"><div class="art"><canvas id="tests" aria-hidden="true"></canvas><span><b id="tests-n">3,389</b> tests, one dot each</span></div></div><h3>Nexus</h3><p>HR, finance, inventory and sales in one business system.</p></a>
+    <a class="tile" href="#office" data-tags="personal,C#,Blazor,JavaScript" style="--c1:var(--office);--w:5;--ar:5/4"><div class="pic"><canvas data-room="about" data-view="146,160,174,126"></canvas><img src="img/room-boss.png" width="324" height="234" alt=""></div><h3>Keobi's Office and my-brain</h3><p>A pixel office that shows what my AI agents are doing. I'm the one with the crown.</p></a>
+    <a class="tile" href="#elsewhere" data-tags="personal" style="--c1:var(--elsewhere);--w:7;--ar:7/3.92"><div class="pic"><img src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt=""></div><h3>The Elsewhere</h3><p>A channel of strange short stories, built like a software project.</p></a>
+    <a class="tile" href="#cis" data-tags="personal,C#,Blazor,SQL Server" style="--c1:var(--cis);--t:#dfe7fb"><div class="pic"><svg class="sign" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" d="M92 92c-4 38-10 82-16 122M150 88c-24 30-50 48-72 58 26 10 48 36 74 62 14 12 22-6 30-22 6-12 12-20 14-10 2 14-4 30 6 28 12-4 16-34 24-34 6 2-2 14 6 14 10 0 14-16 22-14 6 4-4 26 6 26 16-2 24-60 28-96 0 40-8 92 2 94 12 2 20-32 14-38-8-6-14 4-12 14 6 16 34 2 44-22-6 26-4 40 6 36 12-6 20-20 26-36-2 40-10 78-26 84-16 4-14-20 10-34"/><path d="M60 246h280" style="stroke:#14213d;stroke-width:2"/></svg></div><h3>Bank CIS form</h3><p>A long paper form, minus the paper. Your pen can retire.</p></a>
+    <a class="tile" href="#bottle2print" data-tags="school,PHP,Arduino" style="--c1:var(--bottle2print)"><div class="pic"><img src="img/bottle2print.webp" width="714" height="835" loading="lazy" alt=""></div><h3>Bottle2Print</h3><p>Feed it a plastic bottle, get printed pages.</p></a>
+    <a class="tile" href="#jof" data-tags="school,PHP,JavaScript" style="--c1:var(--jof)"><div class="pic"><img src="img/jof-booking.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>Jack of Fades</h3><p>Barbershop bookings, so nobody fights over a chair.</p></a>
+    <a class="tile" href="#tictactoe" data-tags="school,JavaScript" style="--c1:var(--tictactoe);--w:3"><div class="pic"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt=""></div><h3>Under the Sea TicTacToe</h3><p>Play it here, if you can beat Expert.</p></a>
+    <a class="tile" href="#notibin" data-tags="school" style="--c1:var(--notibin);--w:3"><div class="pic"><img src="img/notibin.webp" width="560" height="420" loading="lazy" alt=""></div><h3>NotiBin</h3><p>A trash bin that tells you when it's had enough.</p></a>
+    <a class="tile" href="#lab" data-tags="school,Java" style="--c1:var(--lab);--w:3;--t:#27408b"><div class="pic"><div class="three"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt=""></div></div><h3>Lab reservation app</h3><p>Four computer labs, one schedule, fewer arguments.</p></a>
+    <a class="tile" href="#websites" data-tags="school,PHP,JavaScript" style="--c1:var(--websites);--w:3"><div class="pic"><img src="img/web-home.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>My first websites</h3><p>Yes, one says "Keobi the Great". I stand by it.</p></a>
   </div>
 </section>
 
@@ -214,7 +253,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
       <p>Pick Saturday 1:00 PM on both phones, then press Send on each. Only one can have it.</p>
       <p id="clash-say" role="status">Both phones loaded the same free times.</p>
       <button class="btn" type="button" id="clash-reset">Start again</button>
-      <p class="tiny">A small replica I made for this page. The clients are made up and nothing is sent.</p></div>
+      <p class="tiny">A small replica I made for this page. The clients are made up, so no real friendships are at risk. Nothing is sent.</p></div>
     <div class="phone" data-who="Client A"></div>
     <div class="phone" data-who="Client B"></div>
   </div>
@@ -222,8 +261,8 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 
 <section class="wrap" id="work">
   <div class="exp-intro"><h2>Experience</h2><p class="lead">I'm a Junior Software Developer at <a href="https://erpcodex.com/">Codex Business Solutions</a>. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation.</p></div>
-  <a class="job" id="scribe" href="scribe/index.html"><p class="when">September 2026 to now</p><h3>Scribe</h3><p class="what">A mobile web app for recording patient visits, even with no connection. I work on visit forms, clock-in with GPS and signatures, and the sync.</p><span class="pill">Try the demo</span></a>
-  <a class="job" id="nexus" href="nexus/index.html"><p class="when">February to September 2026</p><h3>Nexus</h3><p class="what">The company's flagship business system. I built features across HR, finance, inventory and sales, and a suite of 3,389 automated tests.</p><span class="pill">Try the demo</span></a>
+  <a class="job" id="scribe" style="--p:var(--scribe)" href="scribe/index.html"><p class="when">September 2026 to now</p><h3>Scribe</h3><p class="what">A mobile web app for recording patient visits, even with no connection. I work on visit forms, clock-in with GPS and signatures, and the sync.</p><span class="pill">Try the demo</span></a>
+  <a class="job" id="nexus" style="--p:var(--nexus)" href="nexus/index.html"><p class="when">February to September 2026</p><h3>Nexus</h3><p class="what">The company's flagship business system. I built features across HR, finance, inventory and sales, and a suite of 3,389 automated tests.</p><span class="pill">Try the demo</span></a>
   <p class="stack-line">The code belongs to the company and its clients, so there are no screenshots or client names here.</p>
 </section>
 
@@ -239,9 +278,11 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 </div></div></section>
 
 <section class="wrap about" id="about">
-  <h2>I like finding where a bug really started</h2>
+  <div><button class="flip" id="flip" type="button" aria-pressed="false" aria-label="Turn the photo over"><span><img src="img/kirby.webp" width="1000" height="1150" loading="lazy" alt="Kirby smiling, in a gray suit."><canvas data-room="boss" data-view="195,184,38,42"></canvas></span></button>
+    <p class="flip-say" id="flip-say" role="status">My official photo. Tap it for the accurate one.</p></div>
   <div>
-    <p class="lead">I'm Jan Kirby M. Gonatice. I keep tracing until I know whether it's the screen, the API, the database or an outdated legacy script.</p>
+    <h2>I like finding where a bug really started</h2>
+    <p class="lead">I'm Jan Kirby M. Gonatice. I keep tracing until I know whether it's the screen, the API, the database, an outdated legacy script or something I wrote yesterday.</p>
     <p>I graduated from National University Fairview in 2026 with a degree in Information Technology (Mobile and Internet Technology), and I made the Dean's List. C# and .NET are home. I also work in JavaScript, Python, Java, PHP and PowerShell.</p>
     <p>Away from work I tinker with custom Android ROMs, PC hardware and small electronics.</p>
     <h3 style="margin-top:36px">Pick a tool to see where I used it</h3>
@@ -254,11 +295,12 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   <h2>Hiring, or have something to build?</h2>
   <a class="address" href="mailto:kirbygonatice@gmail.com">kirbygonatice@gmail.com</a>
   <div class="row"><button class="btn" type="button" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/kirby-gonatice-a145492b8/">LinkedIn</a><a class="btn" href="https://github.com/Keobiii1">GitHub</a><a class="btn" href="https://www.facebook.com/keobiiii/">Facebook</a><a class="btn" href="https://www.instagram.com/_keobs/">Instagram</a></div>
+  <p class="wink" id="wink">You reached the end and never poked the dots at the top. Go on, they like it.</p>
 </section></footer>
 
-<dialog class="sheet" id="haven" aria-labelledby="t-haven">
+<dialog class="sheet" id="haven" style="--p:var(--haven)" aria-labelledby="t-haven">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#cis">Next: Bank CIS form</a></div>
-  <article class="sheet-in"><header><h2 id="t-haven">Haven Claws</h2><p class="role">Personal project, live since November 29, 2026</p></header>
+  <article class="sheet-in"><header><h2 id="t-haven">Haven Claws</h2><p class="role">Personal project, live since November 29, 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>430 commits since October 2026.</p></div></header>
   <p class="lead">A booking app for a nail studio in Baguio and Villasis. Clients pick a set, a date and a time, then pay the deposit by QR. The owner approves bookings and runs her day from an iPad.</p>
   <a class="btn" href="https://havenclaws.com">Visit havenclaws.com</a>
   <div class="shots">
@@ -289,9 +331,9 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   <p class="stack-line">.NET 10, ASP.NET Core, Blazor WebAssembly PWA, PostgreSQL on Supabase, EF Core, Render, GitHub Actions. The code is private.</p>
   </article>
 </dialog>
-<dialog class="sheet" id="cis" aria-labelledby="t-cis">
+<dialog class="sheet" id="cis" style="--p:var(--cis)" aria-labelledby="t-cis">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#office">Next: Keobi's Office and my-brain</a></div>
-  <article class="sheet-in"><header><h2 id="t-cis">Bank CIS form</h2><p class="role">Showcase project</p></header>
+  <article class="sheet-in"><header><h2 id="t-cis">Bank CIS form</h2><p class="role">Showcase project</p><div class="commits"><canvas aria-hidden="true"></canvas><p>47 commits in March and April 2026.</p></div></header>
   <div class="two" style="align-items:center">
     <div>
       <p class="lead">A showcase app that turns a bank's paper Customer Information Sheet into guided online registration, for people and for businesses.</p>
@@ -316,9 +358,9 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </details>
   </article>
 </dialog>
-<dialog class="sheet" id="office" aria-labelledby="t-office">
+<dialog class="sheet" id="office" style="--p:var(--office)" aria-labelledby="t-office">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#elsewhere">Next: The Elsewhere</a></div>
-  <article class="sheet-in"><header><h2 id="t-office">Keobi's Office and my-brain</h2><p class="role">Personal project</p></header>
+  <article class="sheet-in"><header><h2 id="t-office">Keobi's Office and my-brain</h2><p class="role">Personal project</p><div class="commits"><canvas aria-hidden="true"></canvas><p>127 commits since October 2026: 6 in the office and 121 in the notebook.</p></div></header>
   <div class="solo">
     
     <div>
@@ -338,7 +380,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   <p class="stack-line">ASP.NET Core, Blazor, HTML canvas, SQLite, xUnit, PowerShell, Obsidian, Markdown.</p>
   </article>
 </dialog>
-<dialog class="sheet" id="elsewhere" aria-labelledby="t-elsewhere">
+<dialog class="sheet" id="elsewhere" style="--p:var(--elsewhere)" aria-labelledby="t-elsewhere">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#bottle2print">Next: Bottle2Print</a></div>
   <article class="sheet-in"><header><h2 id="t-elsewhere">The Elsewhere</h2><p class="role">Personal project, YouTube</p></header>
   <img class="banner" src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt="The Elsewhere channel banner: a row of dark doors with golden light coming through.">
@@ -363,7 +405,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </details>
   </article>
 </dialog>
-<dialog class="sheet" id="bottle2print" aria-labelledby="t-bottle2print">
+<dialog class="sheet" id="bottle2print" style="--p:var(--bottle2print)" aria-labelledby="t-bottle2print">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#notibin">Next: NotiBin</a></div>
   <article class="sheet-in"><header><h2 id="t-bottle2print">Bottle2Print</h2><p class="role">Developer and project manager, 2025</p></header>
   <div class="build two" style="align-items:center">
@@ -389,7 +431,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </details>
   </article>
 </dialog>
-<dialog class="sheet" id="notibin" aria-labelledby="t-notibin">
+<dialog class="sheet" id="notibin" style="--p:var(--notibin)" aria-labelledby="t-notibin">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#jof">Next: Jack of Fades barbershop portal</a></div>
   <article class="sheet-in"><header><h2 id="t-notibin">NotiBin</h2><p class="role">Developer and project manager, 2024</p></header>
   <div class="build two" style="align-items:center">
@@ -403,9 +445,9 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </div>
   </article>
 </dialog>
-<dialog class="sheet" id="jof" aria-labelledby="t-jof">
+<dialog class="sheet" id="jof" style="--p:var(--jof)" aria-labelledby="t-jof">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#tictactoe">Next: Under the Sea TicTacToe</a></div>
-  <article class="sheet-in"><header><h2 id="t-jof">Jack of Fades barbershop portal</h2><p class="role">Developer and project manager, 2024 to 2025</p></header>
+  <article class="sheet-in"><header><h2 id="t-jof">Jack of Fades barbershop portal</h2><p class="role">Developer and project manager, 2024 to 2025</p><div class="commits"><canvas aria-hidden="true"></canvas><p>87 of the team's 296 commits, in January and February 2025.</p></div></header>
   <div class="build two" style="align-items:center">
     <div>
       
@@ -424,7 +466,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </div>
   </article>
 </dialog>
-<dialog class="sheet" id="tictactoe" aria-labelledby="t-tictactoe">
+<dialog class="sheet" id="tictactoe" style="--p:var(--tictactoe)" aria-labelledby="t-tictactoe">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#lab">Next: Lab reservation app</a></div>
   <article class="sheet-in"><header><h2 id="t-tictactoe">Under the Sea TicTacToe</h2><p class="role">Developer, team of four, 2024</p></header>
   <div class="build two" style="align-items:center">
@@ -444,7 +486,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </div>
   </article>
 </dialog>
-<dialog class="sheet" id="lab" aria-labelledby="t-lab">
+<dialog class="sheet" id="lab" style="--p:var(--lab)" aria-labelledby="t-lab">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#websites">Next: My first websites</a></div>
   <article class="sheet-in"><header><h2 id="t-lab">Lab reservation app</h2><p class="role">Back-end developer, 2023</p></header>
   <div class="build two" style="align-items:center">
@@ -464,9 +506,9 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </div>
   </article>
 </dialog>
-<dialog class="sheet" id="websites" aria-labelledby="t-websites">
+<dialog class="sheet" id="websites" style="--p:var(--websites)" aria-labelledby="t-websites">
   <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#haven">Next: Haven Claws</a></div>
-  <article class="sheet-in"><header><h2 id="t-websites">My first websites</h2><p class="role">Developer, 2023 to 2024</p></header>
+  <article class="sheet-in"><header><h2 id="t-websites">My first websites</h2><p class="role">Developer, 2023 to 2024</p><div class="commits"><canvas aria-hidden="true"></canvas><p>20 commits in December 2023 and January 2024.</p></div></header>
   <div class="build">
     
     
@@ -483,6 +525,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 <dialog id="viewer" aria-label="Larger picture"><form method="dialog"><button class="btn">Close</button></form><img alt=""></dialog>
 <div class="cursor" id="cursor" aria-hidden="true">Open</div>
 
+<script src="dots.js"></script>
 <script src="office.js"></script>
 <script>
 {
@@ -499,7 +542,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   // Light and dark
   $('theme').onclick = () => {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    morph(() => { root.dataset.theme = dark ? 'light' : 'dark'; });
+    morph(() => { root.dataset.theme = dark ? 'light' : 'dark'; dispatchEvent(new Event('themechange')); });
     try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch {}
   };
 
@@ -527,7 +570,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
     const hash = location.hash;
     if (moved[hash]) return location.replace(`${moved[hash]}/index.html${hash}`);
     const next = sheetFor(hash), now = current();
-    if (next !== now) { now?.close(); if (next) { next.showModal(); next.scrollTop = 0; dispatchEvent(new Event('resize')); } }
+    if (next !== now) { now?.close(); if (next) { next.showModal(); next.scrollTop = 0; dispatchEvent(new Event('resize')); window.projectDots?.(next); } }
     const part = hash.startsWith('#case-') && $(hash.slice(1));
     if (part) { part.open = true; part.scrollIntoView(); }
     if (hash === '#school') { filter('school'); $('projects').scrollIntoView(); }
@@ -549,14 +592,37 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   const where = () => { let now = null; for (const l of links) if ($(l.hash.slice(1)).getBoundingClientRect().top < innerHeight * .45) now = l; for (const l of links) { l.classList.toggle('on', l === now); l === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); } };
   addEventListener('scroll', where, { passive: true }); where();
 
-  // Mouse only: the photo leans toward the pointer, and "Open" follows it over the projects
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm.matches) {
-    $('top').addEventListener('pointermove', e => { $('face').style.setProperty('--ry', (e.clientX / innerWidth - .5) * 14 + 'deg'); $('face').style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 10 + 'deg'); });
-    const tag = $('cursor');
-    $('grid').addEventListener('pointermove', e => { tag.classList.toggle('on', !!e.target.closest('.pic')); tag.style.transform = `translate(${e.clientX + 16}px,${e.clientY + 16}px)`; });
+  // The Projects section borrows the colour of the project under the mouse, or the one in the middle of a phone screen
+  const area = $('projects'), mouse = matchMedia('(hover: hover) and (pointer: fine)').matches, tag = $('cursor');
+  let lit = null;
+  const light = tile => {
+    if (tile === lit) return; lit = tile;
+    const c = tile && getComputedStyle(tile).getPropertyValue('--c1');
+    if (c) { area.style.setProperty('--tint', `oklch(from ${c} var(--wl) var(--wc) h)`); tag.style.setProperty('--p', c); } else area.style.removeProperty('--tint');
+  };
+  if (mouse) {
+    $('grid').addEventListener('pointerover', e => light(e.target.closest('.tile')));
+    $('grid').addEventListener('pointerleave', () => light(null));
+    if (!calm.matches) $('grid').addEventListener('pointermove', e => { tag.classList.toggle('on', !!e.target.closest('.pic')); tag.style.transform = `translate(${e.clientX + 16}px,${e.clientY + 16}px)`; });
     for (const off of ['pointerleave', 'click']) $('grid').addEventListener(off, () => tag.classList.remove('on'));
+  } else {
+    const middle = () => { let best = null, d = innerHeight * .45; for (const t of tiles) { if (t.hidden) continue; const b = t.getBoundingClientRect(), q = Math.abs((b.top + b.bottom) / 2 - innerHeight / 2); if (q < d) { d = q; best = t; } } light(best); };
+    addEventListener('scroll', middle, { passive: true });
   }
-  $('copy').onclick = async () => { try { await navigator.clipboard.writeText('kirbygonatice@gmail.com'); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = "Couldn't copy, please select it"; } setTimeout(() => { $('copy').textContent = 'Copy email'; }, 2500); };
+  $('grid').addEventListener('focusin', e => light(e.target.closest('.tile')));
+  addEventListener('themechange', () => { const t = lit; lit = null; light(t); });
+
+  // The portrait has two sides
+  $('flip').onclick = () => { const on = $('flip').getAttribute('aria-pressed') !== 'true'; $('flip').setAttribute('aria-pressed', on); $('flip-say').textContent = on ? 'Much better. This is how I see myself at work.' : 'Back to pretending I own more than one tie.'; };
+  addEventListener('poke', e => { const n = e.detail; $('wink').textContent = n === 1 ? 'You poked the dots once. They forgive you.' : n < 6 ? `You poked the dots ${n} times. They forgive you.` : `You poked the dots ${n} times. I respect the commitment.`; });
+
+  // Small scenes on the tiles: each one shows what its project does
+  syncDots($('sync'), $('sync-say'));
+  const rerun = testDots($('tests'), { on: '#fff', rest: '#ffd98a', label: $('tests-n') });
+  if (mouse) $('tests').closest('.tile').addEventListener('pointerenter', rerun);
+  new IntersectionObserver((list, o) => { for (const e of list) if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }, { threshold: .5 }).observe(document.querySelector('.sign'));
+
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText('kirbygonatice@gmail.com'); $('copy').textContent = 'Copied. Now the hard part: writing it'; } catch { $('copy').textContent = "Couldn't copy, please select it"; } setTimeout(() => { $('copy').textContent = 'Copy email'; }, 2500); };
 
   // Tap a picture to see it full size
   const viewer = document.getElementById('viewer'), big = viewer.querySelector('img');

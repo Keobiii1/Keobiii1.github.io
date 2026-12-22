@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--p:var(--nexus)">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <meta property="og:title" content="Nexus, Kirby Gonatice">
 <meta property="og:description" content="A business system for HR, finance, inventory and sales. What I built, including billing that skips cycles it has already billed and 3,389 automated tests.">
 <meta property="og:image" content="https://keobiii1.github.io/img/share.png">
-<link rel="icon" href="../img/room-boss.png">
+<link rel="icon" href="../img/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
@@ -66,12 +66,16 @@
     <h4>Testing the tests</h4><p>At one point everything passed, so I checked the tests themselves. Five of them could never fail. I replaced them, then broke the app on purpose to make sure the new ones caught it.</p>
     <h4>The result</h4><p>3,389 cases, handed over to the team with a guide.</p>
 </article>
-<div class="bar" aria-hidden="true"><span style="flex:2772"></span><span style="flex:617"></span></div>
+<canvas class="tests" id="tests" aria-hidden="true"></canvas>
 <div class="key"><span>2,772 unit tests</span><span>617 integration tests</span></div>
 
 <p class="stack">C#, .NET 10, ASP.NET Core, Blazor Server, Entity Framework Core, SQL Server, Azure Blob Storage, xUnit. The code belongs to the company, so there are no real screenshots here.</p>
 <div class="row"><a class="btn" href="../scribe/index.html">See Scribe</a><a class="btn plain" href="../index.html#work">Back to my projects</a></div>
 </main>
+<script src="../dots.js"></script>
+<script>
+{ const c = getComputedStyle(document.documentElement); testDots(document.getElementById("tests"), { on: c.getPropertyValue("--nexus"), rest: c.getPropertyValue("--elsewhere") }); }
+</script>
 <script>
 const $ = id => document.getElementById(id);
 const times = [['Dec 1, 8:00 AM', 'Dec 1, 10:00 PM'], ['Nov 30, 6:00 PM', 'Dec 1, 8:00 AM']];

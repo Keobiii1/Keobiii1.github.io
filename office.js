@@ -335,20 +335,20 @@ function drawGlow(){
 const person = (id, look, x, y, more) => Object.assign({ id, x, y, path:[], pose:'stand', walk:0 }, LOOKS[look], more);
 // Seated people face their desk: x,y is where the chair stands.
 const seated = (id, look, cx, cy, color, say) => person(id, look, cx+8, cy+11, { pose:'sit', chair:[cx,cy,color], say });
-const boss = person('boss','boss',214,216,{ say:["Hi, I'm Kirby. Look around!",'My office. My crown.','The arcade works, by the way.'], base:230 });
+const boss = person('boss','boss',214,216,{ say:["Hi, I'm Kirby. Look around!",'My office. My crown.','The arcade works, by the way.','I\'d help, but I\'m the boss.'], base:230 });
 const people = [ boss,
   seated('writer','writer',40,90,'#5b3fa0',['Six series, one shared universe.']),
   person('camera','photographer',118,106,{ say:['Episode 1 is still a draft.','Fix the frame first, then render.'], roam:true }),
   seated('nails','checker',200,90,'#ff6fa8',['Live since November 29, 2026.']),
-  seated('tester','tester',264,90,'#ff6fa8',['2,000+ tests run on every change.']),
+  seated('tester','tester',264,90,'#ff6fa8',['2,000+ tests run on every change.','It works on my machine.']),
   person('qa','qa',282,132,{ say:['Two people, one slot. Who gets it?'], roam:true }),
-  person('librarian','librarian',360,96,{ say:['29 bug-fix notes in here.','Every agent reads the same rules.'], roam:true }),
+  person('librarian','librarian',360,96,{ say:['Shh. The build is running.','29 bug-fix notes in here.','Every agent reads the same rules.'], roam:true }),
   seated('agent','claude',392,122,'#7a4fb0',['The plan is Kirby\'s. I help write it.']),
   person('signer','codex',86,216,{ pose:'hold', say:['Your turn: can you sign this?'] }),
   seated('builder','builder',360,230,'#1f2f6a',['Scribe saves visits with no signal.']),
   seated('ops','ops',408,230,'#1f2f6a',['Nexus: 3,389 automated tests.']),
-  person('pong1','linker',188,346,{ say:['11-9, my game.'] }), person('pong2','founder',268,346,{ say:['Rematch?'] }),
-  person('courier','courier',392,364,{ say:['Trade a bottle, print a page.','The bin tells you when it\'s full.'], roam:true })
+  person('pong1','linker',188,346,{ say:['11-9, my game.','I let them score.'] }), person('pong2','founder',268,346,{ say:['Rematch?','The table is tilted.'] }),
+  person('courier','courier',392,364,{ say:['I came for the free soda.','Trade a bottle, print a page.','The bin tells you when it\'s full.'], roam:true })
 ];
 const you = person('you','', 178, 276, { shirt:'#f0b94f', hair:'#5a3a20', hairStyle:'fringe', skin:2, pants:'#2d3350' });
 
