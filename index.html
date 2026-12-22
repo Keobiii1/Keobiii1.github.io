@@ -31,6 +31,9 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font:700 17px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--b,var(--gold));color:var(--c,#2a1b05);box-shadow:inset 0 -4px 0 #0003}
 .btn:hover{filter:brightness(1.07)}.btn:active{box-shadow:inset 0 4px 0 #0003}
 .stack-line{font-size:15px;margin-top:20px}
+.case{margin-top:20px;border-top:3px solid;padding-top:4px}.case+.case{margin-top:8px}
+.case summary{cursor:pointer;font-weight:700;font-size:19px;line-height:1.35;padding:12px 0}
+.case h4{font-size:17px;margin:10px 0 2px}.case p{margin-bottom:10px}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -106,6 +109,18 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     <div><h3>The hard part was the rules</h3><p>Deposits, timed holds, late fees, reschedules, price quotes and no-shows all change what a client may do next. Those decisions live in plain functions with their own tests, so the screens can't disagree with each other.</p></div>
     <div><h3>The test runner uses no AI</h3><p>I wrote a small tool that reads click-through flows from Markdown files and plays them with Playwright. The same steps run the same way every time, and a failure comes back as a short report.</p></div>
   </div>
+  <details class="case" id="case-haven"><summary>Case study: two clients, one time slot</summary>
+    <h4>The problem</h4><p>Two people can open the same free time and both press Send. Without a guard, both would believe they had it.</p>
+    <h4>What I built</h4><p>Every time slot has a version number that the database changes on each save. The booking page sends back the version it loaded. If the slot has changed since then, the server refuses the booking and asks the client to pick again. The database also checks at the moment of saving, for two requests that arrive together.</p>
+    <h4>What went wrong</h4><p>My page first guessed the reason for a refusal from the words in the error message. A tester who already had an unpaid booking was told "That time was just taken" about a time that was free. Now the server marks "this time is gone" with its own status code, and the page never reads the wording.</p>
+    <h4>What I took from it</h4><p>A person can only fix a problem if the app names the right one. Error messages are for people, and status codes are for code.</p>
+  </details>
+<details class="case" id="case-haven-outage"><summary>Case study: when production ran out of connections</summary>
+    <h4>The problem</h4><p>About two weeks after launch, my alert emails started reporting server errors. Some requests could not reach the database at all.</p>
+    <h4>What I found</h4><p>The hosted database allowed 15 connections in total. My API had never been given a limit, so its library could try to open up to 100. During a deploy, two copies of the API also run at once and share the same 15.</p>
+    <h4>The fix</h4><p>I capped each copy at 6 connections and wrote the reason into the setup guide. The alerts had a bug too: they always said the failing page was "unmatched". I fixed that and added a test, so the next alert says where to look.</p>
+    <h4>What I took from it</h4><p>When a service has a fixed limit, the app needs its own smaller one.</p>
+  </details>
   <p class="stack-line">.NET 10, ASP.NET Core, Blazor WebAssembly PWA, PostgreSQL on Supabase, EF Core, Render, GitHub Actions. The code is private.</p>
 </section>
 
@@ -135,6 +150,24 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     <div><h3>ERP features across five areas</h3><p>HR requests and payroll approvals, finance, inventory, sales and customer onboarding. That includes barcode scanning, selfie clock-in with GPS and 21 print and email templates.</p></div>
     <div><h3>Spreadsheets into a live system</h3><p>I built the conversion kits that moved a client's inventory and customer records from Excel into the production database, with checks that the totals matched.</p></div>
   </div>
+  <details class="case" id="case-tests"><summary>Case study: testing an ERP that had no test suite</summary>
+    <h4>The problem</h4><p>The ERP covered HR, finance, inventory and sales, with no automated tests. A fix in one place could break another without anyone noticing.</p>
+    <h4>What I built</h4><p>Unit tests cover the rules without a database. Integration tests save and load real records. When a test finds a defect, it keeps failing until the defect is fixed, so it is the bug report first and the safety net later. One command runs everything and exports the results to Excel for the team.</p>
+    <h4>What went wrong</h4><p>The report tool itself was dropping rows without saying so. I found it by comparing the report with the raw test run.</p>
+    <h4>The result</h4><p>3,389 cases and more than 100 documented defects, handed over with a guide.</p>
+  </details>
+<details class="case" id="case-offline"><summary>Case study: saving a visit with no signal</summary>
+    <h4>The problem</h4><p>Clinicians fill in long forms in places where the signal drops. They must never lose what they typed, and an older copy must never replace newer data on the server.</p>
+    <h4>How it works</h4><p>Every save goes to the device first and then joins a queue. Records for the same patient sync one at a time, in order. Before sending, the app fetches the latest server copy. If it cannot get one, it waits.</p>
+    <h4>A bug from this work</h4><p>Closing the tab in the middle of a sync left a "busy" lock behind, and later saves stayed pending. The answer was a heartbeat: a running sync keeps refreshing its lock, and a lock that goes quiet is cleared. Thirty seconds was too short, because browsers slow down hidden tabs. Two minutes was safe.</p>
+    <h4>What I took from it</h4><p>Being offline is a normal state for this app, so it has to be designed first and not added at the end.</p>
+  </details>
+<details class="case" id="case-billing"><summary>Case study: billing each cycle once</summary>
+    <h4>The problem</h4><p>Subscriptions needed invoices on schedule, for companies in different time zones. A restart in the middle of a run must not bill anyone twice.</p>
+    <h4>What I built</h4><p>A background service works out "today" from each company's own time zone. The database holds a unique key for each subscription and cycle, so a second attempt is refused there even if the code tries again. Each subscription saves on its own, so one bad record cannot undo the rest.</p>
+    <h4>When something fails</h4><p>It retries a limited number of times, then flags the subscription for a person to check.</p>
+    <h4>What I took from it</h4><p>A rule about money belongs in the database, where a restart cannot skip it.</p>
+  </details>
   <p class="stack-line">C#, .NET 10, ASP.NET Core, Blazor Server and WebAssembly, EF Core, SQL Server, IndexedDB, service workers, Azure Blob Storage, xUnit.</p>
 </section>
 
@@ -165,6 +198,13 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <button class="btn" id="clear" type="button">Clear signature</button>
     </div>
   </div>
+  <details class="case" id="case-cis"><summary>Case study: a paper form that saves itself</summary>
+    <h4>The problem</h4><p>The bank form is long, and it asks for photos of several IDs. A refresh halfway through should not mean starting again.</p>
+    <h4>What I built</h4><p>Registration is split into seven steps, and each draft is kept in the browser. Photos can be several megabytes each, enough to fill the browser's storage and make saving fail. Drafts keep the typed answers only, and the photos stay in memory until the form is sent.</p>
+    <h4>Saving it safely</h4><p>One person's registration touches more than ten tables. They all save inside one transaction, so a failure leaves nothing half-written.</p>
+    <h4>What I would do next</h4><p>Let the database hand out customer numbers, so two registrations at the same second can never get the same one. Then add automated tests, which this project does not have yet.</p>
+    <h4>My part</h4><p>I wrote most of it: 47 of the 52 commits, with help from a teammate on setup and the database migration.</p>
+  </details>
 </section>
 
 <style>
@@ -180,6 +220,13 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     <div><h3>The office</h3><p>A local web app reads the session logs of Claude Code, Codex, Antigravity and Gemini CLI. Each session becomes a character at a desk, with a speech bubble for its current step. It holds up a question mark when it needs me.</p><p>The whole scene is drawn in code on a canvas. It only watches: it never starts an agent or writes to a repo.</p></div>
     <div><h3>The brain</h3><p>An Obsidian vault holds my coding standards, project decisions, reusable skills and a library of 29 bug-fix notes. Every agent reads the same rules, so I can switch tools without starting over.</p><p>I plan the work, agents help write it, and I test it by hand before it merges.</p></div>
   </div>
+  <details class="case" id="case-office"><summary>Case study: the version I threw away</summary>
+    <h4>The problem</h4><p>With several AI agents open at once, I could not tell which one was working and which one was waiting for me.</p>
+    <h4>The first version</h4><p>It could chat with agents, run scripts and store its history in a database. After about a week I saw that I still did my real work in the editor, and the app was one more place to manage.</p>
+    <h4>What I changed</h4><p>I removed the chat, the scripts and the database. The tools already write session logs, so the office only reads those logs and draws what it finds. Everything is rebuilt from them each time it starts.</p>
+    <h4>The hard part</h4><p>Those log formats are not documented and can change with any update. Each tool has its own reader, every field is treated as optional, and a line it cannot read is skipped. If a tool changes its format, there is one place to fix, with tests around it.</p>
+    <h4>What I took from it</h4><p>Removing features made it the tool I needed.</p>
+  </details>
   <p class="stack-line">ASP.NET Core, Blazor, HTML canvas, SQLite, xUnit, PowerShell, Obsidian, Markdown.</p>
 </section>
 
@@ -203,6 +250,12 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <img src="img/elsewhere-09.webp" width="640" height="1138" loading="lazy" alt="Episode frame: a gloved hand offering a key tagged 4117.">
     </div>
   </div>
+  <details class="case" id="case-elsewhere"><summary>Case study: making episodes like software</summary>
+    <h4>The problem</h4><p>AI images drift. A character's face can change between scenes, and it is easy to notice only after the whole video has been rendered.</p>
+    <h4>What I built</h4><p>Every character has reference images and notes. Before any voice or video is made, a storyboard shows one frame for each scene, and I fix single frames until it is right. A build script then times each scene to the voice and adds captions, music and sound.</p>
+    <h4>Checking it</h4><p>After a render, a script measures the video for sudden jumps in the picture. It flagged several in the Episode 1 draft, mostly in the first four seconds.</p>
+    <h4>Where it is now</h4><p>Those jumps are the next thing to fix before anything is released.</p>
+  </details>
 </section>
 
 <style>
@@ -236,6 +289,12 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <li>Scan the QR code and send a PDF from your phone.</li>
       <li>Print it, and the points pay for the pages.</li>
     </ol>
+  <details class="case" id="case-bottle2print"><summary>Case study: three parts that have to agree</summary>
+    <h4>The problem</h4><p>One visit uses a card reader, bottle sensors, a phone upload and a printer. The points have to match what really went into the machine.</p>
+    <h4>How we split it</h4><p>The Arduino handles the parts you touch: the card reader, the sensors and the servo. The ESP32 sends each bottle to the server over Wi-Fi, along with a regular "still here" signal. The PHP app keeps the accounts, the points and the print jobs, so there is one place that knows your balance.</p>
+    <h4>Printing from a phone</h4><p>You scan a QR code on the machine and upload a PDF, so nobody has to plug in a flash drive.</p>
+    <h4>What I would do next</h4><p>Test the server side without the machine by sending it recorded sensor events.</p>
+  </details>
 
   <div class="build two" style="align-items:center">
     <figure style="margin:0"><img class="photo" src="img/notibin.webp" width="560" height="420" loading="lazy" alt="NotiBin, a red bin with a recycling symbol, two small screens and a green light on its lid, beside its project poster."><figcaption>NotiBin on show at IT Month 2024. Photo by Abigail Amparo, cropped.</figcaption></figure>
@@ -254,6 +313,12 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <p>A booking site with separate areas for customers, barbers and the owner. Customers pick a barber and a time slot and send a GCash payment. The owner handles walk-ins, services and earnings, with monthly reports.</p>
       <p>Three of us built it over about ten weeks. I wrote 87 of the 296 commits, mostly on booking, time slots, payments and walk-ins.</p>
       <p class="stack-line">PHP, MySQL, JavaScript, PHPMailer.</p>
+      <details class="case" id="case-jof"><summary>Case study: one time slot, several barbers</summary>
+    <h4>The problem</h4><p>A shop with several barbers can take several customers at the same time. Closing a time after the first booking would lose business, and never closing it would overbook the shop.</p>
+    <h4>How it works</h4><p>For each time, the site counts the bookings that are not cancelled and compares them with the number of barbers marked as available. The time closes only when every barber is taken, and it opens again when someone cancels.</p>
+    <h4>What took the longest</h4><p>Customers and walk-ins share the same times, and one visit can include several people. A good share of my commits went into keeping both sides in step.</p>
+    <h4>What I would do next</h4><p>Have the database refuse an extra booking as well, the way I later did in Haven Claws.</p>
+  </details>
     </div>
     <figure style="margin:0"><img class="photo" src="img/jof-booking.webp" width="1280" height="800" loading="lazy" alt="Jack of Fades booking form with date, time slot, service, haircut, add-on, barber and payment options."><img class="photo" style="margin-top:14px" src="img/jof-admin.webp" width="1040" height="580" loading="lazy" alt="Admin table of pending customers with Approve and Cancel buttons."><figcaption>The customer's booking form and the owner's approval list. Names are sample data.</figcaption></figure>
   </div>
@@ -266,6 +331,11 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <p>A 5 by 6 board where any full line wins, even the two-square corners. Play a friend or a computer with three difficulty levels. First to five rounds takes it.</p>
       <a class="btn" href="tictactoe/index.html">Play it now</a>
       <a class="btn" style="--b:#0f4346;--c:#fff6e2" href="https://github.com/Keobiii1/TicTacToe">See the code</a>
+      <details class="case" id="case-tictactoe"><summary>Case study: teaching the computer to block</summary>
+    <h4>The problem</h4><p>On this board, two squares in a corner are enough to win. A computer that plays at random loses almost at once.</p>
+    <h4>How Expert thinks</h4><p>It checks in order. Can I win now? Can you win next turn? If so, it takes that square. Then it moves to guard the corners, and only after that does it pick at random.</p>
+    <h4>What I would do next</h4><p>The three levels are three copies of nearly the same file. I would keep one game with three small sets of rules.</p>
+  </details>
     </div>
   </div>
 
@@ -276,6 +346,11 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <p>An Android app for booking the school's four computer labs. A section picks a lab, time, date and purpose, and an admin accepts or declines the request.</p>
       <p>Approved bookings appear on a shared calendar that updates live, so everyone sees when a lab is taken.</p>
       <p class="stack-line">Java, Android, Firebase Authentication, Cloud Firestore.</p>
+      <details class="case" id="case-lab"><summary>Case study: a schedule everyone sees at once</summary>
+    <h4>The problem</h4><p>Several sections share four computer labs, and each one needs to know which are taken.</p>
+    <h4>How it works</h4><p>A request starts as "To Be Reviewed", and an admin approves or declines it. The calendar listens to the database and shows approved requests only, so it changes on every phone without a refresh.</p>
+    <h4>What I would do next</h4><p>The app leaves clashes to the admin. I would have it warn when a lab is already booked for that time.</p>
+  </details>
     </div>
     <figure style="margin:0"><div class="phones"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt="Student home screen with buttons to reserve a lab, view the schedule and see requests."><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt="Reservation form with section, lab, time, date and purpose."><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt="Admin screen with Accept and Decline buttons."></div><figcaption>Screens redrawn from the app's layout files, with sample data.</figcaption></figure>
   </div>
@@ -336,6 +411,14 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     for (const on of ['mouseenter', 'focus']) link.addEventListener(on, () => room.classList.add('on'));
     for (const off of ['mouseleave', 'blur']) link.addEventListener(off, () => room.classList.remove('on'));
   }
+
+  // A link to a case study opens it
+  const openCase = () => {
+    const c = location.hash.startsWith('#case-') && document.getElementById(location.hash.slice(1));
+    if (c) { c.open = true; c.scrollIntoView(); }
+  };
+  addEventListener('hashchange', openCase);
+  openCase();
 
   // Signature pad
   const pad = document.getElementById('pad'), ctx = pad.getContext('2d');
