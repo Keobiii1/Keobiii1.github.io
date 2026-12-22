@@ -131,36 +131,41 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 .bar span{background:#ffd36b}.bar span+span{background:#fff}
 .key{display:flex;justify-content:space-between;font-weight:700;margin:6px 0 14px}.key span:first-child{color:#ffd36b}
 .jobs{margin-top:44px}
+.job{margin-top:52px}.job h3{font-size:26px}.job h4{font-size:19px;margin:20px 0 4px}.job .case h4{font-size:17px;margin:10px 0 2px}.when{font-weight:700;color:#ffd36b;margin-bottom:12px}
 </style>
 <section id="work">
   <div class="two" style="align-items:center">
     <div><h2>Day job</h2>
-    <p class="lead" style="margin-top:14px">I'm a Junior Software Developer at Codex Business Solutions. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation. I began on an ERP and now work on an offline-first healthcare app. The code belongs to the company and its clients, so there are no screenshots or client names here.</p></div>
+    <p class="lead" style="margin-top:14px">I'm a Junior Software Developer at Codex Business Solutions. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation. My first project was Nexus, a business system. I now work on Scribe, a healthcare app that works offline. The code belongs to the company and its clients, so there are no screenshots or client names here.</p></div>
     <img class="px room" src="img/room-work.png" width="284" height="254" loading="lazy" alt="Pixel-art work room with two desks and a padlock on the sign.">
   </div>
-  <div style="margin-top:44px">
-    <h3>A test suite from scratch: 3,389 cases</h3>
+  <div class="job" id="scribe">
+    <h3>Scribe: visits that work with no signal</h3>
+    <p class="when">What I'm working on now, since September 2026</p>
+    <p>Scribe is a mobile web app that clinicians use to record patient visits, even where there's no connection. I build and fix its visit forms, clock-in and clock-out with GPS and signatures, and the sync that carries offline work to the server.</p>
+  <details class="case" id="case-offline"><summary>Case study: saving a visit with no signal</summary>
+    <h4>The problem</h4><p>Clinicians fill in long forms in places where the signal drops. They must never lose what they typed, and an older copy must never replace newer data on the server.</p>
+    <h4>How it works</h4><p>Every save goes to the device first and then joins a queue. Records for the same patient sync one at a time, in order. Before sending, the app fetches the latest server copy. If it cannot get one, it waits.</p>
+    <h4>A detail that matters</h4><p>If a tab closes in the middle of a sync, its "busy" lock must not hold up later saves. So a running sync keeps refreshing its lock, and a lock that goes quiet is cleared. Browsers slow down hidden tabs, so the app waits two minutes before it decides a sync has stopped.</p>
+    <h4>What I took from it</h4><p>Being offline is a normal state for this app, so it has to be designed first and not added at the end.</p>
+  </details>
+  </div>
+  <div class="job" id="nexus">
+    <h3>Nexus: one system for running a business</h3>
+    <p class="when">My first project at Codex, February to September 2026</p>
+    <p>Nexus is an ERP. I worked on HR requests and payroll approvals, finance, inventory, sales and customer onboarding, including barcode scanning, clock-in with a selfie and GPS, and 21 print and email templates.</p>
+    <h4>A test suite from scratch: 3,389 cases</h4>
     <div class="bar" aria-hidden="true"><span style="flex:2772"></span><span style="flex:617"></span></div>
     <div class="key"><span>2,772 unit</span><span>617 integration</span></div>
-    <p>It documented more than 100 defects, including places where one company could read another company's records. Each defect got a test that fails until the bug is fixed.</p>
-  </div>
-  <div class="two jobs">
-    <div><h3>Visits that survive a dead signal</h3><p>Field clinicians fill in forms where there's no connection. Every save goes to the device first, then a queue syncs it in order without overwriting newer data on the server.</p></div>
-    <div><h3>Billing that can't charge twice</h3><p>I designed and built a background service that creates recurring invoices on each company's own local date. The database blocks a duplicate cycle, even after a restart.</p></div>
-    <div><h3>ERP features across five areas</h3><p>HR requests and payroll approvals, finance, inventory, sales and customer onboarding. That includes barcode scanning, selfie clock-in with GPS and 21 print and email templates.</p></div>
-    <div><h3>Spreadsheets into a live system</h3><p>I built the conversion kits that moved a client's inventory and customer records from Excel into the production database, with checks that the totals matched.</p></div>
-  </div>
+    <div class="two">
+      <div><h4>Billing that can't charge twice</h4><p>I designed and built a background service that creates recurring invoices on each company's own local date. The database blocks a duplicate cycle, even after a restart.</p></div>
+      <div><h4>Spreadsheets into a live system</h4><p>I built the conversion kits that moved a client's inventory and customer records from Excel into the production database, with checks that the totals matched.</p></div>
+    </div>
   <details class="case" id="case-tests"><summary>Case study: testing an ERP that had no test suite</summary>
     <h4>The problem</h4><p>The ERP covered HR, finance, inventory and sales, with no automated tests. A fix in one place could break another without anyone noticing.</p>
     <h4>What I built</h4><p>Unit tests cover the rules without a database. Integration tests save and load real records. When a test finds a defect, it keeps failing until the defect is fixed, so it is the bug report first and the safety net later. One command runs everything and exports the results to Excel for the team.</p>
     <h4>What went wrong</h4><p>The report tool itself was dropping rows without saying so. I found it by comparing the report with the raw test run.</p>
-    <h4>The result</h4><p>3,389 cases and more than 100 documented defects, handed over with a guide.</p>
-  </details>
-<details class="case" id="case-offline"><summary>Case study: saving a visit with no signal</summary>
-    <h4>The problem</h4><p>Clinicians fill in long forms in places where the signal drops. They must never lose what they typed, and an older copy must never replace newer data on the server.</p>
-    <h4>How it works</h4><p>Every save goes to the device first and then joins a queue. Records for the same patient sync one at a time, in order. Before sending, the app fetches the latest server copy. If it cannot get one, it waits.</p>
-    <h4>A bug from this work</h4><p>Closing the tab in the middle of a sync left a "busy" lock behind, and later saves stayed pending. The answer was a heartbeat: a running sync keeps refreshing its lock, and a lock that goes quiet is cleared. Thirty seconds was too short, because browsers slow down hidden tabs. Two minutes was safe.</p>
-    <h4>What I took from it</h4><p>Being offline is a normal state for this app, so it has to be designed first and not added at the end.</p>
+    <h4>The result</h4><p>3,389 cases, handed over to the team with a guide.</p>
   </details>
 <details class="case" id="case-billing"><summary>Case study: billing each cycle once</summary>
     <h4>The problem</h4><p>Subscriptions needed invoices on schedule, for companies in different time zones. A restart in the middle of a run must not bill anyone twice.</p>
@@ -168,6 +173,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     <h4>When something fails</h4><p>It retries a limited number of times, then flags the subscription for a person to check.</p>
     <h4>What I took from it</h4><p>A rule about money belongs in the database, where a restart cannot skip it.</p>
   </details>
+  </div>
   <p class="stack-line">C#, .NET 10, ASP.NET Core, Blazor Server and WebAssembly, EF Core, SQL Server, IndexedDB, service workers, Azure Blob Storage, xUnit.</p>
 </section>
 
