@@ -6,7 +6,7 @@
 <title>Kirby Gonatice, software developer</title>
 <meta name="description" content="Projects by Kirby Gonatice, a software developer in Quezon City, Philippines: booking apps, business systems, automated tests, a pixel-art agents office and more.">
 <meta property="og:title" content="Kirby Gonatice, software developer">
-<meta property="og:description" content="A pixel office where every room is a project.">
+<meta property="og:description" content="A pixel office you can walk around. Every room is a project.">
 <meta property="og:image" content="https://keobiii1.github.io/img/share.png">
 <link rel="icon" href="img/room-boss.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,7 @@
 <style>
 :root{--night:#2a2146;--gold:#f0b94f;--cream:#fff6e2}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Pixelify Sans",Figtree,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance;font-variant-ligatures:none}
@@ -31,9 +32,32 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font:700 17px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--b,var(--gold));color:var(--c,#2a1b05);box-shadow:inset 0 -4px 0 #0003}
 .btn:hover{filter:brightness(1.07)}.btn:active{box-shadow:inset 0 4px 0 #0003}
 .stack-line{font-size:15px;margin-top:20px}
-.case{margin-top:20px;border-top:3px solid;padding-top:4px}.case+.case{margin-top:8px}
-.case summary{cursor:pointer;font-weight:700;font-size:19px;line-height:1.35;padding:12px 0}
-.case h4{font-size:17px;margin:10px 0 2px}.case p{margin-bottom:10px}
+section,footer{position:relative}
+section+section::before,footer::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:linear-gradient(#433b55 0 4px,#120d22 4px)}
+.case{margin-top:28px;container-type:inline-size;background:color-mix(in srgb,currentColor 10%,transparent);interpolate-size:allow-keywords}.case+.case{margin-top:12px}
+.case summary{display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;font-weight:700;font-size:19px;line-height:1.35;padding:14px 18px;list-style:none}
+.case summary::-webkit-details-marker{display:none}
+.case summary::after{content:"+";flex:none;width:32px;height:32px;display:grid;place-items:center;font:600 26px/1 "Pixelify Sans",sans-serif;background:var(--b,var(--gold));color:var(--c,#2a1b05)}
+.case[open] summary::after{content:"\2212"}
+.case summary:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.case::details-content{height:0;overflow:clip;transition:height .3s ease-out,content-visibility .3s allow-discrete}
+.case[open]::details-content{height:auto}
+.file{padding:4px 18px 14px}
+.file h4,.job .case h4{font-size:17px;margin:12px 0 2px}.file p{margin-bottom:10px}
+@container (min-width:620px){.file{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:0 28px}.file h4{margin-top:14px}.file p{margin:14px 0 6px}}
+.zoomable{cursor:zoom-in}
+#viewer{border:6px solid #120d22;padding:0;background:#120d22;max-width:min(96vw,1280px);max-height:94svh;overflow:auto;overscroll-behavior:contain}
+#viewer::backdrop{background:#120d22d9}#viewer img{width:auto;max-width:none;max-height:none}#viewer .fit{max-width:100%}
+#viewer form{position:sticky;top:0;left:0;z-index:1;display:flex;justify-content:flex-end;height:0}
+.dock{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;padding:0;border:4px solid #120d22;background:#120d22;cursor:pointer;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.dock.show{visibility:visible;opacity:1}.dock canvas{display:block;width:130px;height:104px}
+.dock i{position:absolute;border:3px solid var(--gold);transition:all .35s ease-out}
+.dock:hover{border-color:var(--gold)}
+#rooms-menu{position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(132px,calc(120px + env(safe-area-inset-bottom))) auto;margin:0;width:min(280px,calc(100vw - 24px));padding:12px 18px;border:4px solid #120d22;background:#2a2146;color:var(--cream)}
+#rooms-menu .rooms{grid-template-columns:1fr}
+@media(max-width:600px){
+.dock canvas{width:65px;height:52px}.dock{border-width:3px}.dock i{border-width:2px}#rooms-menu{bottom:calc(80px + env(safe-area-inset-bottom))}}
+@view-transition{navigation:auto}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -41,34 +65,45 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 <body>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(24px,4vw,56px);min-height:min(100svh,860px)}
-.hero p{margin:18px 0 22px}
+.hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center;padding:20px 20px 20px max(20px,calc((100% - 1560px)/2));min-height:min(100svh,1000px)}
+.hero .lead{margin:16px 0 20px}
+.stage{display:none;flex-direction:column;height:min(calc(100svh - 40px),960px);border:6px solid #120d22;background:#120d22}
+.play .stage{display:flex}.play .map{display:none}
+#world{display:block;flex:1;min-height:0;width:100%;cursor:pointer;touch-action:pan-y;outline-offset:-3px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:var(--cream);color:#1c1430;padding:12px 16px;min-height:88px}
+.card h2{font-size:26px}.card p{margin:2px 0 0;font-size:16px;line-height:1.4}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;padding:0 16px;color:var(--cream);font-size:15px}
+.tools button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 15px Figtree,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .map{position:relative;overflow:hidden;border:6px solid #120d22;aspect-ratio:960/768}
-.zoom{position:absolute;inset:0;transition:transform .5s cubic-bezier(.5,0,.2,1)}
-.zoom img{width:100%;height:100%}
+.zoom{position:absolute;inset:0}.zoom img{width:100%;height:100%}
 .zoom a{position:absolute;display:block;border:4px solid transparent}
-.zoom a:hover,.zoom a:focus-visible,.zoom a.on{border-color:var(--gold);background:#f0b94f26;outline:0}
-.zoom a span{position:absolute;left:8px;bottom:8px;background:var(--cream);color:#1c1430;font-weight:700;font-size:15px;line-height:1.2;padding:6px 10px;opacity:0;white-space:nowrap}
-.zoom a:hover span,.zoom a:focus-visible span,.zoom a.on span{opacity:1}
-.rooms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.zoom a:hover,.zoom a:focus-visible{border-color:var(--gold);background:#f0b94f26;outline:0}
+.zoom a span{position:absolute;left:8px;bottom:8px;background:var(--cream);color:#1c1430;font-weight:700;font-size:15px;line-height:1.2;padding:6px 10px}
+.rooms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0 20px}
 .rooms a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:500}
-.rooms a::before{content:"";flex:none;width:14px;height:14px;background:var(--k)}
+.rooms a::before{content:"";flex:none;width:18px;height:18px;border:4px solid var(--k)}
+.rooms a.in::before{background:var(--k)}
 .rooms a:hover{text-decoration:underline}
-@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.zoom a span{display:none}}
+.live{display:block;width:100%;border:6px solid #120d22;image-rendering:pixelated}.live+img{display:none}
+html:not(.play) .live{display:none}html:not(.play) .live+img{display:block}
+@media(min-width:801px) and (max-width:1050px){.stage{height:auto!important}#world{flex:none;aspect-ratio:5/4}}
+@media(max-width:1050px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding:24px 16px}.stage{height:min(82svh,860px)}.rooms{grid-template-columns:1fr 1fr}.hero>nav{order:3}}
+@media(min-width:1051px){.hero{grid-template-rows:auto auto;align-content:center}.hero>.stage,.hero>.map{grid-column:2;grid-row:1/3}.stage{justify-self:end;width:min(100%,calc((min(100svh - 40px,960px) - 144px)*1.25 + 12px));height:auto}#world{flex:none;aspect-ratio:5/4}.hero>.intro{align-self:end}.hero>nav{align-self:start}}
+@media(max-width:600px){.hero{gap:18px;padding:20px 0 28px}.hero>.intro,.hero>nav{padding:0 16px}.hero .lead{margin:10px 0 0;font-size:18px}.stage{height:min(78svh,640px);border-width:6px 0}.card{grid-template-columns:minmax(0,1fr);min-height:172px;align-content:start}.card .btn{justify-self:start}.map{margin:0 16px}}
+@media(max-height:500px){.hero{min-height:0}.stage{width:100%;height:calc(100svh - 12px)!important}#world{flex:1!important;aspect-ratio:auto!important}.card{min-height:72px;padding-block:8px;grid-template-columns:minmax(0,1fr) auto}.card h2{font-size:20px}}
 </style>
 <section class="hero" id="top">
-  <div>
-    <h1>Hi, I'm Kirby. Pick a room.</h1>
-    <p class="lead">I'm a junior software developer in Quezon City, Philippines. This is the pixel office I built to watch my AI agents work, and every room in it opens one of my projects.</p>
-    <nav aria-label="Projects"><ul class="rooms">
-      <li><a href="#haven" style="--k:#f08cc0">Haven Claws</a></li>
-      <li><a href="#work" style="--k:#7ea2ff">Day job</a></li>
-      <li><a href="#cis" style="--k:#fff">Bank CIS form</a></li>
-      <li><a href="#office" style="--k:#a66bff">Office and brain</a></li>
-      <li><a href="#elsewhere" style="--k:#f0b94f">The Elsewhere</a></li>
-      <li><a href="#school" style="--k:#3fb6b0">School builds</a></li>
-      <li><a href="#about" style="--k:#d2384d">About me</a></li>
-    </ul></nav>
+  <div class="intro">
+    <h1>Hi, I'm Kirby. Walk around my office.</h1>
+    <p class="lead">I'm a junior software developer in Quezon City, Philippines. Every room here is something I built.</p>
+  </div>
+  <div class="stage">
+    <canvas id="world" tabindex="0" role="application" aria-label="A pixel-art office you can walk around with the arrow keys. Every room is also a link in the list of projects."></canvas>
+    <div class="card" aria-live="polite">
+      <div><h2 id="card-name">You're the one in yellow</h2><p id="card-text"></p></div>
+      <a class="btn" id="card-go" href="#haven" hidden>Open this room</a>
+    </div>
+    <div class="tools"><span id="card-count">7 rooms to visit</span><button type="button" id="lights">Turn the lights on</button></div>
   </div>
   <div class="map"><div class="zoom" id="zoom">
     <img class="px" src="img/office.png" width="960" height="768" alt="Pixel-art office seen from above, with a studio, a pink nail lab, a library, a boss office, a work room and a break room.">
@@ -80,6 +115,15 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     <a href="#work" style="left:69.8%;top:41.6%;width:29.4%;height:33.4%"><span>Day job</span></a>
     <a href="#school" style="left:.6%;top:75.4%;width:98.6%;height:23.6%"><span>School builds</span></a>
   </div></div>
+  <nav aria-label="Projects"><ul class="rooms">
+      <li><a href="#haven" data-visit="haven" style="--k:#f08cc0">Haven Claws</a></li>
+      <li><a href="#work" data-visit="work" style="--k:#7ea2ff">Day job</a></li>
+      <li><a href="#cis" data-visit="cis" style="--k:#fff">Bank CIS form</a></li>
+      <li><a href="#office" data-visit="office" style="--k:#a66bff">Office and brain</a></li>
+      <li><a href="#elsewhere" data-visit="elsewhere" style="--k:#f0b94f">The Elsewhere</a></li>
+      <li><a href="#school" data-visit="school" style="--k:#3fb6b0">School builds</a></li>
+      <li><a href="#about" data-visit="about" style="--k:#ff7285">About me</a></li>
+  </ul></nav>
 </section>
 
 <style>
@@ -90,7 +134,16 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 36px;padding:0}
 .facts dt{font-size:16px;line-height:1.4}.facts dd{margin:0;font:600 clamp(34px,5vw,54px)/1.1 "Pixelify Sans",sans-serif}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:260px}.facts{grid-template-columns:minmax(0,1fr);gap:18px}}
+#haven{--b:#8e2f58}
+.clash{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:20px;align-items:center;background:#451330;color:#ffe9f3;padding:clamp(18px,3vw,36px);margin:0 0 44px;--b:#f08cc0;--c:#451330}
+.clash h3{font-size:26px}.tiny{font-size:15px;margin:16px 0 0}#clash-say{font-weight:700;min-height:4.8em}
+.phone{align-self:stretch;background:#fff;color:#451330;border:6px solid #1f0615;border-radius:22px;padding:16px 14px;display:flex;flex-direction:column;gap:8px}
+.phone b{font-size:17px}.phone button{min-height:44px;font:500 16px Figtree,sans-serif;cursor:pointer;border:2px solid #8e2f58;background:#fff;color:inherit}
+.phone button[aria-pressed=true]{background:#f9d3e6;font-weight:700}.phone button:disabled{cursor:default;border-color:#d9c3cd;color:#77606b;background:#f6eff2;text-decoration:line-through}
+.phone .send{margin-top:auto;background:#8e2f58;color:#fff;font-weight:700}.phone .send:disabled{text-decoration:none;color:#77606b;background:#f6eff2}
+.phone p{font-size:15px;line-height:1.35;margin:0;min-height:4.1em}.phone p.bad{color:#a3112f;font-weight:700}.phone p.ok{color:#17613a;font-weight:700}
+@media(max-width:900px){.clash{grid-template-columns:1fr 1fr;gap:16px 10px}.clash-say{grid-column:1/-1}}
+@media(max-width:600px){.clash{margin-inline:-16px;padding-inline:12px}.phone{padding:14px 9px}.phone button{font-size:15px;padding:0 2px}#clash-say{min-height:3.2em}.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:260px}.facts{grid-template-columns:minmax(0,1fr);gap:18px}}
 </style>
 <section id="haven">
   <h2>Haven Claws</h2>
@@ -99,6 +152,15 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
   <div class="shots">
     <figure><img src="img/haven-admin.webp" width="1180" height="1073" alt="Admin calendar for December 2026 with bookings colored by location."><figcaption>The owner's calendar, one color per location. Names are test data.</figcaption></figure>
     <figure><img src="img/haven-book.webp" width="640" height="1386" loading="lazy" alt="Phone screen for picking a date and time."><figcaption>Picking a time on a phone.</figcaption></figure>
+  </div>
+  <div class="clash" id="try-haven">
+    <div class="clash-say"><h3>Book the same slot from two phones</h3>
+      <p>Pick Saturday 1:00 PM on both phones, then press Send on each. Only one can have it.</p>
+      <p id="clash-say" role="status">Both phones loaded the same free times.</p>
+      <button class="btn" type="button" id="clash-reset">Start again</button>
+      <p class="tiny">A small replica I made for this page. The clients are made up and nothing is sent.</p></div>
+    <div class="phone" data-who="Client A"></div>
+    <div class="phone" data-who="Client B"></div>
   </div>
   <dl class="facts">
     <div><dt>from first commit to live, October 14 to November 29, 2026</dt><dd>46 days</dd></div>
@@ -109,17 +171,17 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     <div><h3>The hard part was the rules</h3><p>Deposits, timed holds, late fees, reschedules, price quotes and no-shows all change what a client may do next. Those decisions live in plain functions with their own tests, so the screens can't disagree with each other.</p></div>
     <div><h3>The test runner uses no AI</h3><p>I wrote a small tool that reads click-through flows from Markdown files and plays them with Playwright. The same steps run the same way every time, and a failure comes back as a short report.</p></div>
   </div>
-  <details class="case" id="case-haven"><summary>Case study: two clients, one time slot</summary>
+  <details class="case" id="case-haven"><summary>Case study: two clients, one time slot</summary><div class="file">
     <h4>The problem</h4><p>Two people can open the same free time and both press Send. Without a guard, both would believe they had it.</p>
     <h4>What I built</h4><p>Every time slot has a version number that the database changes on each save. The booking page sends back the version it loaded. If the slot has changed since then, the server refuses the booking and asks the client to pick again. The database also checks at the moment of saving, for two requests that arrive together.</p>
     <h4>What went wrong</h4><p>My page first guessed the reason for a refusal from the words in the error message. A tester who already had an unpaid booking was told "That time was just taken" about a time that was free. Now the server marks "this time is gone" with its own status code, and the page never reads the wording.</p>
-    <h4>What I took from it</h4><p>A person can only fix a problem if the app names the right one. Error messages are for people, and status codes are for code.</p>
+    <h4>What I took from it</h4><p>A person can only fix a problem if the app names the right one. Error messages are for people, and status codes are for code.</p></div>
   </details>
-<details class="case" id="case-haven-outage"><summary>Case study: when production ran out of connections</summary>
+<details class="case" id="case-haven-outage"><summary>Case study: when production ran out of connections</summary><div class="file">
     <h4>The problem</h4><p>About two weeks after launch, my alert emails started reporting server errors. Some requests could not reach the database at all.</p>
     <h4>What I found</h4><p>The hosted database allowed 15 connections in total. My API had never been given a limit, so its library could try to open up to 100. During a deploy, two copies of the API also run at once and share the same 15.</p>
     <h4>The fix</h4><p>I capped each copy at 6 connections and wrote the reason into the setup guide. The alerts had a bug too: they always said the failing page was "unmatched". I fixed that and added a test, so the next alert says where to look.</p>
-    <h4>What I took from it</h4><p>When a service has a fixed limit, the app needs its own smaller one.</p>
+    <h4>What I took from it</h4><p>When a service has a fixed limit, the app needs its own smaller one.</p></div>
   </details>
   <p class="stack-line">.NET 10, ASP.NET Core, Blazor WebAssembly PWA, PostgreSQL on Supabase, EF Core, Render, GitHub Actions. The code is private.</p>
 </section>
@@ -137,7 +199,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
   <div class="two" style="align-items:center">
     <div><h2>Day job</h2>
     <p class="lead" style="margin-top:14px">I'm a Junior Software Developer at <a href="https://erpcodex.com/">Codex Business Solutions</a>. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation. My first project was Nexus, the company's flagship business system. I now work on Scribe, a healthcare app that works offline. The code belongs to the company and its clients, so there are no screenshots or client names here.</p></div>
-    <img class="px room" src="img/room-work.png" width="284" height="254" loading="lazy" alt="Pixel-art work room with two desks and a padlock on the sign.">
+    <canvas class="live" data-room="work" data-view="326,160,152,126" role="img" aria-label="The work room, live from the office map: two people at their desks."></canvas><img class="px room" src="img/room-work.png" width="284" height="254" loading="lazy" alt="Pixel-art work room with two desks and a padlock on the sign.">
   </div>
   <div class="two job">
     <div id="scribe"><h3>Scribe</h3>
@@ -179,12 +241,12 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <button class="btn" id="clear" type="button">Clear signature</button>
     </div>
   </div>
-  <details class="case" id="case-cis"><summary>Case study: a paper form that saves itself</summary>
+  <details class="case" id="case-cis"><summary>Case study: a paper form that saves itself</summary><div class="file">
     <h4>The problem</h4><p>The bank form is long, and it asks for photos of several IDs. A refresh halfway through should not mean starting again.</p>
     <h4>What I built</h4><p>Registration is split into seven steps, and each draft is kept in the browser. Photos can be several megabytes each, enough to fill the browser's storage and make saving fail. Drafts keep the typed answers only, and the photos stay in memory until the form is sent.</p>
     <h4>Saving it safely</h4><p>One person's registration touches more than ten tables. They all save inside one transaction, so a failure leaves nothing half-written.</p>
     <h4>What I would do next</h4><p>Let the database hand out customer numbers, so two registrations at the same second can never get the same one. Then add automated tests, which this project does not have yet.</p>
-    <h4>My part</h4><p>I wrote most of it: 47 of the 52 commits, with help from a teammate on setup and the database migration.</p>
+    <h4>My part</h4><p>I wrote most of it: 47 of the 52 commits, with help from a teammate on setup and the database migration.</p></div>
   </details>
 </section>
 
@@ -193,7 +255,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 </style>
 <section id="office">
   <div class="two" style="align-items:center">
-    <img class="px room" src="img/room-brain.png" width="310" height="282" loading="lazy" alt="Pixel-art library with bookshelves, one worker at a desk and another holding a tablet, under a sign that says Skills and Brain.">
+    <canvas class="live" data-room="office" data-view="323,0,154,144" role="img" aria-label="The library, live from the office map: a librarian and an AI agent at work."></canvas><img class="px room" src="img/room-brain.png" width="310" height="282" loading="lazy" alt="Pixel-art library with bookshelves, one worker at a desk and another holding a tablet, under a sign that says Skills and Brain.">
     <div><h2>Keobi's Office and my-brain</h2>
     <p class="lead" style="margin-top:14px">I code with several AI agents. This office lets me see what each one is doing, and a shared notebook teaches them all how I work.</p></div>
   </div>
@@ -201,12 +263,12 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     <div><h3>The office</h3><p>A local web app reads the session logs of Claude Code, Codex, Antigravity and Gemini CLI. Each session becomes a character at a desk, with a speech bubble for its current step. It holds up a question mark when it needs me.</p><p>The whole scene is drawn in code on a canvas. It only watches: it never starts an agent or writes to a repo.</p></div>
     <div><h3>The brain</h3><p>An Obsidian vault holds my coding standards, project decisions, reusable skills and a library of 29 bug-fix notes. Every agent reads the same rules, so I can switch tools without starting over.</p><p>I plan the work, agents help write it, and I test it by hand before it merges.</p></div>
   </div>
-  <details class="case" id="case-office"><summary>Case study: the version I threw away</summary>
+  <details class="case" id="case-office"><summary>Case study: the version I threw away</summary><div class="file">
     <h4>The problem</h4><p>With several AI agents open at once, I could not tell which one was working and which one was waiting for me.</p>
     <h4>The first version</h4><p>It could chat with agents, run scripts and store its history in a database. After about a week I saw that I still did my real work in the editor, and the app was one more place to manage.</p>
     <h4>What I changed</h4><p>I removed the chat, the scripts and the database. The tools already write session logs, so the office only reads those logs and draws what it finds. Everything is rebuilt from them each time it starts.</p>
     <h4>The hard part</h4><p>Those log formats are not documented and can change with any update. Each tool has its own reader, every field is treated as optional, and a line it cannot read is skipped. If a tool changes its format, there is one place to fix, with tests around it.</p>
-    <h4>What I took from it</h4><p>Removing features made it the tool I needed.</p>
+    <h4>What I took from it</h4><p>Removing features made it the tool I needed.</p></div>
   </details>
   <p class="stack-line">ASP.NET Core, Blazor, HTML canvas, SQLite, xUnit, PowerShell, Obsidian, Markdown.</p>
 </section>
@@ -214,6 +276,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 <style>
 #elsewhere{background:#10192e;padding-top:0}
 .banner{width:100vw;max-width:none;margin:0 calc(50% - 50vw) clamp(32px,5vw,56px);height:clamp(190px,30vw,440px);object-fit:cover}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.banner{animation:doors linear both;animation-timeline:view()}@keyframes doors{from{object-position:44% 50%}to{object-position:56% 50%}}}}
 .film{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 </style>
 <section id="elsewhere">
@@ -231,11 +294,11 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <img src="img/elsewhere-09.webp" width="640" height="1138" loading="lazy" alt="Episode frame: a gloved hand offering a key tagged 4117.">
     </div>
   </div>
-  <details class="case" id="case-elsewhere"><summary>Case study: making episodes like software</summary>
+  <details class="case" id="case-elsewhere"><summary>Case study: making episodes like software</summary><div class="file">
     <h4>The problem</h4><p>AI images drift. A character's face can change between scenes, and it is easy to notice only after the whole video has been rendered.</p>
     <h4>What I built</h4><p>Every character has reference images and notes. Before any voice or video is made, a storyboard shows one frame for each scene, and I fix single frames until it is right. A build script then times each scene to the voice and adds captions, music and sound.</p>
     <h4>Checking it</h4><p>After a render, a script measures the video for sudden jumps in the picture. It flagged several in the Episode 1 draft, mostly in the first four seconds.</p>
-    <h4>Where it is now</h4><p>Those jumps are the next thing to fix before anything is released.</p>
+    <h4>Where it is now</h4><p>Those jumps are the next thing to fix before anything is released.</p></div>
   </details>
 </section>
 
@@ -248,6 +311,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 .role{font-weight:700;color:#ffd36b;margin-bottom:12px}
 .game{display:block;border:6px solid #0c2f31}.game:hover{border-color:#ffd36b}
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.phones img{border:4px solid #0c2f31;border-radius:14px}
+@media(max-width:600px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scroll-padding:16px}.phones img{flex:none;width:62%;scroll-snap-align:start}}
 .photo{width:100%;border:6px solid #0c2f31}
 @media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;gap:14px;align-items:baseline}}
 </style>
@@ -270,11 +334,11 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <li>Scan the QR code and send a PDF from your phone.</li>
       <li>Print it, and the points pay for the pages.</li>
     </ol>
-  <details class="case" id="case-bottle2print"><summary>Case study: three parts that have to agree</summary>
+  <details class="case" id="case-bottle2print"><summary>Case study: three parts that have to agree</summary><div class="file">
     <h4>The problem</h4><p>One visit uses a card reader, bottle sensors, a phone upload and a printer. The points have to match what really went into the machine.</p>
     <h4>How we split it</h4><p>The Arduino handles the parts you touch: the card reader, the sensors and the servo. The ESP32 sends each bottle to the server over Wi-Fi, along with a regular "still here" signal. The PHP app keeps the accounts, the points and the print jobs, so there is one place that knows your balance.</p>
     <h4>Printing from a phone</h4><p>You scan a QR code on the machine and upload a PDF, so nobody has to plug in a flash drive.</p>
-    <h4>What I would do next</h4><p>Test the server side without the machine by sending it recorded sensor events.</p>
+    <h4>What I would do next</h4><p>Test the server side without the machine by sending it recorded sensor events.</p></div>
   </details>
 
   <div class="build two" style="align-items:center">
@@ -294,11 +358,11 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <p>A booking site with separate areas for customers, barbers and the owner. Customers pick a barber and a time slot and send a GCash payment. The owner handles walk-ins, services and earnings, with monthly reports.</p>
       <p>Three of us built it over about ten weeks. I wrote 87 of the 296 commits, mostly on booking, time slots, payments and walk-ins.</p>
       <p class="stack-line">PHP, MySQL, JavaScript, PHPMailer.</p>
-      <details class="case" id="case-jof"><summary>Case study: one time slot, several barbers</summary>
+      <details class="case" id="case-jof"><summary>Case study: one time slot, several barbers</summary><div class="file">
     <h4>The problem</h4><p>A shop with several barbers can take several customers at the same time. Closing a time after the first booking would lose business, and never closing it would overbook the shop.</p>
     <h4>How it works</h4><p>For each time, the site counts the bookings that are not cancelled and compares them with the number of barbers marked as available. The time closes only when every barber is taken, and it opens again when someone cancels.</p>
     <h4>What took the longest</h4><p>Customers and walk-ins share the same times, and one visit can include several people. A good share of my commits went into keeping both sides in step.</p>
-    <h4>What I would do next</h4><p>Have the database refuse an extra booking as well, the way I later did in Haven Claws.</p>
+    <h4>What I would do next</h4><p>Have the database refuse an extra booking as well, the way I later did in Haven Claws.</p></div>
   </details>
     </div>
     <figure style="margin:0"><img class="photo" src="img/jof-booking.webp" width="1280" height="800" loading="lazy" alt="Jack of Fades booking form with date, time slot, service, haircut, add-on, barber and payment options."><img class="photo" style="margin-top:14px" src="img/jof-admin.webp" width="1040" height="580" loading="lazy" alt="Admin table of pending customers with Approve and Cancel buttons."><figcaption>The customer's booking form and the owner's approval list. Names are sample data.</figcaption></figure>
@@ -312,10 +376,10 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <p>A 5 by 6 board where any full line wins, even the two-square corners. Play a friend or a computer with three difficulty levels. First to five rounds takes it.</p>
       <a class="btn" href="tictactoe/index.html">Play it now</a>
       <a class="btn" style="--b:#0f4346;--c:#fff6e2" href="https://github.com/Keobiii1/TicTacToe">See the code</a>
-      <details class="case" id="case-tictactoe"><summary>Case study: teaching the computer to block</summary>
+      <details class="case" id="case-tictactoe"><summary>Case study: teaching the computer to block</summary><div class="file">
     <h4>The problem</h4><p>On this board, two squares in a corner are enough to win. A computer that plays at random loses almost at once.</p>
     <h4>How Expert thinks</h4><p>It checks in order. Can I win now? Can you win next turn? If so, it takes that square. Then it moves to guard the corners, and only after that does it pick at random.</p>
-    <h4>What I would do next</h4><p>The three levels are three copies of nearly the same file. I would keep one game with three small sets of rules.</p>
+    <h4>What I would do next</h4><p>The three levels are three copies of nearly the same file. I would keep one game with three small sets of rules.</p></div>
   </details>
     </div>
   </div>
@@ -327,10 +391,10 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <p>An Android app for booking the school's four computer labs. A section picks a lab, time, date and purpose, and an admin accepts or declines the request.</p>
       <p>Approved bookings appear on a shared calendar that updates live, so everyone sees when a lab is taken.</p>
       <p class="stack-line">Java, Android, Firebase Authentication, Cloud Firestore.</p>
-      <details class="case" id="case-lab"><summary>Case study: a schedule everyone sees at once</summary>
+      <details class="case" id="case-lab"><summary>Case study: a schedule everyone sees at once</summary><div class="file">
     <h4>The problem</h4><p>Several sections share four computer labs, and each one needs to know which are taken.</p>
     <h4>How it works</h4><p>A request starts as "To Be Reviewed", and an admin approves or declines it. The calendar listens to the database and shows approved requests only, so it changes on every phone without a refresh.</p>
-    <h4>What I would do next</h4><p>The app leaves clashes to the admin. I would have it warn when a lab is already booked for that time.</p>
+    <h4>What I would do next</h4><p>The app leaves clashes to the admin. I would have it warn when a lab is already booked for that time.</p></div>
   </details>
     </div>
     <figure style="margin:0"><div class="phones"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt="Student home screen with buttons to reserve a lab, view the schedule and see requests."><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt="Reservation form with section, lab, time, date and purpose."><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt="Admin screen with Accept and Decline buttons."></div><figcaption>Screens redrawn from the app's layout files, with sample data.</figcaption></figure>
@@ -347,7 +411,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     </div>
     <a class="btn" style="margin-top:24px" href="https://github.com/Keobiii1/Webprog_Website">See the January code</a>
   </div>
-  <img class="px room" style="margin-top:56px" src="img/room-breakroom.png" width="952" height="186" loading="lazy" alt="Pixel-art break room with sofas, a table-tennis table and arcade machines.">
+  <canvas class="live" data-room="school" data-view="0,288,480,94" style="margin-top:56px" role="img" aria-label="The break room, live from the office map, with sofas, table tennis and arcade machines."></canvas><img class="px room" style="margin-top:56px" src="img/room-breakroom.png" width="952" height="186" loading="lazy" alt="Pixel-art break room with sofas, a table-tennis table and arcade machines.">
 </section>
 
 <style>
@@ -364,34 +428,79 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
       <p>Away from work I tinker with custom Android ROMs, PC hardware and small electronics.</p>
       <a class="btn" href="https://www.linkedin.com/in/kirby-gonatice-a145492b8/">Connect on LinkedIn</a><a class="btn" href="mailto:kirbygonatice@gmail.com">Email me</a><a class="btn" href="https://github.com/Keobiii1">Find me on GitHub</a><a class="btn" href="https://www.facebook.com/keobiiii/">Facebook</a><a class="btn" href="https://www.instagram.com/_keobs/">Instagram</a><a class="btn" style="--b:#fff6e2;--c:#5a0f22" href="#top">Back to the map</a>
     </div>
-    <div class="me"><img src="img/kirby.webp" width="1000" height="1150" loading="lazy" alt="Portrait of Kirby in a gray suit and maroon tie."><img class="px" src="img/room-boss.png" width="324" height="234" loading="lazy" alt="Pixel-art boss office: a character in a crown at a desk on a red carpet."></div>
+    <div class="me"><img src="img/kirby.webp" width="1000" height="1150" loading="lazy" alt="Portrait of Kirby in a gray suit and maroon tie."><canvas class="live" data-room="about" data-view="150,162,166,108" role="img" aria-label="The boss office, live from the office map: a character in a crown at a desk."></canvas><img class="px" src="img/room-boss.png" width="324" height="234" loading="lazy" alt="Pixel-art boss office: a character in a crown at a desk on a red carpet."></div>
   </div>
 </footer>
 
+<button class="dock" id="dock" type="button" popovertarget="rooms-menu" aria-label="Rooms"><canvas id="mini-map" width="260" height="208"></canvas><i></i></button>
+<div id="rooms-menu" popover><nav aria-label="Rooms"><ul class="rooms" id="menu-list"></ul></nav></div>
+<dialog id="viewer" aria-label="Larger picture"><form method="dialog"><button class="btn">Close</button></form><img alt=""></dialog>
+
+<script src="office.js"></script>
 <script>
 {
-  // Map: zoom into the room, then go to its section
-  const zoom = document.getElementById('zoom');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  zoom.addEventListener('click', e => {
-    const a = e.target.closest('a');
-    if (!a || calm.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    const x = (a.offsetLeft + a.offsetWidth / 2) / zoom.offsetWidth * 100;
-    const y = (a.offsetTop + a.offsetHeight / 2) / zoom.offsetHeight * 100;
-    zoom.style.transformOrigin = `${x}% ${y}%`;
-    zoom.style.transform = 'scale(2.2)';
-    setTimeout(() => {
-      location.hash = a.hash;
-      setTimeout(() => { zoom.style.transform = ''; }, 700);
-    }, 480);
-  });
-  // Hovering a name in the list lights up its room
-  for (const link of document.querySelectorAll('.rooms a')) {
-    const room = zoom.querySelector(`a[href="${link.hash}"]`);
-    for (const on of ['mouseenter', 'focus']) link.addEventListener(on, () => room.classList.add('on'));
-    for (const off of ['mouseleave', 'blur']) link.addEventListener(off, () => room.classList.remove('on'));
+  // The small map: shows which room you are reading and opens the list of rooms
+  const dock = document.getElementById('dock'), menu = document.getElementById('rooms-menu');
+  document.getElementById('menu-list').innerHTML = '<li><a href="#top" style="--k:#fff6e2">Back to the office</a></li>' + document.querySelector('.hero .rooms').innerHTML;
+  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.hidePopover(); });
+  const areas = { elsewhere:[0,0,33,38], haven:[33,0,34,38], office:[67,0,33,38], cis:[0,41,31,34], about:[31,41,37,34], work:[68,41,32,34], school:[0,76,100,24] };
+  const mark = dock.querySelector('i');
+  const spots = Object.keys(areas).map(id => document.getElementById(id));
+  const where = () => {
+    dock.classList.toggle('show', !!window.officeWorld && document.getElementById('top').getBoundingClientRect().bottom < innerHeight * .4);
+    const now = spots.filter(s => s.getBoundingClientRect().top < innerHeight * .5).sort((a, b) => b.offsetTop - a.offsetTop)[0];
+    if (!now) return;
+    const [x, y, w, h] = areas[now.id];
+    mark.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+  };
+  addEventListener('scroll', where, { passive: true }); addEventListener('resize', where); where();
+
+  // Tap a picture to see it full size
+  const viewer = document.getElementById('viewer'), big = viewer.querySelector('img');
+  for (const pic of document.querySelectorAll('.shots img, .photo, .phones img')) {
+    pic.classList.add('zoomable'); pic.tabIndex = 0; pic.setAttribute('role', 'button');
+    const open = () => { big.src = pic.src; big.alt = pic.alt; big.width = pic.getAttribute('width'); big.height = pic.getAttribute('height'); big.classList.toggle('fit', big.height > big.width); viewer.showModal(); viewer.scrollTo(0, 0); };
+    pic.addEventListener('click', open);
+    pic.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   }
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
+  // Two phones, one slot. Each phone keeps the version it loaded; the "server" refuses an old one.
+  const times = ['Sat 10:00 AM', 'Sat 1:00 PM', 'Sat 4:00 PM'];
+  const say = document.getElementById('clash-say'), phones = [...document.querySelectorAll('.phone')];
+  let server, state;
+  const start = () => {
+    server = times.map(() => ({ version: 1, owner: null }));
+    state = phones.map(() => ({ loaded: server.map(s => ({ ...s })), pick: null, note: 'Pick a time.', kind: '', done: false }));
+    say.textContent = 'Both phones loaded the same free times.';
+    phones.forEach(draw);
+  };
+  const draw = (box, i) => {
+    const p = state[i];
+    box.replaceChildren(Object.assign(document.createElement('b'), { textContent: box.dataset.who }));
+    times.forEach((time, k) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: time, disabled: p.done || !!p.loaded[k].owner });
+      b.setAttribute('aria-pressed', p.pick === k);
+      b.onclick = () => { p.pick = k; p.note = 'Ready to send.'; p.kind = ''; draw(box, i); box.querySelectorAll('button')[k].focus(); };
+      box.append(b);
+    });
+    box.append(Object.assign(document.createElement('p'), { textContent: p.note, className: p.kind }));
+    const send = Object.assign(document.createElement('button'), { type: 'button', className: 'send', textContent: p.done ? 'Booked' : 'Send', disabled: p.done || p.pick === null });
+    send.onclick = () => {
+      const k = p.pick, slot = server[k], who = box.dataset.who;
+      if (slot.version === p.loaded[k].version) {
+        slot.version++; slot.owner = who; p.done = true; p.note = `${times[k]} is yours.`; p.kind = 'ok';
+        say.textContent = `${who} sent version 1 and the server still had version 1, so it saved. The slot is now version 2. The other phone doesn't know yet.`;
+      } else {
+        p.loaded = server.map(s => ({ ...s })); p.pick = null; p.note = 'That time was just taken. Please pick another.'; p.kind = 'bad';
+        say.textContent = `${who} sent version 1, but the slot is already version 2. The server refused it and sent back fresh times.`;
+      }
+      draw(box, i);
+    };
+    box.append(send);
+  };
+  document.getElementById('clash-reset').onclick = start;
+  start();
 
   // A link to a case study opens it
   const moved = { '#case-offline': 'scribe', '#case-tests': 'nexus', '#case-billing': 'nexus' };
