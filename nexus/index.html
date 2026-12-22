@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexus, Kirby Gonatice</title>
-<meta name="description" content="A business system for HR, finance, inventory and sales. What I built, including billing that cannot charge twice and 3,389 automated tests.">
+<meta name="description" content="A business system for HR, finance, inventory and sales. What I built, including billing that skips cycles it has already billed and 3,389 automated tests.">
 <meta property="og:title" content="Nexus, Kirby Gonatice">
-<meta property="og:description" content="A business system for HR, finance, inventory and sales. What I built, including billing that cannot charge twice and 3,389 automated tests.">
+<meta property="og:description" content="A business system for HR, finance, inventory and sales. What I built, including billing that skips cycles it has already billed and 3,389 automated tests.">
 <meta property="og:image" content="https://keobiii1.github.io/img/share.png">
 <link rel="icon" href="../img/room-boss.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,9 +53,9 @@
 <article class="study" id="case-billing">
   <h2>Billing each cycle once</h2>
   <h4>The problem</h4><p>Subscriptions needed invoices on schedule, for companies in different time zones. A restart in the middle of a run must not bill anyone twice.</p>
-    <h4>What I built</h4><p>A background service works out "today" from each company's own time zone. The database holds a unique key for each subscription and cycle, so a second attempt is refused there even if the code tries again. Each subscription saves on its own, so one bad record cannot undo the rest.</p>
-    <h4>When something is not ready</h4><p>If an order is still a draft, the service skips it and tries again on a later run, so the cycle is not lost.</p>
-    <h4>What I took from it</h4><p>A rule about money belongs in the database, where a restart cannot skip it.</p>
+    <h4>What I built</h4><p>A background service works out "today" from each company's own time zone. Before it bills a cycle, it looks for an order that already covers it, and skips the cycle if it finds one. The new order and the next billing date are saved together, so a restart cannot leave one without the other.</p>
+    <h4>When one subscription fails</h4><p>The service logs the error and carries on with the rest. The failed one keeps its billing date, so a later run tries it again.</p>
+    <h4>What I took from it</h4><p>A restart wipes what the service remembers, so it has to check the saved orders instead.</p>
 </article>
 
 <article class="study" id="case-tests">
@@ -83,7 +83,7 @@ const show = () => times.forEach((t, i) => {
 });
 $('run').onclick = () => {
   $('say').textContent = names.map((n, i) => {
-    if (billed[i]) return `${n}: already billed for December, so it's refused.`;
+    if (billed[i]) return `${n}: already billed for December, so it's skipped.`;
     if (times[i][later].startsWith('Nov')) return `${n}: still November there, so it waits.`;
     billed[i] = true;
     return `${n}: invoice sent.`;
