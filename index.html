@@ -56,7 +56,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 <section class="hero" id="top">
   <div>
     <h1>Hi, I'm Kirby. Pick a room.</h1>
-    <p class="lead">I'm a software developer in Quezon City, Philippines. This is the pixel office I built to watch my AI agents work, and every room in it opens one of my projects.</p>
+    <p class="lead">I'm a junior software developer in Quezon City, Philippines. This is the pixel office I built to watch my AI agents work, and every room in it opens one of my projects.</p>
     <nav aria-label="Projects"><ul class="rooms">
       <li><a href="#haven" style="--k:#f08cc0">Haven Claws</a></li>
       <li><a href="#work" style="--k:#7ea2ff">Day job</a></li>
@@ -120,7 +120,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 <section id="work">
   <div class="two" style="align-items:center">
     <div><h2>Day job</h2>
-    <p class="lead" style="margin-top:14px">Since February 2026 I've worked full time on business software, first an ERP and now an offline-first healthcare app. The code and names belong to my employer, so this room describes the work without screenshots.</p></div>
+    <p class="lead" style="margin-top:14px">I'm a Junior Software Developer at Codex Business Solutions. I started as an intern in November 2025 and became a regular employee in February 2026. I began on an ERP and now work on an offline-first healthcare app. The code belongs to the company and its clients, so there are no screenshots or client names here.</p></div>
     <img class="px room" src="img/room-work.png" width="284" height="254" loading="lazy" alt="Pixel-art work room with two desks and a padlock on the sign.">
   </div>
   <div style="margin-top:44px">
@@ -296,17 +296,19 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 
 <style>
 #about{background:#7a1830}
+.me{border:6px solid #120d22;max-width:440px;justify-self:end}.me img{width:100%}
+@media(max-width:800px){.me{justify-self:start}}
 #about .btn{margin:4px 12px 8px 0}
 </style>
 <footer id="about">
   <div class="two" style="align-items:center">
     <div><h2>The boss office</h2>
-      <p class="lead" style="margin-top:14px">That's me with the crown: Jan Kirby M. Gonatice. I like tracing a bug until I find where it really started, whether that's the screen, the API, the database or an outdated legacy script.</p>
-      <p>I studied Information Technology (Mobile and Internet Technology) at National University Fairview from 2022 to 2026 and made the Dean's List. C# and .NET are home. I also work in JavaScript, Python, Java, PHP and PowerShell.</p>
+      <p class="lead" style="margin-top:14px">I'm Jan Kirby M. Gonatice, both the one in the suit and the one with the crown. I like tracing a bug until I find where it really started, whether that's the screen, the API, the database or an outdated legacy script.</p>
+      <p>I graduated from National University Fairview in 2026 with a degree in Information Technology (Mobile and Internet Technology), and I made the Dean's List. C# and .NET are home. I also work in JavaScript, Python, Java, PHP and PowerShell.</p>
       <p>Away from work I tinker with custom Android ROMs, PC hardware and small electronics.</p>
-      <a class="btn" href="https://github.com/Keobiii1">Find me on GitHub</a><a class="btn" style="--b:#fff6e2;--c:#5a0f22" href="#top">Back to the map</a>
+      <a class="btn" href="https://www.linkedin.com/in/kirby-gonatice-a145492b8/">Connect on LinkedIn</a><a class="btn" href="https://github.com/Keobiii1">Find me on GitHub</a><a class="btn" style="--b:#fff6e2;--c:#5a0f22" href="#top">Back to the map</a>
     </div>
-    <img class="px room" src="img/room-boss.png" width="324" height="234" loading="lazy" alt="Pixel-art boss office: a character in a crown at a desk on a red carpet.">
+    <div class="me"><img src="img/kirby.webp" width="640" height="736" loading="lazy" alt="Portrait of Kirby in a gray suit and maroon tie."><img class="px" src="img/room-boss.png" width="324" height="234" loading="lazy" alt="Pixel-art boss office: a character in a crown at a desk on a red carpet."></div>
   </div>
 </footer>
 
