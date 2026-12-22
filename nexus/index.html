@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus, Kirby Gonatice</title>
+<meta name="description" content="A business system for HR, finance, inventory and sales. What I built, including billing that cannot charge twice and 3,389 automated tests.">
+<meta property="og:title" content="Nexus, Kirby Gonatice">
+<meta property="og:description" content="A business system for HR, finance, inventory and sales. What I built, including billing that cannot charge twice and 3,389 automated tests.">
+<meta property="og:image" content="https://keobiii1.github.io/img/share.png">
+<link rel="icon" href="../img/room-boss.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<main>
+<a class="back" href="../index.html#nexus">Back to my projects</a>
+<header>
+  <h1>Nexus</h1>
+  <p class="lead">NexusApp is the flagship product of Codex Business Solutions. It keeps HR, finance and inventory in one system, and I helped build it.</p>
+  <p class="when">My first project at <a href="https://erpcodex.com/">Codex Business Solutions</a>, February to September 2026</p>
+  <a class="btn" href="https://erpcodex.com/#sec-nexusapp">See NexusApp on the Codex site</a>
+</header>
+
+<section class="demo" aria-labelledby="try">
+  <div class="screen">
+    <h3>Subscriptions due December 1</h3>
+    <table>
+      <thead><tr><th>Company</th><th>Local time</th><th>Invoice</th></tr></thead>
+      <tbody>
+        <tr><td>Sample Trading, Manila</td><td id="t0"></td><td><span class="tag" id="i0">Not yet</span></td></tr>
+        <tr><td>Example Foods, Chicago</td><td id="t1"></td><td><span class="tag" id="i1">Not yet</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h2 id="try">Try to bill someone twice</h2>
+    <p style="margin-top:12px">Run billing as often as you like. Then wait 14 hours and run it again.</p>
+    <div class="row"><button class="btn" id="run" type="button">Run billing</button><button class="btn plain" id="wait" type="button">Wait 14 hours</button></div>
+    <p class="say" id="say" role="status">It's December 1 in Manila and still November 30 in Chicago.</p>
+    <p class="note">I made this small demo for this page. It isn't the real system, and both companies are made up.</p>
+  </div>
+</section>
+
+<section class="grid" aria-label="What I built">
+  <div><h3>Features across the business</h3><p>HR requests, payroll approvals, finance, inventory, sales and customer onboarding, plus 21 print and email templates.</p></div>
+  <div><h3>Tools for the floor</h3><p>Barcode scanning for stock, and clock-in with a selfie and GPS.</p></div>
+  <div><h3>Spreadsheets into a live system</h3><p>I built the kits that moved a client's inventory and customer records from Excel into the database, with checks that the totals matched.</p></div>
+</section>
+
+<article class="study" id="case-billing">
+  <h2>Billing each cycle once</h2>
+  <h4>The problem</h4><p>Subscriptions needed invoices on schedule, for companies in different time zones. A restart in the middle of a run must not bill anyone twice.</p>
+    <h4>What I built</h4><p>A background service works out "today" from each company's own time zone. The database holds a unique key for each subscription and cycle, so a second attempt is refused there even if the code tries again. Each subscription saves on its own, so one bad record cannot undo the rest.</p>
+    <h4>When something fails</h4><p>It retries a limited number of times, then flags the subscription for a person to check.</p>
+    <h4>What I took from it</h4><p>A rule about money belongs in the database, where a restart cannot skip it.</p>
+</article>
+
+<article class="study" id="case-tests">
+  <h2>Building a test suite from scratch</h2>
+  <h4>The problem</h4><p>HR, finance, inventory and sales all share the same data, so a change in one place can affect another. Checking all of it by hand takes too long to do after every change.</p>
+    <h4>What I built</h4><p>Unit tests cover the rules without a database. Integration tests save and load real records. When a test finds a defect, it keeps failing until the defect is fixed, so it is the bug report first and the safety net later. One command runs everything and exports the results to Excel for the team.</p>
+    <h4>What went wrong</h4><p>The report tool itself was dropping rows without saying so. I found it by comparing the report with the raw test run.</p>
+    <h4>The result</h4><p>3,389 cases, handed over to the team with a guide.</p>
+</article>
+<div class="bar" aria-hidden="true"><span style="flex:2772"></span><span style="flex:617"></span></div>
+<div class="key"><span>2,772 unit tests</span><span>617 integration tests</span></div>
+
+<p class="stack">C#, .NET 10, ASP.NET Core, Blazor Server, Entity Framework Core, SQL Server, Azure Blob Storage, xUnit. The code belongs to the company, so there are no real screenshots here.</p>
+<div class="row"><a class="btn" href="../scribe/index.html">See Scribe</a><a class="btn plain" href="../index.html#work">Back to my projects</a></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const times = [['Dec 1, 8:00 AM', 'Dec 1, 10:00 PM'], ['Nov 30, 6:00 PM', 'Dec 1, 8:00 AM']];
+const names = ['Sample Trading', 'Example Foods'];
+let later = 0, billed = [false, false];
+const show = () => times.forEach((t, i) => {
+  $('t' + i).textContent = t[later];
+  $('i' + i).textContent = billed[i] ? 'Sent once' : 'Not yet';
+  $('i' + i).className = 'tag' + (billed[i] ? ' on' : '');
+});
+$('run').onclick = () => {
+  $('say').textContent = names.map((n, i) => {
+    if (billed[i]) return `${n}: already billed for December, so it's refused.`;
+    if (times[i][later].startsWith('Nov')) return `${n}: still November there, so it waits.`;
+    billed[i] = true;
+    return `${n}: invoice sent.`;
+  }).join(' ');
+  show();
+};
+$('wait').onclick = () => {
+  if (later) { later = 0; billed = [false, false]; $('wait').textContent = 'Wait 14 hours'; $('say').textContent = "Started again. It's December 1 in Manila and still November 30 in Chicago."; }
+  else { later = 1; $('wait').textContent = 'Start again'; $('say').textContent = "Now it's December 1 in both places. Run billing again."; }
+  show();
+};
+show();
+</script>
+</body>
+</html>
