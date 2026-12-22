@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Old design: Kirby Gonatice, software developer</title>
+<meta name="description" content="Projects by Kirby Gonatice, a software developer in Quezon City, Philippines: booking apps, business systems, automated tests, a pixel-art agents office and more.">
+<link rel="icon" href="../../img/room-boss.png">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eceef2;--ink:#151823;--soft:#545b6e;--card:#fff;--line:#c9cfdb;--red:#c8102e;--hot:#b30d28;--head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#151823;--ink:#eef0f5;--soft:#aab1c4;--card:#212637;--line:#3a4157;--hot:#ff8294}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151823;--ink:#eef0f5;--soft:#aab1c4;--card:#212637;--line:#3a4157;--hot:#ff8294}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance;letter-spacing:-.025em}
+h2{font-size:clamp(34px,5.2vw,68px);font-weight:800;line-height:1.02}
+h3{font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin-bottom:6px}
+h4{font:700 17px/1.4 var(--body);margin:0}
+p{margin:0 0 16px;max-width:66ch}img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55}
+.btn,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:99px;font:700 16px var(--body);text-decoration:none;cursor:pointer;background:var(--b,var(--red));color:var(--c,#fff);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.wrap{padding-inline:max(20px,calc((100% - 1360px)/2))}
+section{padding-block:clamp(72px,10vw,150px)}
+/* menu */
+.menu{position:fixed;z-index:10;top:16px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:2px;padding:6px;border-radius:99px;background:#151823;color:#fff;box-shadow:0 0 0 1px #ffffff24}
+.menu a,.menu button{display:grid;place-items:center;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:inherit;font:600 15px var(--body);text-decoration:none;cursor:pointer}
+.menu a:hover,.menu button:hover{background:#ffffff1f}.menu a.on{background:#fff;color:#151823}
+.menu .mail{background:var(--red)}.menu .mail:hover{background:#fff;color:#151823}
+.menu button{width:44px;padding:0}.menu svg{width:20px;height:20px}
+/* opening */
+.top{background:var(--red);color:#fff;min-height:100svh;padding-block:84px 32px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:28px;overflow:clip}
+.stack{position:relative;display:grid;justify-items:center;align-items:end}
+.face{height:min(72svh,760px);aspect-ratio:1000/1150;overflow:hidden;border-radius:28px;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.face img{width:100%;height:100%;object-fit:cover}
+.top h1{position:absolute;left:50%;bottom:7%;translate:-50% 0;white-space:nowrap;font-size:min(11.6vw,190px);font-weight:800;line-height:.9;letter-spacing:-.045em;display:flex;gap:.2em}
+.top-foot{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
+.top-foot p{margin:0;max-width:46ch}.row{display:flex;flex-wrap:wrap;gap:10px}
+.top .btn{--b:#fff;--c:#151823}.top .btn+.btn{--b:#151823;--c:#fff}.top .btn:hover{background:#fff;color:var(--red)}
+@supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){.top h1 span{animation:apart linear both;animation-timeline:scroll();animation-range:0 90svh}.top h1 span+span{--to:9vw}.top h1 span{--to:-9vw}.top h1 span+span{--to:9vw}@keyframes apart{to{transform:translateX(var(--to))}}}}
+/* projects */
+.work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(32px,4vw,56px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:99px;background:none;color:inherit;font:600 15px var(--body);cursor:pointer}
+.chip:hover{border-color:var(--ink)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(16px,2vw,28px)}
+.tile{grid-column:span var(--w,4);text-decoration:none;display:flex;flex-direction:column}
+.tile .pic{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:var(--ar,4/3);background:var(--t,#212637)}
+.tile .pic>img,.tile .pic>canvas{width:100%;height:100%;object-fit:cover;display:block;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+.tile .pic>canvas{image-rendering:pixelated}html:not(.play) .tile canvas{display:none}.play .tile canvas+img{display:none}
+.tile:hover .pic>img,.tile:hover .pic>canvas{scale:1.04}
+.tile h3{margin:16px 0 2px;font-size:clamp(20px,1.7vw,25px)}.tile p{margin:0;color:var(--soft);font-size:16px;line-height:1.5}
+.tile:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.lead-tile{grid-row:span 2}.lead-tile .pic{flex:1;aspect-ratio:auto;min-height:420px}
+.lead-tile .pic .a{position:absolute;left:7%;top:9%;width:74%;height:auto;border-radius:14px}.lead-tile .pic .b{position:absolute;right:6%;top:22%;width:25%;height:auto;border-radius:20px;box-shadow:0 0 0 5px #451330;transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+.lead-tile:hover .pic .a{scale:1}.lead-tile:hover .pic .b{translate:0 -5%;scale:1}
+.grid.few .tile{grid-column:span 4;grid-row:auto}.grid.few .pic{aspect-ratio:4/3;min-height:0;flex:none}
+.art{position:absolute;inset:0;padding:clamp(18px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;font:700 16px var(--body)}
+.art b{font:800 clamp(56px,6.6vw,104px)/.9 var(--head);letter-spacing:-.06em}
+.art ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.art li{display:flex;justify-content:space-between;gap:8px;background:#fff;color:#151823;padding:9px 14px;border-radius:12px;font-size:15px}
+.art li span{color:#8a4b00}.tile:hover .art li span{color:#0f6b36}.art li span::after{content:"On this phone"}.tile:hover .art li span::after{content:"On the server"}
+.art .sig::before{content:"No signal"}.tile:hover .art .sig::before{content:"Signal is back"}
+.sign{position:absolute;inset:0;width:100%;height:100%}.sign path{fill:none;stroke:#1733a6;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){.tile:hover .sign path{animation:sign 1.3s ease-in-out}@keyframes sign{from{stroke-dashoffset:1}}}
+.three{position:absolute;inset:0;display:flex;justify-content:center;gap:4%;padding:8% 8% 0}.three img{width:29%;height:auto;border-radius:12px;align-self:start}.three img:nth-child(2){margin-top:9%}
+.cursor{position:fixed;z-index:9;left:0;top:0;pointer-events:none;padding:12px 20px;border-radius:99px;background:var(--red);color:#fff;font:700 15px var(--body);opacity:0;transition:opacity .15s}
+.cursor.on{opacity:1}
+.none{grid-column:1/-1}
+/* booking demo */
+.try{background:var(--card)}
+.clash{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:clamp(16px,2.4vw,36px);align-items:center}
+.clash h2{margin-bottom:18px}.clash-say{padding-right:clamp(0px,3vw,48px)}.tiny{font-size:15px;color:var(--soft);margin:18px 0 0}#clash-say{font-weight:700;min-height:5em}
+.phone{align-self:stretch;background:var(--bg);border:8px solid #151823;outline:1px solid var(--line);border-radius:36px;padding:26px 16px 18px;min-height:460px;display:flex;flex-direction:column;gap:10px}
+.phone b{font:700 19px var(--head)}.phone button{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:600 16px var(--body);cursor:pointer}
+.phone button:hover:enabled{border-color:var(--ink)}.phone button[aria-pressed=true]{border:2.5px solid var(--hot)}
+.phone button:disabled{cursor:default;text-decoration:line-through;color:var(--soft);background:none}
+.phone .send{margin-top:auto;background:var(--red);border-color:var(--red);color:#fff;font-weight:700}.phone .send:disabled{text-decoration:none;border-color:var(--line)}
+.phone p{margin:0;font-size:15px;line-height:1.4;min-height:4.2em}.phone p.bad{color:var(--hot);font-weight:700}.phone p.ok{color:light-dark(#0f6b36,#7fe0a3);font-weight:700}
+/* experience */
+.exp-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;margin-bottom:56px;align-items:end}.exp-intro p{margin:0}
+.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr) auto;gap:12px 32px;align-items:center;padding:34px 0;border-top:2px solid var(--ink);text-decoration:none}
+.job:last-of-type{border-bottom:2px solid var(--ink)}.job h3{font-size:clamp(34px,4.4vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:0;transition:translate .3s ease-out}
+.job p{margin:0}.job .pill{--b:var(--ink);--c:var(--bg)}.job:hover h3{translate:14px 0;color:var(--hot)}.job:hover .pill{background:var(--red);color:#fff}
+/* office */
+.walk{background:#151823;color:#eef0f5;--hot:#ff8294}
+.walk-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,5vw,80px);align-items:center}
+.walk-in h2{margin-bottom:18px}
+.stage{display:none;flex-direction:column;border-radius:24px;overflow:hidden;background:#0d0f17}.play .stage{display:flex}.play .still{display:none}.still{border-radius:24px}
+#world{display:block;width:100%;aspect-ratio:5/4;cursor:pointer;touch-action:pan-y;outline-offset:-4px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;min-height:96px;padding:14px 20px;background:#fff;color:#151823}
+.card h3{margin:0;font-size:21px}.card p{margin:0;font-size:16px;line-height:1.45}.card .btn:hover{background:#151823;color:#fff}
+.tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 20px;padding:4px 20px;font-size:15px}
+.tools button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 15px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(32px,6vw,100px)}
+.tools-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* contact */
+.contact{background:var(--red);color:#fff;padding-bottom:120px}
+.contact h2{margin-bottom:36px;max-width:16ch}
+.address{display:inline-block;font:800 clamp(21px,5.6vw,84px)/1.1 var(--head);letter-spacing:-.05em;text-decoration-thickness:.06em;text-underline-offset:.14em}
+.address:hover{text-decoration:none}.contact .row{margin-top:36px}.contact .btn{--b:#fff;--c:#151823}.contact .btn:hover{background:#151823;color:#fff}.contact :focus-visible,.top :focus-visible{outline-color:#fff}
+/* project sheet */
+.sheet{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+.sheet::backdrop{background:var(--bg)}html:has(.sheet[open]){overflow:hidden}
+.sheet-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:14px max(20px,calc((100% - 1160px)/2));background:var(--bg)}
+.sheet-bar .pill{--b:var(--ink);--c:var(--bg);white-space:nowrap}.sheet-bar a.pill{--b:transparent;--c:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden;text-overflow:ellipsis;display:block;line-height:48px}
+.sheet-bar .pill:hover{background:var(--red);color:#fff}
+.sheet-in{padding:clamp(28px,5vw,72px) max(20px,calc((100% - 1160px)/2)) 110px}
+.sheet header{margin-bottom:30px}.sheet header h2{font-size:clamp(38px,6.4vw,88px);overflow-wrap:break-word}.sheet .role{margin:16px 0 0;font-weight:700;color:var(--hot)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+.sheet .btn{margin:4px 8px 4px 0}.stack-line{color:var(--soft);font-size:15px;margin-top:24px}
+figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.photo,.shots img,.film img,.game img{border-radius:18px}.photo{width:100%}.game{display:block}
+.shots{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:24px;margin:40px 0;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0 0 48px;padding:32px 0;border-block:2px solid var(--ink)}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.facts dd{margin:0 0 8px;font:800 clamp(38px,5vw,64px)/1 var(--head);letter-spacing:-.05em}.facts dt{line-height:1.45}
+.case{scroll-margin-top:90px;margin-top:14px;background:var(--card);border-radius:20px;interpolate-size:allow-keywords;container-type:inline-size;overflow:clip}
+.sheet .case:first-of-type{margin-top:36px}
+.case summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;list-style:none;font:700 19px/1.35 var(--head);letter-spacing:-.01em}
+.case summary::-webkit-details-marker{display:none}
+.case summary::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat;transition:background-size .2s}
+.case[open] summary::after{background-size:100% 3px,3px 0}.case summary:hover{color:var(--hot)}
+.case::details-content{height:0;overflow:clip;transition:height .3s ease-out,content-visibility .3s allow-discrete}.case[open]::details-content{height:auto}
+.file{padding:0 24px 18px}.file h4{margin:14px 0 2px}.file p{margin-bottom:8px}
+@container(min-width:640px){.file{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:0 28px}.file p{margin:14px 0 8px}}
+.paper{background:#fff;color:#14213d;border-radius:18px;padding:24px;font-size:15px}.paper h3{border-bottom:2px solid;padding-bottom:10px;margin:0}.paper dl{display:grid;grid-template-columns:1fr 1fr;margin:0}.paper dl div{border-bottom:1px solid #c9cfdb;padding:8px 0}.paper dt{font-size:14px;color:#4c5a78}.paper dd{margin:0;font-weight:600}
+#pad{display:block;width:100%;height:170px;background:#eef3ff;border-radius:12px;touch-action:none;cursor:crosshair;margin:6px 0 14px}
+.banner{width:100%;height:clamp(170px,30vw,340px);object-fit:cover;border-radius:22px;margin-bottom:44px}.film{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}.steps li{counter-increment:s;border-top:3px solid var(--hot);padding-top:12px;line-height:1.45;font-size:16px}.steps li::before{content:counter(s);display:block;font:800 34px/1.1 var(--head)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.phones img{border-radius:14px}
+.zoomable{cursor:zoom-in}
+#viewer{border:0;border-radius:16px;padding:0;background:#151823;max-width:min(96vw,1280px);max-height:94svh;overflow:auto;overscroll-behavior:contain}#viewer::backdrop{background:#0d0f17e6}#viewer img{width:auto;max-width:none}#viewer .fit{max-width:100%}
+#viewer form{position:sticky;top:10px;left:0;z-index:1;display:flex;justify-content:flex-end;height:0;padding-right:10px}
+@media(max-width:1000px){
+ .tile{--w:6!important;--ar:4/3!important}.tile[href='#websites']{--w:12!important;--ar:2/1!important}.lead-tile{--w:12!important}.lead-tile .pic{aspect-ratio:4/3;min-height:0}.wide{--w:12!important}.grid.few .tile{grid-column:span 6}
+ .clash{grid-template-columns:1fr 1fr}.clash-say{grid-column:1/-1;padding:0}.phone{min-height:420px}
+ .walk-in,.about,.exp-intro{grid-template-columns:minmax(0,1fr)}
+ .job{grid-template-columns:minmax(0,1fr) auto}.job .when{grid-column:1/-1}.job .what{grid-column:1/-1;grid-row:3}
+ .steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;gap:16px;align-items:baseline}
+}
+@media(max-width:640px){
+ html{scroll-padding-top:20px}
+ .menu{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}.menu a{padding:0 12px}.menu .mail{display:none}
+ .top{padding-block:16px 96px;gap:22px}.stack{align-items:start}.face{width:100%;height:auto;aspect-ratio:1/1.12;border-radius:24px}.top h1{left:0;translate:none;bottom:-3%;flex-direction:column;gap:0;font-size:19vw;padding-left:12px}
+ .top h1 span{animation:none!important}.top-foot{padding-top:12px}
+ .tile,.grid.few .tile{grid-column:1/-1!important}.tile .pic{aspect-ratio:4/3}
+ .two,.facts,.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:240px}
+ .clash{gap:16px 10px}.phone{padding:20px 9px 12px;border-width:6px;border-radius:28px;min-height:400px}.phone button{font-size:15px;padding:0 2px}
+ .walk-in{margin-inline:-20px}.walk-in>div:first-child{padding-inline:20px}.stage,.still{border-radius:0}#world{aspect-ratio:auto;height:min(56svh,460px)}.card{grid-template-columns:minmax(0,1fr);min-height:176px;align-content:start}.card .btn{justify-self:start}
+ .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding:20px}.phones img{flex:none;width:64%;scroll-snap-align:start}
+ .sheet-bar a.pill{padding:0 18px}
+}
+@media(max-height:500px) and (min-width:641px){.face{height:92svh}#world{aspect-ratio:auto;height:calc(100svh - 130px)}.walk-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.menu a{padding:0 9px;font-size:14px}.menu button{width:36px}}
+@view-transition{navigation:auto}
+::view-transition-group(shot){animation-duration:.4s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(min-width:641px){.menu{top:64px!important}}
+</style>
+<noscript><style>.sheet{display:block;position:static;height:auto}.sheet-bar,.filters,.try,.tools-list,.menu button{display:none}</style></noscript>
+</head>
+<body>
+<p id="old-design" style="position:relative;z-index:5;margin:0;padding:12px 20px;background:#f7f8fe;color:#171625;font:600 15px/1.5 system-ui,sans-serif;text-align:center;max-width:none">Old design 3 of 3, first saved at 1:43 PM on December 22, 2026. It still works. <a href="../../index.html#site" style="color:#171625;font-weight:700;text-decoration:underline">Back to the current site</a></p>
+<nav class="menu" aria-label="Main">
+  <a href="#projects">Projects</a><a href="#work">Experience</a><a href="#walk">Office</a><a href="#about">About</a>
+  <a class="mail" href="#contact">Contact</a>
+  <button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</nav>
+
+<header class="top wrap" id="top">
+  <div class="stack">
+    <div class="face" id="face"><img src="../../img/kirby.webp" width="1000" height="1150" alt="Portrait of Kirby in a gray suit and maroon tie." fetchpriority="high"></div>
+    <h1><span>Kirby</span> <span>Gonatice</span></h1>
+  </div>
+  <div class="top-foot">
+    <p class="lead">I'm a junior software developer in Quezon City, Philippines. I build booking apps, business systems and the occasional machine that eats plastic bottles.</p>
+    <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="projects">
+  <div class="work-head"><h2>Projects</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects">
+      <button class="chip" type="button" data-f="" aria-pressed="true">All</button><button class="chip" type="button" data-f="work" aria-pressed="false">Work</button><button class="chip" type="button" data-f="personal" aria-pressed="false">Personal</button><button class="chip" type="button" data-f="school" aria-pressed="false">School</button><button class="chip" type="button" id="made" aria-pressed="true" hidden></button>
+    </div></div>
+  <div class="grid" id="grid">
+    <a class="tile lead-tile" href="#haven" data-tags="personal,C#,Blazor,PostgreSQL,Playwright" style="--w:8;--t:#f3bcd6"><div class="pic"><img class="a" src="../../img/haven-admin.webp" width="1180" height="1073" alt=""><img class="b" src="../../img/haven-book.webp" width="640" height="1386" alt=""></div><h3>Haven Claws</h3><p>A live booking app for a nail studio, from first commit to launch in 46 days.</p></a>
+    <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--t:#1f5c4d;--ar:3/2"><div class="pic"><div class="art"><span class="sig"></span><ul><li>Visit 1 <span></span></li><li>Visit 2 <span></span></li></ul></div></div><h3>Scribe</h3><p>A healthcare app that saves patient visits with no signal.</p></a>
+    <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--t:#2c4fae;--ar:3/2"><div class="pic"><div class="art"><b>3,389</b>automated tests</div></div><h3>Nexus</h3><p>HR, finance, inventory and sales in one business system.</p></a>
+    <a class="tile" href="#office" data-tags="personal,C#,Blazor,JavaScript" style="--w:5;--ar:5/4"><div class="pic"><canvas data-room="about" data-view="146,160,174,126"></canvas><img src="../../img/room-boss.png" width="324" height="234" alt=""></div><h3>Keobi's Office and my-brain</h3><p>A pixel office that shows what my AI agents are doing.</p></a>
+    <a class="tile" href="#elsewhere" data-tags="personal" style="--w:7;--ar:7/3.92"><div class="pic"><img src="../../img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt=""></div><h3>The Elsewhere</h3><p>A channel of strange short stories, built like a software project.</p></a>
+    <a class="tile" href="#cis" data-tags="personal,C#,Blazor,SQL Server" style="--t:#dfe7fb"><div class="pic"><svg class="sign" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" d="M92 92c-4 38-10 82-16 122M150 88c-24 30-50 48-72 58 26 10 48 36 74 62 14 12 22-6 30-22 6-12 12-20 14-10 2 14-4 30 6 28 12-4 16-34 24-34 6 2-2 14 6 14 10 0 14-16 22-14 6 4-4 26 6 26 16-2 24-60 28-96 0 40-8 92 2 94 12 2 20-32 14-38-8-6-14 4-12 14 6 16 34 2 44-22-6 26-4 40 6 36 12-6 20-20 26-36-2 40-10 78-26 84-16 4-14-20 10-34"/><path d="M60 246h280" style="stroke:#14213d;stroke-width:2"/></svg></div><h3>Bank CIS form</h3><p>A long paper form turned into guided registration.</p></a>
+    <a class="tile" href="#bottle2print" data-tags="school,PHP,Arduino"><div class="pic"><img src="../../img/bottle2print.webp" width="714" height="835" loading="lazy" alt=""></div><h3>Bottle2Print</h3><p>Trade empty bottles for printed pages.</p></a>
+    <a class="tile" href="#jof" data-tags="school,PHP,JavaScript"><div class="pic"><img src="../../img/jof-booking.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>Jack of Fades</h3><p>Bookings for a barbershop with several barbers.</p></a>
+    <a class="tile" href="#tictactoe" data-tags="school,JavaScript" style="--w:3"><div class="pic"><img src="../../img/tictactoe.webp" width="1000" height="598" loading="lazy" alt=""></div><h3>Under the Sea TicTacToe</h3><p>Play it here, if you can beat Expert.</p></a>
+    <a class="tile" href="#notibin" data-tags="school" style="--w:3"><div class="pic"><img src="../../img/notibin.webp" width="560" height="420" loading="lazy" alt=""></div><h3>NotiBin</h3><p>A trash bin that tells you when it's filling up.</p></a>
+    <a class="tile" href="#lab" data-tags="school,Java" style="--w:3;--t:#27408b"><div class="pic"><div class="three"><img src="../../img/lab-home.webp" width="500" height="1000" loading="lazy" alt=""><img src="../../img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt=""><img src="../../img/lab-approve.webp" width="500" height="1000" loading="lazy" alt=""></div></div><h3>Lab reservation app</h3><p>Four computer labs on one live schedule.</p></a>
+    <a class="tile" href="#websites" data-tags="school,PHP,JavaScript" style="--w:3"><div class="pic"><img src="../../img/web-home.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>My first websites</h3><p>Where I started, "Keobi the Great" included.</p></a>
+  </div>
+</section>
+
+<section class="try"><div class="wrap">
+<div class="clash" id="try-haven">
+    <div class="clash-say"><h2>Two people, one slot</h2>
+      <p>Pick Saturday 1:00 PM on both phones, then press Send on each. Only one can have it.</p>
+      <p id="clash-say" role="status">Both phones loaded the same free times.</p>
+      <button class="btn" type="button" id="clash-reset">Start again</button>
+      <p class="tiny">A small replica I made for this page. The clients are made up and nothing is sent.</p></div>
+    <div class="phone" data-who="Client A"></div>
+    <div class="phone" data-who="Client B"></div>
+  </div>
+  </div></section>
+
+<section class="wrap" id="work">
+  <div class="exp-intro"><h2>Experience</h2><p class="lead">I'm a Junior Software Developer at <a href="https://erpcodex.com/">Codex Business Solutions</a>. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation.</p></div>
+  <a class="job" id="scribe" href="scribe/index.html"><p class="when">September 2026 to now</p><h3>Scribe</h3><p class="what">A mobile web app for recording patient visits, even with no connection. I work on visit forms, clock-in with GPS and signatures, and the sync.</p><span class="pill">Try the demo</span></a>
+  <a class="job" id="nexus" href="nexus/index.html"><p class="when">February to September 2026</p><h3>Nexus</h3><p class="what">The company's flagship business system. I built features across HR, finance, inventory and sales, and a suite of 3,389 automated tests.</p><span class="pill">Try the demo</span></a>
+  <p class="stack-line">The code belongs to the company and its clients, so there are no screenshots or client names here.</p>
+</section>
+
+<section class="walk" id="walk"><div class="wrap"><div class="walk-in">
+  <div><h2>Walk around my office</h2>
+    <p class="lead">I built this pixel office to watch my AI agents work. Every room opens one of my projects, and the arcade works.</p></div>
+  <div class="stage">
+    <canvas id="world" tabindex="0" role="application" aria-label="A pixel-art office you can walk around with the arrow keys. Every room opens a project that is also in the Projects list above."></canvas>
+    <div class="card" aria-live="polite"><div><h3 id="card-name">You're the one in yellow</h3><p id="card-text"></p></div><a class="btn" id="card-go" href="#haven" hidden>Open</a></div>
+    <div class="tools"><span id="card-count">7 rooms to visit</span><button type="button" id="lights">Turn the lights on</button></div>
+  </div>
+  <img class="still" src="../../img/office.png" width="960" height="768" loading="lazy" alt="Pixel-art office seen from above.">
+</div></div></section>
+
+<section class="wrap about" id="about">
+  <h2>I like finding where a bug really started</h2>
+  <div>
+    <p class="lead">I'm Jan Kirby M. Gonatice. I keep tracing until I know whether it's the screen, the API, the database or an outdated legacy script.</p>
+    <p>I graduated from National University Fairview in 2026 with a degree in Information Technology (Mobile and Internet Technology), and I made the Dean's List. C# and .NET are home. I also work in JavaScript, Python, Java, PHP and PowerShell.</p>
+    <p>Away from work I tinker with custom Android ROMs, PC hardware and small electronics.</p>
+    <h3 style="margin-top:36px">Pick a tool to see where I used it</h3>
+    <div class="tools-list" id="tools"></div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact"><section class="wrap" style="padding-bottom:0">
+  <h2>Hiring, or have something to build?</h2>
+  <a class="address" href="mailto:kirbygonatice@gmail.com">kirbygonatice@gmail.com</a>
+  <div class="row"><button class="btn" type="button" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/kirby-gonatice-a145492b8/">LinkedIn</a><a class="btn" href="https://github.com/Keobiii1">GitHub</a><a class="btn" href="https://www.facebook.com/keobiiii/">Facebook</a><a class="btn" href="https://www.instagram.com/_keobs/">Instagram</a></div>
+</section></footer>
+
+<dialog class="sheet" id="haven" aria-labelledby="t-haven">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#cis">Next: Bank CIS form</a></div>
+  <article class="sheet-in"><header><h2 id="t-haven">Haven Claws</h2><p class="role">Personal project, live since November 29, 2026</p></header>
+  <p class="lead">A booking app for a nail studio in Baguio and Villasis. Clients pick a set, a date and a time, then pay the deposit by QR. The owner approves bookings and runs her day from an iPad.</p>
+  <a class="btn" href="https://havenclaws.com">Visit havenclaws.com</a>
+  <div class="shots">
+    <figure><img src="../../img/haven-admin.webp" width="1180" height="1073" alt="Admin calendar for December 2026 with bookings colored by location."><figcaption>The owner's calendar, one color per location. Names are test data.</figcaption></figure>
+    <figure><img src="../../img/haven-book.webp" width="640" height="1386" loading="lazy" alt="Phone screen for picking a date and time."><figcaption>Picking a time on a phone.</figcaption></figure>
+  </div>
+  <dl class="facts">
+    <div><dt>from first commit to live, October 14 to November 29, 2026</dt><dd>46 days</dd></div>
+    <div><dt>automated test methods run on every change</dt><dd>2,000+</dd></div>
+    <div><dt>click-through scripts that replay the app's main journeys in a browser</dt><dd>68</dd></div>
+  </dl>
+  <div class="two">
+    <div><h3>The hard part was the rules</h3><p>Deposits, timed holds, late fees, reschedules, price quotes and no-shows all change what a client may do next. Those decisions live in plain functions with their own tests, so the screens can't disagree with each other.</p></div>
+    <div><h3>The test runner uses no AI</h3><p>I wrote a small tool that reads click-through flows from Markdown files and plays them with Playwright. The same steps run the same way every time, and a failure comes back as a short report.</p></div>
+  </div>
+  <details class="case" id="case-haven"><summary>Case study: two clients, one time slot</summary><div class="file">
+    <h4>The problem</h4><p>Two people can open the same free time and both press Send. Without a guard, both would believe they had it.</p>
+    <h4>What I built</h4><p>Every time slot has a version number that the database changes on each save. The booking page sends back the version it loaded. If the slot has changed since then, the server refuses the booking and asks the client to pick again. The database also checks at the moment of saving, for two requests that arrive together.</p>
+    <h4>What went wrong</h4><p>My page first guessed the reason for a refusal from the words in the error message. A tester who already had an unpaid booking was told "That time was just taken" about a time that was free. Now the server marks "this time is gone" with its own status code, and the page never reads the wording.</p>
+    <h4>What I took from it</h4><p>A person can only fix a problem if the app names the right one. Error messages are for people, and status codes are for code.</p></div>
+  </details>
+<details class="case" id="case-haven-outage"><summary>Case study: when production ran out of connections</summary><div class="file">
+    <h4>The problem</h4><p>About two weeks after launch, my alert emails started reporting server errors. Some requests could not reach the database at all.</p>
+    <h4>What I found</h4><p>The hosted database allowed 15 connections in total. My API had never been given a limit, so its library could try to open up to 100. During a deploy, two copies of the API also run at once and share the same 15.</p>
+    <h4>The fix</h4><p>I capped each copy at 6 connections and wrote the reason into the setup guide. The alerts had a bug too: they always said the failing page was "unmatched". I fixed that and added a test, so the next alert says where to look.</p>
+    <h4>What I took from it</h4><p>When a service has a fixed limit, the app needs its own smaller one.</p></div>
+  </details>
+  <p class="stack-line">.NET 10, ASP.NET Core, Blazor WebAssembly PWA, PostgreSQL on Supabase, EF Core, Render, GitHub Actions. The code is private.</p>
+  </article>
+</dialog>
+<dialog class="sheet" id="cis" aria-labelledby="t-cis">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#office">Next: Keobi's Office and my-brain</a></div>
+  <article class="sheet-in"><header><h2 id="t-cis">Bank CIS form</h2><p class="role">Showcase project</p></header>
+  <div class="two" style="align-items:center">
+    <div>
+      <p class="lead">A showcase app that turns a bank's paper Customer Information Sheet into guided online registration, for people and for businesses.</p>
+      <p>Photos of IDs would overflow the browser's storage, so drafts save the typed answers and leave the images out. One registration writes to more than ten tables, and either all of it saves or none of it does.</p>
+      <p>Staff can search customers by number and print a record laid out like the original paper form.</p>
+      <p class="stack-line">.NET 10, ASP.NET Core Web API, Blazor WebAssembly PWA, EF Core 10, SQL Server, FluentValidation.</p>
+    </div>
+    <div class="paper">
+      <h3>Customer Information Sheet</h3>
+      <dl><div><dt>Customer number</dt><dd>IND0000001</dd></div><div><dt>Type</dt><dd>Individual</dd></div><div><dt>Name</dt><dd>You, the visitor</dd></div><div><dt>Purpose</dt><dd>Looking around</dd></div></dl>
+      <p style="margin:14px 0 0" id="padlabel">Your turn: sign below. This is a small replica of the app's signature pad, and nothing you draw is saved.</p>
+      <canvas id="pad" role="img" aria-labelledby="padlabel"></canvas>
+      <button class="btn" id="clear" type="button">Clear signature</button>
+    </div>
+  </div>
+  <details class="case" id="case-cis"><summary>Case study: a paper form that saves itself</summary><div class="file">
+    <h4>The problem</h4><p>The bank form is long, and it asks for photos of several IDs. A refresh halfway through should not mean starting again.</p>
+    <h4>What I built</h4><p>Registration is split into seven steps, and each draft is kept in the browser. Photos can be several megabytes each, enough to fill the browser's storage and make saving fail. Drafts keep the typed answers only, and the photos stay in memory until the form is sent.</p>
+    <h4>Saving it safely</h4><p>One person's registration touches more than ten tables. They all save inside one transaction, so a failure leaves nothing half-written.</p>
+    <h4>What I would do next</h4><p>Let the database hand out customer numbers, so two registrations at the same second can never get the same one. Then add automated tests, which this project does not have yet.</p>
+    <h4>My part</h4><p>I wrote most of it: 47 of the 52 commits, with help from a teammate on setup and the database migration.</p></div>
+  </details>
+  </article>
+</dialog>
+<dialog class="sheet" id="office" aria-labelledby="t-office">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#elsewhere">Next: The Elsewhere</a></div>
+  <article class="sheet-in"><header><h2 id="t-office">Keobi's Office and my-brain</h2><p class="role">Personal project</p></header>
+  <div class="solo">
+    
+    <div>
+    <p class="lead">I code with several AI agents. This office lets me see what each one is doing, and a shared notebook teaches them all how I work.</p></div>
+  </div>
+  <div class="two jobs">
+    <div><h3>The office</h3><p>A local web app reads the session logs of Claude Code, Codex, Antigravity and Gemini CLI. Each session becomes a character at a desk, with a speech bubble for its current step. It holds up a question mark when it needs me.</p><p>The whole scene is drawn in code on a canvas. It only watches: it never starts an agent or writes to a repo.</p></div>
+    <div><h3>The brain</h3><p>An Obsidian vault holds my coding standards, project decisions, reusable skills and a library of 29 bug-fix notes. Every agent reads the same rules, so I can switch tools without starting over.</p><p>I plan the work, agents help write it, and I test it by hand before it merges.</p></div>
+  </div>
+  <details class="case" id="case-office"><summary>Case study: the version I threw away</summary><div class="file">
+    <h4>The problem</h4><p>With several AI agents open at once, I could not tell which one was working and which one was waiting for me.</p>
+    <h4>The first version</h4><p>It could chat with agents, run scripts and store its history in a database. After about a week I saw that I still did my real work in the editor, and the app was one more place to manage.</p>
+    <h4>What I changed</h4><p>I removed the chat, the scripts and the database. The tools already write session logs, so the office only reads those logs and draws what it finds. Everything is rebuilt from them each time it starts.</p>
+    <h4>The hard part</h4><p>Those log formats are not documented and can change with any update. Each tool has its own reader, every field is treated as optional, and a line it cannot read is skipped. If a tool changes its format, there is one place to fix, with tests around it.</p>
+    <h4>What I took from it</h4><p>Removing features made it the tool I needed.</p></div>
+  </details>
+  <p class="stack-line">ASP.NET Core, Blazor, HTML canvas, SQLite, xUnit, PowerShell, Obsidian, Markdown.</p>
+  </article>
+</dialog>
+<dialog class="sheet" id="elsewhere" aria-labelledby="t-elsewhere">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#bottle2print">Next: Bottle2Print</a></div>
+  <article class="sheet-in"><header><h2 id="t-elsewhere">The Elsewhere</h2><p class="role">Personal project, YouTube</p></header>
+  <img class="banner" src="../../img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt="The Elsewhere channel banner: a row of dark doors with golden light coming through.">
+  <div class="two" style="align-items:center">
+    <div>
+      
+      <p class="lead">A YouTube channel of short, strange stories in one shared universe: an infinite hotel, a monster apartment, an endless train and three more series.</p>
+      <p>The images are made with AI. I run it like a software project, with a story bible, character sheets, a script template and a build script that assembles each episode and checks it for visual glitches.</p>
+      <p>Episode 1, "Room 4,117", is a draft right now. Nothing has been released yet.</p>
+      <a class="btn" href="https://www.youtube.com/@ElsewhereDoors">Open the channel</a>
+    </div>
+    <div class="film">
+      <img src="../../img/elsewhere-03.webp" width="640" height="1138" loading="lazy" alt="Episode frame: a lone figure at the end of a long hotel corridor with a red carpet.">
+      <img src="../../img/elsewhere-09.webp" width="640" height="1138" loading="lazy" alt="Episode frame: a gloved hand offering a key tagged 4117.">
+    </div>
+  </div>
+  <details class="case" id="case-elsewhere"><summary>Case study: making episodes like software</summary><div class="file">
+    <h4>The problem</h4><p>AI images drift. A character's face can change between scenes, and it is easy to notice only after the whole video has been rendered.</p>
+    <h4>What I built</h4><p>Every character has reference images and notes. Before any voice or video is made, a storyboard shows one frame for each scene, and I fix single frames until it is right. A build script then times each scene to the voice and adds captions, music and sound.</p>
+    <h4>Checking it</h4><p>After a render, a script measures the video for sudden jumps in the picture. It flagged several in the Episode 1 draft, mostly in the first four seconds.</p>
+    <h4>Where it is now</h4><p>Those jumps are the next thing to fix before anything is released.</p></div>
+  </details>
+  </article>
+</dialog>
+<dialog class="sheet" id="bottle2print" aria-labelledby="t-bottle2print">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#notibin">Next: NotiBin</a></div>
+  <article class="sheet-in"><header><h2 id="t-bottle2print">Bottle2Print</h2><p class="role">Developer and project manager, 2025</p></header>
+  <div class="build two" style="align-items:center">
+    <div>
+    
+    
+    <p>A machine that trades empty plastic bottles for printed pages. An Arduino runs the card reader, sensors and servo, an ESP32 connects it to Wi-Fi, and a PHP app handles accounts, points and the printer.</p>
+    </div>
+    <figure style="margin:0"><img class="photo" src="../../img/bottle2print.webp" width="714" height="835" loading="lazy" alt="The finished Bottle2Print machine: a large maroon metal box with a round bottle slot, a touch screen, a card reader and a paper tray."><figcaption>The finished machine, with its bottle slot, screen, card reader and paper tray.</figcaption></figure>
+  </div>
+    <ol class="steps">
+      <li>Tap your ID card to log in.</li>
+      <li>Drop in empty plastic bottles. Anything else gets flagged.</li>
+      <li>Points land on your account.</li>
+      <li>Scan the QR code and send a PDF from your phone.</li>
+      <li>Print it, and the points pay for the pages.</li>
+    </ol>
+  <details class="case" id="case-bottle2print"><summary>Case study: three parts that have to agree</summary><div class="file">
+    <h4>The problem</h4><p>One visit uses a card reader, bottle sensors, a phone upload and a printer. The points have to match what really went into the machine.</p>
+    <h4>How we split it</h4><p>The Arduino handles the parts you touch: the card reader, the sensors and the servo. The ESP32 sends each bottle to the server over Wi-Fi, along with a regular "still here" signal. The PHP app keeps the accounts, the points and the print jobs, so there is one place that knows your balance.</p>
+    <h4>Printing from a phone</h4><p>You scan a QR code on the machine and upload a PDF, so nobody has to plug in a flash drive.</p>
+    <h4>What I would do next</h4><p>Test the server side without the machine by sending it recorded sensor events.</p></div>
+  </details>
+  </article>
+</dialog>
+<dialog class="sheet" id="notibin" aria-labelledby="t-notibin">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#jof">Next: Jack of Fades barbershop portal</a></div>
+  <article class="sheet-in"><header><h2 id="t-notibin">NotiBin</h2><p class="role">Developer and project manager, 2024</p></header>
+  <div class="build two" style="align-items:center">
+    <figure style="margin:0"><img class="photo" src="../../img/notibin.webp" width="560" height="420" loading="lazy" alt="NotiBin, a red bin with a recycling symbol, two small screens and a green light on its lid, beside its project poster."><figcaption>NotiBin on show at IT Month 2024. Photo by Abigail Amparo, cropped.</figcaption></figure>
+    <div>
+      
+      
+      <p>A smart trash bin that sends a notification as it fills up, so nobody has to keep checking it. An ultrasonic sensor tells it how full it is, and the lid has two small screens and a status light.</p>
+      <p>We presented it at our school's IT Month.</p>
+    </div>
+  </div>
+  </article>
+</dialog>
+<dialog class="sheet" id="jof" aria-labelledby="t-jof">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#tictactoe">Next: Under the Sea TicTacToe</a></div>
+  <article class="sheet-in"><header><h2 id="t-jof">Jack of Fades barbershop portal</h2><p class="role">Developer and project manager, 2024 to 2025</p></header>
+  <div class="build two" style="align-items:center">
+    <div>
+      
+      
+      <p>A booking site with separate areas for customers, barbers and the owner. Customers pick a barber and a time slot and send a GCash payment. The owner handles walk-ins, services and earnings, with monthly reports.</p>
+      <p>Three of us built it over about ten weeks. I wrote 87 of the 296 commits, mostly on booking, time slots, payments and walk-ins.</p>
+      <p class="stack-line">PHP, MySQL, JavaScript, PHPMailer.</p>
+      <details class="case" id="case-jof"><summary>Case study: one time slot, several barbers</summary><div class="file">
+    <h4>The problem</h4><p>A shop with several barbers can take several customers at the same time. Closing a time after the first booking would lose business, and never closing it would overbook the shop.</p>
+    <h4>How it works</h4><p>For each time, the site counts the bookings that are not cancelled and compares them with the number of barbers marked as available. The time closes only when every barber is taken, and it opens again when someone cancels.</p>
+    <h4>What took the longest</h4><p>Customers and walk-ins share the same times, and one visit can include several people. A good share of my commits went into keeping both sides in step.</p>
+    <h4>What I would do next</h4><p>Have the database refuse an extra booking as well, the way I later did in Haven Claws.</p></div>
+  </details>
+    </div>
+    <figure style="margin:0"><img class="photo" src="../../img/jof-booking.webp" width="1280" height="800" loading="lazy" alt="Jack of Fades booking form with date, time slot, service, haircut, add-on, barber and payment options."><img class="photo" style="margin-top:14px" src="../../img/jof-admin.webp" width="1040" height="580" loading="lazy" alt="Admin table of pending customers with Approve and Cancel buttons."><figcaption>The customer's booking form and the owner's approval list. Names are sample data.</figcaption></figure>
+  </div>
+  </article>
+</dialog>
+<dialog class="sheet" id="tictactoe" aria-labelledby="t-tictactoe">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#lab">Next: Lab reservation app</a></div>
+  <article class="sheet-in"><header><h2 id="t-tictactoe">Under the Sea TicTacToe</h2><p class="role">Developer, team of four, 2024</p></header>
+  <div class="build two" style="align-items:center">
+    <a class="game" href="../../tictactoe/index.html"><img src="../../img/tictactoe.webp" width="1000" height="598" loading="lazy" alt="Title screen of Under the Sea Tic Tac Toe, with a smiling shark, a squid and coral."></a>
+    <div>
+      
+      
+      <p>A 5 by 6 board where any full line wins, even the two-square corners. Play a friend or a computer with three difficulty levels. First to five rounds takes it.</p>
+      <a class="btn" href="../../tictactoe/index.html">Play it now</a>
+      <a class="btn" style="--b:#0f4346;--c:#fff6e2" href="https://github.com/Keobiii1/TicTacToe">See the code</a>
+      <details class="case" id="case-tictactoe"><summary>Case study: teaching the computer to block</summary><div class="file">
+    <h4>The problem</h4><p>On this board, two squares in a corner are enough to win. A computer that plays at random loses almost at once.</p>
+    <h4>How Expert thinks</h4><p>It checks in order. Can I win now? Can you win next turn? If so, it takes that square. Then it moves to guard the corners, and only after that does it pick at random.</p>
+    <h4>What I would do next</h4><p>The three levels are three copies of nearly the same file. I would keep one game with three small sets of rules.</p></div>
+  </details>
+    </div>
+  </div>
+  </article>
+</dialog>
+<dialog class="sheet" id="lab" aria-labelledby="t-lab">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#websites">Next: My first websites</a></div>
+  <article class="sheet-in"><header><h2 id="t-lab">Lab reservation app</h2><p class="role">Back-end developer, 2023</p></header>
+  <div class="build two" style="align-items:center">
+    <div>
+      
+      
+      <p>An Android app for booking the school's four computer labs. A section picks a lab, time, date and purpose, and an admin accepts or declines the request.</p>
+      <p>Approved bookings appear on a shared calendar that updates live, so everyone sees when a lab is taken.</p>
+      <p class="stack-line">Java, Android, Firebase Authentication, Cloud Firestore.</p>
+      <details class="case" id="case-lab"><summary>Case study: a schedule everyone sees at once</summary><div class="file">
+    <h4>The problem</h4><p>Several sections share four computer labs, and each one needs to know which are taken.</p>
+    <h4>How it works</h4><p>A request starts as "To Be Reviewed", and an admin approves or declines it. The calendar listens to the database and shows approved requests only, so it changes on every phone without a refresh.</p>
+    <h4>What I would do next</h4><p>The app leaves clashes to the admin. I would have it warn when a lab is already booked for that time.</p></div>
+  </details>
+    </div>
+    <figure style="margin:0"><div class="phones"><img src="../../img/lab-home.webp" width="500" height="1000" loading="lazy" alt="Student home screen with buttons to reserve a lab, view the schedule and see requests."><img src="../../img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt="Reservation form with section, lab, time, date and purpose."><img src="../../img/lab-approve.webp" width="500" height="1000" loading="lazy" alt="Admin screen with Accept and Decline buttons."></div><figcaption>Screens redrawn from the app's layout files, with sample data.</figcaption></figure>
+  </div>
+  </article>
+</dialog>
+<dialog class="sheet" id="websites" aria-labelledby="t-websites">
+  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#haven">Next: Haven Claws</a></div>
+  <article class="sheet-in"><header><h2 id="t-websites">My first websites</h2><p class="role">Developer, 2023 to 2024</p></header>
+  <div class="build">
+    
+    
+    <p>I started with a ready-made HTML template and filled it with my own words and photos. Two months later I rebuilt it in PHP, with sign-up, login and a feedback form that saves messages to a database.</p>
+    <p class="stack-line">HTML, CSS, Bootstrap, JavaScript, PHP, MySQL.</p>
+    <div class="two">
+      <figure style="margin:0"><img class="photo" src="../../img/web-home.webp" width="1280" height="800" loading="lazy" alt="My January 2024 portfolio home page, with a photo of me and the words Hello, I am Kirby."><img class="photo" style="margin-top:14px" src="../../img/web-hobbies.webp" width="1280" height="440" loading="lazy" alt="The hobbies section, with a black and red mechanical keyboard held up at the beach."><figcaption>January 2024, plain HTML. Yes, that says "Keobi the Great".</figcaption></figure>
+      <figure style="margin:0"><img class="photo" src="../../img/web-php-hobby.webp" width="1280" height="490" loading="lazy" alt="Hobby gallery from March 2024 showing three custom mechanical keyboards."><img class="photo" style="margin-top:14px" src="../../img/web-php-feedback.webp" width="1280" height="590" loading="lazy" alt="Feedback form beside a table of recent feedback loaded from the database."><figcaption>March 2024, with PHP and a database. The messages are sample data.</figcaption></figure>
+    </div>
+    <a class="btn" style="margin-top:24px" href="https://github.com/Keobiii1/Webprog_Website">See the January code</a>
+  </div>
+  </article>
+</dialog>
+<dialog id="viewer" aria-label="Larger picture"><form method="dialog"><button class="btn">Close</button></form><img alt=""></dialog>
+<div class="cursor" id="cursor" aria-hidden="true">Open</div>
+
+<script src="office.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // Runs a change as a smooth transition where the browser can
+  const morph = change => {
+    if (!document.startViewTransition || calm.matches) { change(); return { finished: Promise.resolve() }; }
+    const t = document.startViewTransition(change);
+    t.ready.catch(() => {}); // a second click can cut the first one short, which is fine
+    return t;
+  };
+
+  // Light and dark
+  $('theme').onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    morph(() => { root.dataset.theme = dark ? 'light' : 'dark'; });
+    try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch {}
+  };
+
+  // Projects: filter by kind or by tool
+  const tiles = [...document.querySelectorAll('.tile')], made = $('made');
+  const filter = tag => morph(() => {
+    for (const t of tiles) t.hidden = !!tag && !t.dataset.tags.split(',').includes(tag);
+    $('grid').classList.toggle('few', !!tag);
+    let known = false;
+    for (const c of document.querySelectorAll('#filters [data-f]')) { const on = c.dataset.f === tag; known ||= on; c.setAttribute('aria-pressed', on); }
+    made.hidden = known; made.textContent = `Made with ${tag}`;
+  });
+  $('filters').onclick = e => { const c = e.target.closest('.chip'); if (c) filter(c.dataset.f || ''); };
+  for (const tool of ['C#', 'Blazor', 'SQL Server', 'PostgreSQL', 'Playwright', 'JavaScript', 'PHP', 'Java', 'Arduino']) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'chip', textContent: tool });
+    b.onclick = () => { filter(tool); $('projects').scrollIntoView(); };
+    $('tools').append(b);
+  }
+
+  // Each project opens as a full page over this one, with its own link (#haven, #case-haven and so on)
+  const sheetFor = hash => { const el = hash.length > 1 && $(decodeURIComponent(hash.slice(1))); return el ? el.closest('dialog.sheet') : null; };
+  const current = () => document.querySelector('dialog.sheet[open]');
+  const moved = { '#case-offline': 'scribe', '#case-tests': 'nexus', '#case-billing': 'nexus' };
+  const show = () => {
+    const hash = location.hash;
+    if (moved[hash]) return location.replace(`${moved[hash]}/index.html${hash}`);
+    const next = sheetFor(hash), now = current();
+    if (next !== now) { now?.close(); if (next) { next.showModal(); next.scrollTop = 0; dispatchEvent(new Event('resize')); } }
+    const part = hash.startsWith('#case-') && $(hash.slice(1));
+    if (part) { part.open = true; part.scrollIntoView(); }
+    if (hash === '#school') { filter('school'); $('projects').scrollIntoView(); }
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !sheetFor(a.hash)) return;
+    e.preventDefault();
+    const pic = a.querySelector('.pic'), title = sheetFor(a.hash).querySelector('h2');
+    if (pic) pic.style.viewTransitionName = 'shot';
+    morph(() => { if (pic) { pic.style.viewTransitionName = ''; title.style.viewTransitionName = 'shot'; } history.pushState({ sheet: 1 }, '', a.hash); show(); }).finished.then(() => { title.style.viewTransitionName = ''; });
+  });
+  const leave = () => { const from = current(); morph(() => { history.pushState(null, '', location.pathname + location.search); show(); }); const t = from && tiles.find(t => t.hash === '#' + from.id && t.getAttribute('href')[0] === '#'); if (t && !t.hidden) t.focus({ preventScroll: true }); };
+  for (const s of document.querySelectorAll('dialog.sheet')) { s.querySelector('[data-close]').onclick = leave; s.addEventListener('cancel', e => { if (e.target === s) { e.preventDefault(); leave(); } }); }
+  addEventListener('popstate', show); addEventListener('hashchange', show);
+
+  // The menu marks where you are
+  const links = [...document.querySelectorAll('.menu a')];
+  const where = () => { let now = null; for (const l of links) if ($(l.hash.slice(1)).getBoundingClientRect().top < innerHeight * .45) now = l; for (const l of links) { l.classList.toggle('on', l === now); l === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); } };
+  addEventListener('scroll', where, { passive: true }); where();
+
+  // Mouse only: the photo leans toward the pointer, and "Open" follows it over the projects
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm.matches) {
+    $('top').addEventListener('pointermove', e => { $('face').style.setProperty('--ry', (e.clientX / innerWidth - .5) * 14 + 'deg'); $('face').style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 10 + 'deg'); });
+    const tag = $('cursor');
+    $('grid').addEventListener('pointermove', e => { tag.classList.toggle('on', !!e.target.closest('.pic')); tag.style.transform = `translate(${e.clientX + 16}px,${e.clientY + 16}px)`; });
+    for (const off of ['pointerleave', 'click']) $('grid').addEventListener(off, () => tag.classList.remove('on'));
+  }
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText('kirbygonatice@gmail.com'); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = "Couldn't copy, please select it"; } setTimeout(() => { $('copy').textContent = 'Copy email'; }, 2500); };
+
+  // Tap a picture to see it full size
+  const viewer = document.getElementById('viewer'), big = viewer.querySelector('img');
+  for (const pic of document.querySelectorAll('.sheet .shots img, .sheet .photo, .sheet .phones img')) {
+    pic.classList.add('zoomable'); pic.tabIndex = 0; pic.setAttribute('role', 'button');
+    const open = () => { big.src = pic.src; big.alt = pic.alt; big.width = pic.getAttribute('width'); big.height = pic.getAttribute('height'); big.classList.toggle('fit', big.height > big.width); viewer.showModal(); viewer.scrollTo(0, 0); };
+    pic.addEventListener('click', open);
+    pic.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  }
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
+  // Two phones, one slot. Each phone keeps the version it loaded; the "server" refuses an old one.
+  const times = ['Sat 10:00 AM', 'Sat 1:00 PM', 'Sat 4:00 PM'];
+  const say = document.getElementById('clash-say'), phones = [...document.querySelectorAll('.phone')];
+  let server, state;
+  const start = () => {
+    server = times.map(() => ({ version: 1, owner: null }));
+    state = phones.map(() => ({ loaded: server.map(s => ({ ...s })), pick: null, note: 'Pick a time.', kind: '', done: false }));
+    say.textContent = 'Both phones loaded the same free times.';
+    phones.forEach(draw);
+  };
+  const draw = (box, i) => {
+    const p = state[i];
+    box.replaceChildren(Object.assign(document.createElement('b'), { textContent: box.dataset.who }));
+    times.forEach((time, k) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: time, disabled: p.done || !!p.loaded[k].owner });
+      b.setAttribute('aria-pressed', p.pick === k);
+      b.onclick = () => { p.pick = k; p.note = 'Ready to send.'; p.kind = ''; draw(box, i); box.querySelectorAll('button')[k].focus(); };
+      box.append(b);
+    });
+    box.append(Object.assign(document.createElement('p'), { textContent: p.note, className: p.kind }));
+    const send = Object.assign(document.createElement('button'), { type: 'button', className: 'send', textContent: p.done ? 'Booked' : 'Send', disabled: p.done || p.pick === null });
+    send.onclick = () => {
+      const k = p.pick, slot = server[k], who = box.dataset.who;
+      if (slot.version === p.loaded[k].version) {
+        slot.version++; slot.owner = who; p.done = true; p.note = `${times[k]} is yours.`; p.kind = 'ok';
+        say.textContent = `${who} sent version 1 and the server still had version 1, so it saved. The slot is now version 2. The other phone doesn't know yet.`;
+      } else {
+        p.loaded = server.map(s => ({ ...s })); p.pick = null; p.note = 'That time was just taken. Please pick another.'; p.kind = 'bad';
+        say.textContent = `${who} sent version 1, but the slot is already version 2. The server refused it and sent back fresh times.`;
+      }
+      draw(box, i);
+    };
+    box.append(send);
+  };
+  document.getElementById('clash-reset').onclick = start;
+  start();
+
+  // Signature pad
+  const pad = document.getElementById('pad'), ctx = pad.getContext('2d');
+  let last = null, width = 0;
+  const reset = () => {
+    const r = devicePixelRatio || 1;
+    width = pad.clientWidth;
+    pad.width = width * r; pad.height = pad.clientHeight * r;
+    ctx.scale(r, r);
+    ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.strokeStyle = '#1733a6';
+  };
+  const at = e => { const b = pad.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  pad.addEventListener('pointerdown', e => { last = at(e); pad.setPointerCapture(e.pointerId); });
+  pad.addEventListener('pointermove', e => {
+    if (!last) return;
+    const p = at(e);
+    ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke();
+    last = p;
+  });
+  for (const end of ['pointerup', 'pointercancel']) pad.addEventListener(end, () => { last = null; });
+  document.getElementById('clear').addEventListener('click', reset);
+  addEventListener('resize', () => { if (pad.clientWidth !== width) reset(); });
+  reset();
+  show();
+}
+</script>
+</body>
+</html>

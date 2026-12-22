@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Old design: Kirby Gonatice, software developer</title>
+<meta name="description" content="Projects by Kirby Gonatice, a software developer in Quezon City, Philippines: booking apps, business systems, automated tests, a pixel-art agents office and more.">
+<link rel="icon" href="../../img/room-boss.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+:root{--night:#2a2146;--gold:#f0b94f;--cream:#fff6e2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans",Figtree,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance;font-variant-ligatures:none}
+h1{font-size:clamp(38px,5vw,56px)}h2{font-size:clamp(34px,4.4vw,50px)}
+h3{font-size:20px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 16px;max-width:64ch}
+img{display:block;max-width:100%;height:auto}
+.px{image-rendering:pixelated}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
+.lead{font-size:20px;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font:700 17px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--b,var(--gold));color:var(--c,#2a1b05);box-shadow:inset 0 -4px 0 #0003}
+.btn:hover{filter:brightness(1.07)}.btn:active{box-shadow:inset 0 4px 0 #0003}
+.stack-line{font-size:15px;margin-top:20px}
+.case{margin-top:20px;border-top:3px solid;padding-top:4px}.case+.case{margin-top:8px}
+.case summary{cursor:pointer;font-weight:700;font-size:19px;line-height:1.35;padding:12px 0}
+.case h4{font-size:17px;margin:10px 0 2px}.case p{margin-bottom:10px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p id="old-design" style="position:relative;z-index:5;margin:0;padding:12px 20px;background:#f7f8fe;color:#171625;font:600 15px/1.5 system-ui,sans-serif;text-align:center;max-width:none">Old design 1 of 3, first saved at 5:15 AM on December 22, 2026. It still works. <a href="../../index.html#site" style="color:#171625;font-weight:700;text-decoration:underline">Back to the current site</a></p>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(24px,4vw,56px);min-height:min(100svh,860px)}
+.hero p{margin:18px 0 22px}
+.map{position:relative;overflow:hidden;border:6px solid #120d22;aspect-ratio:960/768}
+.zoom{position:absolute;inset:0;transition:transform .5s cubic-bezier(.5,0,.2,1)}
+.zoom img{width:100%;height:100%}
+.zoom a{position:absolute;display:block;border:4px solid transparent}
+.zoom a:hover,.zoom a:focus-visible,.zoom a.on{border-color:var(--gold);background:#f0b94f26;outline:0}
+.zoom a span{position:absolute;left:8px;bottom:8px;background:var(--cream);color:#1c1430;font-weight:700;font-size:15px;line-height:1.2;padding:6px 10px;opacity:0;white-space:nowrap}
+.zoom a:hover span,.zoom a:focus-visible span,.zoom a.on span{opacity:1}
+.rooms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.rooms a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:500}
+.rooms a::before{content:"";flex:none;width:14px;height:14px;background:var(--k)}
+.rooms a:hover{text-decoration:underline}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.zoom a span{display:none}}
+</style>
+<section class="hero" id="top">
+  <div>
+    <h1>Hi, I'm Kirby. Pick a room.</h1>
+    <p class="lead">I'm a junior software developer in Quezon City, Philippines. This is the pixel office I built to watch my AI agents work, and every room in it opens one of my projects.</p>
+    <nav aria-label="Projects"><ul class="rooms">
+      <li><a href="#haven" style="--k:#f08cc0">Haven Claws</a></li>
+      <li><a href="#work" style="--k:#7ea2ff">Day job</a></li>
+      <li><a href="#cis" style="--k:#fff">Bank CIS form</a></li>
+      <li><a href="#office" style="--k:#a66bff">Office and brain</a></li>
+      <li><a href="#elsewhere" style="--k:#f0b94f">The Elsewhere</a></li>
+      <li><a href="#school" style="--k:#3fb6b0">School builds</a></li>
+      <li><a href="#about" style="--k:#d2384d">About me</a></li>
+    </ul></nav>
+  </div>
+  <div class="map"><div class="zoom" id="zoom">
+    <img class="px" src="../../img/office.png" width="960" height="768" alt="Pixel-art office seen from above, with a studio, a pink nail lab, a library, a boss office, a work room and a break room.">
+    <a href="#elsewhere" style="left:.6%;top:1%;width:32.4%;height:36.5%"><span>The Elsewhere</span></a>
+    <a href="#haven" style="left:33.6%;top:1%;width:33%;height:36.5%"><span>Haven Claws</span></a>
+    <a href="#office" style="left:67.2%;top:1%;width:32%;height:36.5%"><span>Office and brain</span></a>
+    <a href="#cis" style="left:.6%;top:41%;width:29.4%;height:34%"><span>Bank CIS form</span></a>
+    <a href="#about" style="left:30.6%;top:41%;width:38.6%;height:34%"><span>About me</span></a>
+    <a href="#work" style="left:69.8%;top:41.6%;width:29.4%;height:33.4%"><span>Day job</span></a>
+    <a href="#school" style="left:.6%;top:75.4%;width:98.6%;height:23.6%"><span>School builds</span></a>
+  </div></div>
+</section>
+
+<style>
+#haven{background:#f9d3e6;color:#451330;--b:#8e2f58;--c:#fff}
+.shots{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:20px;margin:36px 0;align-items:start}
+.shots figure,.film figure{margin:0}figcaption{font-size:15px;margin-top:8px}
+.shots img{border:4px solid #451330}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 36px;padding:0}
+.facts dt{font-size:16px;line-height:1.4}.facts dd{margin:0;font:600 clamp(34px,5vw,54px)/1.1 "Pixelify Sans",sans-serif}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:260px}.facts{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<section id="haven">
+  <h2>Haven Claws</h2>
+  <p class="lead" style="margin-top:14px">A booking app for a nail studio in Baguio and Villasis. Clients pick a set, a date and a time, then pay the deposit by QR. The owner approves bookings and runs her day from an iPad.</p>
+  <a class="btn" href="https://havenclaws.com">Visit havenclaws.com</a>
+  <div class="shots">
+    <figure><img src="../../img/haven-admin.webp" width="1180" height="1073" alt="Admin calendar for December 2026 with bookings colored by location."><figcaption>The owner's calendar, one color per location. Names are test data.</figcaption></figure>
+    <figure><img src="../../img/haven-book.webp" width="640" height="1386" loading="lazy" alt="Phone screen for picking a date and time."><figcaption>Picking a time on a phone.</figcaption></figure>
+  </div>
+  <dl class="facts">
+    <div><dt>from first commit to live, October 14 to November 29, 2026</dt><dd>46 days</dd></div>
+    <div><dt>automated test methods run on every change</dt><dd>2,000+</dd></div>
+    <div><dt>click-through scripts that replay the app's main journeys in a browser</dt><dd>68</dd></div>
+  </dl>
+  <div class="two">
+    <div><h3>The hard part was the rules</h3><p>Deposits, timed holds, late fees, reschedules, price quotes and no-shows all change what a client may do next. Those decisions live in plain functions with their own tests, so the screens can't disagree with each other.</p></div>
+    <div><h3>The test runner uses no AI</h3><p>I wrote a small tool that reads click-through flows from Markdown files and plays them with Playwright. The same steps run the same way every time, and a failure comes back as a short report.</p></div>
+  </div>
+  <details class="case" id="case-haven"><summary>Case study: two clients, one time slot</summary>
+    <h4>The problem</h4><p>Two people can open the same free time and both press Send. Without a guard, both would believe they had it.</p>
+    <h4>What I built</h4><p>Every time slot has a version number that the database changes on each save. The booking page sends back the version it loaded. If the slot has changed since then, the server refuses the booking and asks the client to pick again. The database also checks at the moment of saving, for two requests that arrive together.</p>
+    <h4>What went wrong</h4><p>My page first guessed the reason for a refusal from the words in the error message. A tester who already had an unpaid booking was told "That time was just taken" about a time that was free. Now the server marks "this time is gone" with its own status code, and the page never reads the wording.</p>
+    <h4>What I took from it</h4><p>A person can only fix a problem if the app names the right one. Error messages are for people, and status codes are for code.</p>
+  </details>
+<details class="case" id="case-haven-outage"><summary>Case study: when production ran out of connections</summary>
+    <h4>The problem</h4><p>About two weeks after launch, my alert emails started reporting server errors. Some requests could not reach the database at all.</p>
+    <h4>What I found</h4><p>The hosted database allowed 15 connections in total. My API had never been given a limit, so its library could try to open up to 100. During a deploy, two copies of the API also run at once and share the same 15.</p>
+    <h4>The fix</h4><p>I capped each copy at 6 connections and wrote the reason into the setup guide. The alerts had a bug too: they always said the failing page was "unmatched". I fixed that and added a test, so the next alert says where to look.</p>
+    <h4>What I took from it</h4><p>When a service has a fixed limit, the app needs its own smaller one.</p>
+  </details>
+  <p class="stack-line">.NET 10, ASP.NET Core, Blazor WebAssembly PWA, PostgreSQL on Supabase, EF Core, Render, GitHub Actions. The code is private.</p>
+</section>
+
+<style>
+#work{background:#2c4fae;color:#fff}
+.room{width:100%;border:6px solid #120d22}
+.bar{display:flex;height:44px;margin-top:14px}
+.bar span{background:#ffd36b}.bar span+span{background:#fff}
+.key{display:flex;justify-content:space-between;font-weight:700;margin:6px 0 14px}.key span:first-child{color:#ffd36b}
+.jobs{margin-top:44px}
+.job{margin-top:52px}.job h3{font-size:26px}.job h4{font-size:19px;margin:20px 0 4px}.job .case h4{font-size:17px;margin:10px 0 2px}.when{font-weight:700;color:#ffd36b;margin-bottom:12px}
+</style>
+<section id="work">
+  <div class="two" style="align-items:center">
+    <div><h2>Day job</h2>
+    <p class="lead" style="margin-top:14px">I'm a Junior Software Developer at <a href="https://erpcodex.com/">Codex Business Solutions</a>. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation. My first project was Nexus, the company's flagship business system. I now work on Scribe, a healthcare app that works offline. The code belongs to the company and its clients, so there are no screenshots or client names here.</p></div>
+    <img class="px room" src="../../img/room-work.png" width="284" height="254" loading="lazy" alt="Pixel-art work room with two desks and a padlock on the sign.">
+  </div>
+  <div class="two job">
+    <div id="scribe"><h3>Scribe</h3>
+      <p class="when">What I'm working on now, since September 2026</p>
+      <p>A mobile web app that lets clinicians record patient visits, even where there's no connection. I work on its visit forms, clock-in with GPS and signatures, and the sync that carries offline work to the server.</p>
+      <a class="btn" href="scribe/index.html">See Scribe and try the demo</a></div>
+    <div id="nexus"><h3>Nexus</h3>
+      <p class="when">My first project at Codex, February to September 2026</p>
+      <p>A business system for HR, finance, inventory and sales. I built features across all four, billing that skips cycles it has already billed, and a suite of 3,389 automated tests.</p>
+      <a class="btn" href="nexus/index.html">See Nexus and try the demo</a></div>
+  </div>
+  <p class="stack-line">C#, .NET 10, ASP.NET Core, Blazor Server and WebAssembly, EF Core, SQL Server, IndexedDB, service workers, Azure Blob Storage, xUnit.</p>
+</section>
+
+<style>
+#cis{background:#fff;color:#14213d;--b:#14213d;--c:#fff}
+.paper{border:2px solid #14213d;padding:20px;font-size:15px}
+.paper h3{border-bottom:2px solid;padding-bottom:10px;margin-bottom:0}
+.paper dl{display:grid;grid-template-columns:1fr 1fr;margin:0}
+.paper dl div{border-bottom:1px solid #9aa5bd;padding:8px 0}
+.paper dt{font-size:13px;color:#4c5a78}.paper dd{margin:0;font-weight:500}
+#pad{display:block;width:100%;height:150px;background:#eef3ff;touch-action:none;cursor:crosshair;margin:6px 0 12px}
+.paper .btn{min-height:44px;font-size:15px}
+</style>
+<section id="cis">
+  <div class="two" style="align-items:center">
+    <div>
+      <h2>Bank CIS form</h2>
+      <p class="lead" style="margin-top:14px">A showcase app that turns a bank's paper Customer Information Sheet into guided online registration, for people and for businesses.</p>
+      <p>Photos of IDs would overflow the browser's storage, so drafts save the typed answers and leave the images out. One registration writes to more than ten tables, and either all of it saves or none of it does.</p>
+      <p>Staff can search customers by number and print a record laid out like the original paper form.</p>
+      <p class="stack-line">.NET 10, ASP.NET Core Web API, Blazor WebAssembly PWA, EF Core 10, SQL Server, FluentValidation.</p>
+    </div>
+    <div class="paper">
+      <h3>Customer Information Sheet</h3>
+      <dl><div><dt>Customer number</dt><dd>IND0000001</dd></div><div><dt>Type</dt><dd>Individual</dd></div><div><dt>Name</dt><dd>You, the visitor</dd></div><div><dt>Purpose</dt><dd>Looking around</dd></div></dl>
+      <p style="margin:14px 0 0" id="padlabel">Your turn: sign below. This is a small replica of the app's signature pad, and nothing you draw is saved.</p>
+      <canvas id="pad" role="img" aria-labelledby="padlabel"></canvas>
+      <button class="btn" id="clear" type="button">Clear signature</button>
+    </div>
+  </div>
+  <details class="case" id="case-cis"><summary>Case study: a paper form that saves itself</summary>
+    <h4>The problem</h4><p>The bank form is long, and it asks for photos of several IDs. A refresh halfway through should not mean starting again.</p>
+    <h4>What I built</h4><p>Registration is split into seven steps, and each draft is kept in the browser. Photos can be several megabytes each, enough to fill the browser's storage and make saving fail. Drafts keep the typed answers only, and the photos stay in memory until the form is sent.</p>
+    <h4>Saving it safely</h4><p>One person's registration touches more than ten tables. They all save inside one transaction, so a failure leaves nothing half-written.</p>
+    <h4>What I would do next</h4><p>Let the database hand out customer numbers, so two registrations at the same second can never get the same one. Then add automated tests, which this project does not have yet.</p>
+    <h4>My part</h4><p>I wrote most of it: 47 of the 52 commits, with help from a teammate on setup and the database migration.</p>
+  </details>
+</section>
+
+<style>
+#office{background:#4a2a7a}
+</style>
+<section id="office">
+  <div class="two" style="align-items:center">
+    <img class="px room" src="../../img/room-brain.png" width="310" height="282" loading="lazy" alt="Pixel-art library with bookshelves, one worker at a desk and another holding a tablet, under a sign that says Skills and Brain.">
+    <div><h2>Keobi's Office and my-brain</h2>
+    <p class="lead" style="margin-top:14px">I code with several AI agents. This office lets me see what each one is doing, and a shared notebook teaches them all how I work.</p></div>
+  </div>
+  <div class="two jobs">
+    <div><h3>The office</h3><p>A local web app reads the session logs of Claude Code, Codex, Antigravity and Gemini CLI. Each session becomes a character at a desk, with a speech bubble for its current step. It holds up a question mark when it needs me.</p><p>The whole scene is drawn in code on a canvas. It only watches: it never starts an agent or writes to a repo.</p></div>
+    <div><h3>The brain</h3><p>An Obsidian vault holds my coding standards, project decisions, reusable skills and a library of 29 bug-fix notes. Every agent reads the same rules, so I can switch tools without starting over.</p><p>I plan the work, agents help write it, and I test it by hand before it merges.</p></div>
+  </div>
+  <details class="case" id="case-office"><summary>Case study: the version I threw away</summary>
+    <h4>The problem</h4><p>With several AI agents open at once, I could not tell which one was working and which one was waiting for me.</p>
+    <h4>The first version</h4><p>It could chat with agents, run scripts and store its history in a database. After about a week I saw that I still did my real work in the editor, and the app was one more place to manage.</p>
+    <h4>What I changed</h4><p>I removed the chat, the scripts and the database. The tools already write session logs, so the office only reads those logs and draws what it finds. Everything is rebuilt from them each time it starts.</p>
+    <h4>The hard part</h4><p>Those log formats are not documented and can change with any update. Each tool has its own reader, every field is treated as optional, and a line it cannot read is skipped. If a tool changes its format, there is one place to fix, with tests around it.</p>
+    <h4>What I took from it</h4><p>Removing features made it the tool I needed.</p>
+  </details>
+  <p class="stack-line">ASP.NET Core, Blazor, HTML canvas, SQLite, xUnit, PowerShell, Obsidian, Markdown.</p>
+</section>
+
+<style>
+#elsewhere{background:#10192e;padding-top:0}
+.banner{width:100vw;max-width:none;margin:0 calc(50% - 50vw) clamp(32px,5vw,56px);height:clamp(190px,30vw,440px);object-fit:cover}
+.film{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+</style>
+<section id="elsewhere">
+  <img class="banner" src="../../img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt="The Elsewhere channel banner: a row of dark doors with golden light coming through.">
+  <div class="two" style="align-items:center">
+    <div>
+      <h2>The Elsewhere</h2>
+      <p class="lead" style="margin-top:14px">A YouTube channel of short, strange stories in one shared universe: an infinite hotel, a monster apartment, an endless train and three more series.</p>
+      <p>The images are made with AI. I run it like a software project, with a story bible, character sheets, a script template and a build script that assembles each episode and checks it for visual glitches.</p>
+      <p>Episode 1, "Room 4,117", is a draft right now. Nothing has been released yet.</p>
+      <a class="btn" href="https://www.youtube.com/@ElsewhereDoors">Open the channel</a>
+    </div>
+    <div class="film">
+      <img src="../../img/elsewhere-03.webp" width="640" height="1138" loading="lazy" alt="Episode frame: a lone figure at the end of a long hotel corridor with a red carpet.">
+      <img src="../../img/elsewhere-09.webp" width="640" height="1138" loading="lazy" alt="Episode frame: a gloved hand offering a key tagged 4117.">
+    </div>
+  </div>
+  <details class="case" id="case-elsewhere"><summary>Case study: making episodes like software</summary>
+    <h4>The problem</h4><p>AI images drift. A character's face can change between scenes, and it is easy to notice only after the whole video has been rendered.</p>
+    <h4>What I built</h4><p>Every character has reference images and notes. Before any voice or video is made, a storyboard shows one frame for each scene, and I fix single frames until it is right. A build script then times each scene to the voice and adds captions, music and sound.</p>
+    <h4>Checking it</h4><p>After a render, a script measures the video for sudden jumps in the picture. It flagged several in the Episode 1 draft, mostly in the first four seconds.</p>
+    <h4>Where it is now</h4><p>Those jumps are the next thing to fix before anything is released.</p>
+  </details>
+</section>
+
+<style>
+#school{background:#17595c;--b:#ffd36b;--c:#1c2b10}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{background:#0f4346;border-top:6px solid #ffd36b;padding:14px 16px;font-size:16px;line-height:1.4;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:600 30px/1.1 "Pixelify Sans",sans-serif;margin-bottom:4px}
+.build{margin-top:56px}.build h3{font-size:26px}
+.role{font-weight:700;color:#ffd36b;margin-bottom:12px}
+.game{display:block;border:6px solid #0c2f31}.game:hover{border-color:#ffd36b}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.phones img{border:4px solid #0c2f31;border-radius:14px}
+.photo{width:100%;border:6px solid #0c2f31}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;gap:14px;align-items:baseline}}
+</style>
+<section id="school">
+  <h2>School builds</h2>
+  <p class="lead" style="margin-top:14px">Projects from my IT degree, most of them team builds. I was a developer on every one, and I managed three of them too.</p>
+
+  <div class="build two" style="align-items:center">
+    <div>
+    <h3>Bottle2Print</h3>
+    <p class="role">Developer and project manager, 2025</p>
+    <p>A machine that trades empty plastic bottles for printed pages. An Arduino runs the card reader, sensors and servo, an ESP32 connects it to Wi-Fi, and a PHP app handles accounts, points and the printer.</p>
+    </div>
+    <figure style="margin:0"><img class="photo" src="../../img/bottle2print.webp" width="714" height="835" loading="lazy" alt="The finished Bottle2Print machine: a large maroon metal box with a round bottle slot, a touch screen, a card reader and a paper tray."><figcaption>The finished machine, with its bottle slot, screen, card reader and paper tray.</figcaption></figure>
+  </div>
+    <ol class="steps">
+      <li>Tap your ID card to log in.</li>
+      <li>Drop in empty plastic bottles. Anything else gets flagged.</li>
+      <li>Points land on your account.</li>
+      <li>Scan the QR code and send a PDF from your phone.</li>
+      <li>Print it, and the points pay for the pages.</li>
+    </ol>
+  <details class="case" id="case-bottle2print"><summary>Case study: three parts that have to agree</summary>
+    <h4>The problem</h4><p>One visit uses a card reader, bottle sensors, a phone upload and a printer. The points have to match what really went into the machine.</p>
+    <h4>How we split it</h4><p>The Arduino handles the parts you touch: the card reader, the sensors and the servo. The ESP32 sends each bottle to the server over Wi-Fi, along with a regular "still here" signal. The PHP app keeps the accounts, the points and the print jobs, so there is one place that knows your balance.</p>
+    <h4>Printing from a phone</h4><p>You scan a QR code on the machine and upload a PDF, so nobody has to plug in a flash drive.</p>
+    <h4>What I would do next</h4><p>Test the server side without the machine by sending it recorded sensor events.</p>
+  </details>
+
+  <div class="build two" style="align-items:center">
+    <figure style="margin:0"><img class="photo" src="../../img/notibin.webp" width="560" height="420" loading="lazy" alt="NotiBin, a red bin with a recycling symbol, two small screens and a green light on its lid, beside its project poster."><figcaption>NotiBin on show at IT Month 2024. Photo by Abigail Amparo, cropped.</figcaption></figure>
+    <div>
+      <h3>NotiBin</h3>
+      <p class="role">Developer and project manager, 2024</p>
+      <p>A smart trash bin that sends a notification as it fills up, so nobody has to keep checking it. An ultrasonic sensor tells it how full it is, and the lid has two small screens and a status light.</p>
+      <p>We presented it at our school's IT Month.</p>
+    </div>
+  </div>
+
+  <div class="build two" style="align-items:center">
+    <div>
+      <h3>Jack of Fades barbershop portal</h3>
+      <p class="role">Developer and project manager, 2024 to 2025</p>
+      <p>A booking site with separate areas for customers, barbers and the owner. Customers pick a barber and a time slot and send a GCash payment. The owner handles walk-ins, services and earnings, with monthly reports.</p>
+      <p>Three of us built it over about ten weeks. I wrote 87 of the 296 commits, mostly on booking, time slots, payments and walk-ins.</p>
+      <p class="stack-line">PHP, MySQL, JavaScript, PHPMailer.</p>
+      <details class="case" id="case-jof"><summary>Case study: one time slot, several barbers</summary>
+    <h4>The problem</h4><p>A shop with several barbers can take several customers at the same time. Closing a time after the first booking would lose business, and never closing it would overbook the shop.</p>
+    <h4>How it works</h4><p>For each time, the site counts the bookings that are not cancelled and compares them with the number of barbers marked as available. The time closes only when every barber is taken, and it opens again when someone cancels.</p>
+    <h4>What took the longest</h4><p>Customers and walk-ins share the same times, and one visit can include several people. A good share of my commits went into keeping both sides in step.</p>
+    <h4>What I would do next</h4><p>Have the database refuse an extra booking as well, the way I later did in Haven Claws.</p>
+  </details>
+    </div>
+    <figure style="margin:0"><img class="photo" src="../../img/jof-booking.webp" width="1280" height="800" loading="lazy" alt="Jack of Fades booking form with date, time slot, service, haircut, add-on, barber and payment options."><img class="photo" style="margin-top:14px" src="../../img/jof-admin.webp" width="1040" height="580" loading="lazy" alt="Admin table of pending customers with Approve and Cancel buttons."><figcaption>The customer's booking form and the owner's approval list. Names are sample data.</figcaption></figure>
+  </div>
+
+  <div class="build two" style="align-items:center">
+    <a class="game" href="../../tictactoe/index.html"><img src="../../img/tictactoe.webp" width="1000" height="598" loading="lazy" alt="Title screen of Under the Sea Tic Tac Toe, with a smiling shark, a squid and coral."></a>
+    <div>
+      <h3>Under the Sea TicTacToe</h3>
+      <p class="role">Developer, team of four, 2024</p>
+      <p>A 5 by 6 board where any full line wins, even the two-square corners. Play a friend or a computer with three difficulty levels. First to five rounds takes it.</p>
+      <a class="btn" href="../../tictactoe/index.html">Play it now</a>
+      <a class="btn" style="--b:#0f4346;--c:#fff6e2" href="https://github.com/Keobiii1/TicTacToe">See the code</a>
+      <details class="case" id="case-tictactoe"><summary>Case study: teaching the computer to block</summary>
+    <h4>The problem</h4><p>On this board, two squares in a corner are enough to win. A computer that plays at random loses almost at once.</p>
+    <h4>How Expert thinks</h4><p>It checks in order. Can I win now? Can you win next turn? If so, it takes that square. Then it moves to guard the corners, and only after that does it pick at random.</p>
+    <h4>What I would do next</h4><p>The three levels are three copies of nearly the same file. I would keep one game with three small sets of rules.</p>
+  </details>
+    </div>
+  </div>
+
+  <div class="build two" style="align-items:center">
+    <div>
+      <h3>Lab reservation app</h3>
+      <p class="role">Back-end developer, 2023</p>
+      <p>An Android app for booking the school's four computer labs. A section picks a lab, time, date and purpose, and an admin accepts or declines the request.</p>
+      <p>Approved bookings appear on a shared calendar that updates live, so everyone sees when a lab is taken.</p>
+      <p class="stack-line">Java, Android, Firebase Authentication, Cloud Firestore.</p>
+      <details class="case" id="case-lab"><summary>Case study: a schedule everyone sees at once</summary>
+    <h4>The problem</h4><p>Several sections share four computer labs, and each one needs to know which are taken.</p>
+    <h4>How it works</h4><p>A request starts as "To Be Reviewed", and an admin approves or declines it. The calendar listens to the database and shows approved requests only, so it changes on every phone without a refresh.</p>
+    <h4>What I would do next</h4><p>The app leaves clashes to the admin. I would have it warn when a lab is already booked for that time.</p>
+  </details>
+    </div>
+    <figure style="margin:0"><div class="phones"><img src="../../img/lab-home.webp" width="500" height="1000" loading="lazy" alt="Student home screen with buttons to reserve a lab, view the schedule and see requests."><img src="../../img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt="Reservation form with section, lab, time, date and purpose."><img src="../../img/lab-approve.webp" width="500" height="1000" loading="lazy" alt="Admin screen with Accept and Decline buttons."></div><figcaption>Screens redrawn from the app's layout files, with sample data.</figcaption></figure>
+  </div>
+
+  <div class="build">
+    <h3>My first websites</h3>
+    <p class="role">Developer, 2023 to 2024</p>
+    <p>I started with a ready-made HTML template and filled it with my own words and photos. Two months later I rebuilt it in PHP, with sign-up, login and a feedback form that saves messages to a database.</p>
+    <p class="stack-line">HTML, CSS, Bootstrap, JavaScript, PHP, MySQL.</p>
+    <div class="two">
+      <figure style="margin:0"><img class="photo" src="../../img/web-home.webp" width="1280" height="800" loading="lazy" alt="My January 2024 portfolio home page, with a photo of me and the words Hello, I am Kirby."><img class="photo" style="margin-top:14px" src="../../img/web-hobbies.webp" width="1280" height="440" loading="lazy" alt="The hobbies section, with a black and red mechanical keyboard held up at the beach."><figcaption>January 2024, plain HTML. Yes, that says "Keobi the Great".</figcaption></figure>
+      <figure style="margin:0"><img class="photo" src="../../img/web-php-hobby.webp" width="1280" height="490" loading="lazy" alt="Hobby gallery from March 2024 showing three custom mechanical keyboards."><img class="photo" style="margin-top:14px" src="../../img/web-php-feedback.webp" width="1280" height="590" loading="lazy" alt="Feedback form beside a table of recent feedback loaded from the database."><figcaption>March 2024, with PHP and a database. The messages are sample data.</figcaption></figure>
+    </div>
+    <a class="btn" style="margin-top:24px" href="https://github.com/Keobiii1/Webprog_Website">See the January code</a>
+  </div>
+  <img class="px room" style="margin-top:56px" src="../../img/room-breakroom.png" width="952" height="186" loading="lazy" alt="Pixel-art break room with sofas, a table-tennis table and arcade machines.">
+</section>
+
+<style>
+#about{background:#7a1830}
+.me{border:6px solid #120d22;max-width:440px;justify-self:end}.me img{width:100%}
+@media(max-width:800px){.me{justify-self:start}}
+#about .btn{margin:4px 12px 8px 0}
+</style>
+<footer id="about">
+  <div class="two" style="align-items:center">
+    <div><h2>The boss office</h2>
+      <p class="lead" style="margin-top:14px">I'm Jan Kirby M. Gonatice, both the one in the suit and the one with the crown. I like tracing a bug until I find where it really started, whether that's the screen, the API, the database or an outdated legacy script.</p>
+      <p>I graduated from National University Fairview in 2026 with a degree in Information Technology (Mobile and Internet Technology), and I made the Dean's List. C# and .NET are home. I also work in JavaScript, Python, Java, PHP and PowerShell.</p>
+      <p>Away from work I tinker with custom Android ROMs, PC hardware and small electronics.</p>
+      <a class="btn" href="https://www.linkedin.com/in/kirby-gonatice-a145492b8/">Connect on LinkedIn</a><a class="btn" href="mailto:kirbygonatice@gmail.com">Email me</a><a class="btn" href="https://github.com/Keobiii1">Find me on GitHub</a><a class="btn" href="https://www.facebook.com/keobiiii/">Facebook</a><a class="btn" href="https://www.instagram.com/_keobs/">Instagram</a><a class="btn" style="--b:#fff6e2;--c:#5a0f22" href="#top">Back to the map</a>
+    </div>
+    <div class="me"><img src="../../img/kirby.webp" width="1000" height="1150" loading="lazy" alt="Portrait of Kirby in a gray suit and maroon tie."><img class="px" src="../../img/room-boss.png" width="324" height="234" loading="lazy" alt="Pixel-art boss office: a character in a crown at a desk on a red carpet."></div>
+  </div>
+</footer>
+
+<script>
+{
+  // Map: zoom into the room, then go to its section
+  const zoom = document.getElementById('zoom');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  zoom.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a || calm.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const x = (a.offsetLeft + a.offsetWidth / 2) / zoom.offsetWidth * 100;
+    const y = (a.offsetTop + a.offsetHeight / 2) / zoom.offsetHeight * 100;
+    zoom.style.transformOrigin = `${x}% ${y}%`;
+    zoom.style.transform = 'scale(2.2)';
+    setTimeout(() => {
+      location.hash = a.hash;
+      setTimeout(() => { zoom.style.transform = ''; }, 700);
+    }, 480);
+  });
+  // Hovering a name in the list lights up its room
+  for (const link of document.querySelectorAll('.rooms a')) {
+    const room = zoom.querySelector(`a[href="${link.hash}"]`);
+    for (const on of ['mouseenter', 'focus']) link.addEventListener(on, () => room.classList.add('on'));
+    for (const off of ['mouseleave', 'blur']) link.addEventListener(off, () => room.classList.remove('on'));
+  }
+
+  // A link to a case study opens it
+  const moved = { '#case-offline': 'scribe', '#case-tests': 'nexus', '#case-billing': 'nexus' };
+  const openCase = () => {
+    if (moved[location.hash]) return location.replace(`${moved[location.hash]}/index.html${location.hash}`);
+    const c = location.hash.startsWith('#case-') && document.getElementById(location.hash.slice(1));
+    if (c) { c.open = true; c.scrollIntoView(); }
+  };
+  addEventListener('hashchange', openCase);
+  openCase();
+
+  // Signature pad
+  const pad = document.getElementById('pad'), ctx = pad.getContext('2d');
+  let last = null, width = 0;
+  const reset = () => {
+    const r = devicePixelRatio || 1;
+    width = pad.clientWidth;
+    pad.width = width * r; pad.height = pad.clientHeight * r;
+    ctx.scale(r, r);
+    ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.strokeStyle = '#1733a6';
+  };
+  const at = e => { const b = pad.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  pad.addEventListener('pointerdown', e => { last = at(e); pad.setPointerCapture(e.pointerId); });
+  pad.addEventListener('pointermove', e => {
+    if (!last) return;
+    const p = at(e);
+    ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke();
+    last = p;
+  });
+  for (const end of ['pointerup', 'pointercancel']) pad.addEventListener(end, () => { last = null; });
+  document.getElementById('clear').addEventListener('click', reset);
+  addEventListener('resize', () => { if (pad.clientWidth !== width) reset(); });
+  reset();
+}
+</script>
+</body>
+</html>

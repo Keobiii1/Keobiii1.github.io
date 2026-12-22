@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--p:var(--scribe)">
+<html lang="en" class="scribe" data-page="scribe" style="--p:var(--scribe)">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,15 +13,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../project.css">
+<script src="../back.js"></script>
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
 <main>
-<a class="back" href="../index.html#scribe">Back to my projects</a>
+<div class="bar-top"><a class="back" data-back href="../index.html#projects"><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>All projects</span></a><a class="next" data-hop href="../nexus/index.html">Next: Nexus</a></div>
 <header>
   <h1>Scribe</h1>
   <p class="lead">A mobile web app that lets clinicians record patient visits, even where there's no connection.</p>
-  <p class="when">Junior Software Developer at <a href="https://erpcodex.com/">Codex Business Solutions</a>, September 2026 to now</p>
+  <p class="when">Junior Software Developer at <a href="https://erpcodex.com/" target="_blank" rel="noopener">Codex Business Solutions<span class="sr"> (opens in a new tab)</span></a>, September 2026 to now</p>
 </header>
 
 <section class="demo" aria-labelledby="try">
@@ -65,7 +66,7 @@
 </article>
 
 <p class="stack">C#, .NET 10, Blazor WebAssembly, ASP.NET Core, SQL Server, IndexedDB, service workers. The code belongs to the company, so there are no real screenshots here.</p>
-<div class="row"><a class="btn" href="../nexus/index.html">See Nexus</a><a class="btn plain" href="../index.html#work">Back to my projects</a></div>
+<div class="row"><a class="btn" data-back href="../index.html#projects"><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>See all my projects</span></a><a class="btn plain" data-hop href="../nexus/index.html">See Nexus</a></div>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -103,5 +104,6 @@ $('save').onclick = () => {
   sync();
 };
 </script>
+<script src="../buddy.js"></script>
 </body>
 </html>

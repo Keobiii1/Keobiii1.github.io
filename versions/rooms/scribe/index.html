@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Old design: Scribe, Kirby Gonatice</title>
+<meta name="description" content="A healthcare app that lets clinicians record patient visits with no signal. What I work on, how it saves offline, and a small demo.">
+<link rel="icon" href="../../../img/room-boss.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<p id="old-design" style="position:relative;z-index:5;margin:0;padding:12px 20px;background:#f7f8fe;color:#171625;font:600 15px/1.5 system-ui,sans-serif;text-align:center;max-width:none">Old design 1 of 3, first saved at 5:15 AM on December 22, 2026. It still works. <a href="../../../index.html#site" style="color:#171625;font-weight:700;text-decoration:underline">Back to the current site</a></p>
+<main>
+<a class="back" href="../index.html#scribe">Back to my projects</a>
+<header>
+  <h1>Scribe</h1>
+  <p class="lead">A mobile web app that lets clinicians record patient visits, even where there's no connection.</p>
+  <p class="when">Junior Software Developer at <a href="https://erpcodex.com/">Codex Business Solutions</a>, September 2026 to now</p>
+</header>
+
+<section class="demo" aria-labelledby="try">
+  <div class="screen">
+    <span class="tag on" id="signal">Signal on</span>
+    <h3 style="margin-top:12px">Visit note</h3>
+    <div class="label">Patient</div>Sample Patient
+    <label for="text">Note</label>
+    <textarea id="text" rows="3">Visit went well. Next one is on Friday.</textarea>
+    <button class="btn" id="save" type="button" style="margin-top:12px">Save visit</button>
+  </div>
+  <div>
+    <h2 id="try">Lose the signal and save anyway</h2>
+    <p style="margin-top:12px">Turn the signal off, save a visit, then turn it back on.</p>
+    <button class="btn plain" id="toggle" type="button">Turn signal off</button>
+    <p class="say" id="say" role="status">Nothing saved yet.</p>
+    <ul class="log" id="log"></ul>
+    <p class="note">I made this small demo for this page. It isn't the real app, the patient is made up, and nothing you type is sent anywhere.</p>
+  </div>
+</section>
+
+<section class="grid" aria-label="What I work on">
+  <div><h3>Visit forms</h3><p>I build and fix the forms clinicians fill in, including missed visits and physician visits.</p></div>
+  <div><h3>Clock-in and clock-out</h3><p>Each visit records when and where it started and ended, with GPS and signatures.</p></div>
+  <div><h3>Two-way sync</h3><p>Work saved offline reaches the server later, without overwriting newer data.</p></div>
+</section>
+
+<article class="study" id="case-offline">
+  <h2>Saving a visit with no signal</h2>
+  <h4>The problem</h4><p>Clinicians fill in long forms in places where the signal drops. They must never lose what they typed, and an older copy must never replace newer data on the server.</p>
+    <h4>How it works</h4><p>Every save goes to the device first and then joins a queue. Records for the same patient sync one at a time, in order. Before sending, the app fetches the latest server copy. If it cannot get one, it waits.</p>
+    <h4>When a visit cannot sync</h4><p>Some visits kept failing and only said "Pending". Now the app says why and lets the clinician retry or discard the change, so nothing sits there unexplained.</p>
+    <h4>What I took from it</h4><p>Being offline is a normal state for this app, so it has to be designed first and not added at the end.</p>
+</article>
+
+<article class="study" id="case-speed">
+  <h2>Making it faster</h2>
+  <h4>The problem</h4><p>Some screens made clinicians wait. The first guess was that the server had too much to do.</p>
+    <h4>What I did</h4><p>I measured before changing more. My first fix was based on a wrong guess, so I took it back out. Recordings showed downloads waiting behind one slow list.</p>
+    <h4>The result</h4><p>In our tests, the next step of a long assessment form now shows in about 0.2 seconds, down from about 1.7. In one test run, the time the screen was blocked fell from 33.8 seconds to 3.0. That second result was the combined work of three developers, including me.</p>
+</article>
+
+<p class="stack">C#, .NET 10, Blazor WebAssembly, ASP.NET Core, SQL Server, IndexedDB, service workers. The code belongs to the company, so there are no real screenshots here.</p>
+<div class="row"><a class="btn" href="../nexus/index.html">See Nexus</a><a class="btn plain" href="../index.html#work">Back to my projects</a></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let online = true, busy = false, count = 0;
+const waiting = [];
+const mark = (item, text, on) => { item.tag.textContent = text; item.tag.className = 'tag ' + (on ? 'on' : 'off'); };
+async function sync() {
+  if (busy) return;
+  busy = true;
+  while (online && waiting.length) {
+    await new Promise(r => setTimeout(r, 700));
+    if (!online) break;
+    mark(waiting.shift(), 'On the server', true);
+    $('say').textContent = waiting.length ? 'Sending the next one, in order.' : 'Everything has reached the server.';
+  }
+  busy = false;
+}
+$('toggle').onclick = () => {
+  online = !online;
+  $('signal').textContent = online ? 'Signal on' : 'No signal';
+  $('signal').className = 'tag ' + (online ? 'on' : 'off');
+  $('toggle').textContent = online ? 'Turn signal off' : 'Turn signal on';
+  $('say').textContent = online ? (waiting.length ? 'Back online. Sending what was waiting.' : 'Back online.') : 'No signal. You can keep saving.';
+  if (online) sync();
+};
+$('save').onclick = () => {
+  const li = document.createElement('li'), tag = document.createElement('span');
+  li.append(`Visit ${++count} `, tag);
+  $('log').prepend(li);
+  while ($('log').children.length > 4) $('log').lastChild.remove();
+  const item = { tag };
+  mark(item, 'On this device', false);
+  waiting.push(item);
+  $('say').textContent = online ? 'Saved on the device first. Now sending.' : 'Saved on the device. It will send itself when the signal is back.';
+  sync();
+};
+</script>
+</body>
+</html>

@@ -1,3 +1,9 @@
+// Inside my portfolio the game runs in a frame. There, pages replace each other so one Back always leaves the game.
+function openPage(page) {
+  if (window.parent !== window) window.location.replace(page);
+  else window.location.href = page;
+}
+
 function openPage2() {
   document.getElementById('page1').style.display = 'none';
   document.getElementById('page2').style.display = 'block';
@@ -5,13 +11,13 @@ function openPage2() {
 
 function exitGame() {
   if (confirm('Are you sure you want to exit?')) {
-      alert('Thanks for playing!');
-      window.close();
+      if (window.parent !== window) window.parent.postMessage('leave-game', location.origin); // running inside my portfolio
+      else location.href = '../index.html#tictactoe';
   }
 }
 
 function startHumanGame() {
-  window.location.href = "game.html";
+  openPage("game.html");
 }
 
 function showDifficultyPopup() {
@@ -36,7 +42,7 @@ function startAIGame(difficulty) {
   }
 
   if (targetPage) {
-      window.location.href = targetPage;
+      openPage(targetPage);
   }
 }
 

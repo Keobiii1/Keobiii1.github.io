@@ -216,7 +216,7 @@ const ROOMS = {
   work:{ rect:[326,160,154,128], go:[402,262], name:'Day job', text:'Scribe and Nexus at Codex Business Solutions, each with a demo to try.' },
   school:{ rect:[0,300,480,84], go:[160,340], name:'School builds', text:'A bottle-powered printer, a smart bin, a barbershop portal and more.' }
 };
-const ARCADE = { rect:[294,300,56,42], name:'The arcade', text:'Under the Sea TicTacToe, a game my team built in 2024. It runs right here.', href:'tictactoe/index.html', cta:'Play TicTacToe' };
+const ARCADE = { rect:[294,300,56,42], name:'The arcade', text:'Under the Sea TicTacToe, a game my team built in 2024. It runs right here.', href:'#play', cta:'Play TicTacToe' };
 const inside = (x, y, [rx,ry,rw,rh]) => x >= rx && x < rx+rw && y >= ry && y < ry+rh;
 const roomAt = (x, y) => Object.keys(ROOMS).find(k => inside(x, y, ROOMS[k].rect)) || null;
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--p:var(--nexus)">
+<html lang="en" class="nexus" data-page="nexus" style="--p:var(--nexus)">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,16 +13,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../project.css">
+<script src="../back.js"></script>
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
 <main>
-<a class="back" href="../index.html#nexus">Back to my projects</a>
+<div class="bar-top"><a class="back" data-back href="../index.html#projects"><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>All projects</span></a><a class="next" data-hop href="../scribe/index.html">Next: Scribe</a></div>
 <header>
   <h1>Nexus</h1>
   <p class="lead">NexusApp is the flagship product of Codex Business Solutions. It keeps HR, finance and inventory in one system, and I helped build it.</p>
-  <p class="when">My first project at <a href="https://erpcodex.com/">Codex Business Solutions</a>, February to September 2026</p>
-  <a class="btn" href="https://erpcodex.com/#sec-nexusapp">See NexusApp on the Codex site</a>
+  <p class="when">My first project at <a href="https://erpcodex.com/" target="_blank" rel="noopener">Codex Business Solutions<span class="sr"> (opens in a new tab)</span></a>, February to September 2026</p>
+  <a class="btn" href="https://erpcodex.com/#sec-nexusapp" target="_blank" rel="noopener">See NexusApp on the Codex site<span class="sr"> (opens in a new tab)</span></a>
 </header>
 
 <section class="demo" aria-labelledby="try">
@@ -70,11 +71,11 @@
 <div class="key"><span>2,772 unit tests</span><span>617 integration tests</span></div>
 
 <p class="stack">C#, .NET 10, ASP.NET Core, Blazor Server, Entity Framework Core, SQL Server, Azure Blob Storage, xUnit. The code belongs to the company, so there are no real screenshots here.</p>
-<div class="row"><a class="btn" href="../scribe/index.html">See Scribe</a><a class="btn plain" href="../index.html#work">Back to my projects</a></div>
+<div class="row"><a class="btn" data-back href="../index.html#projects"><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>See all my projects</span></a><a class="btn plain" data-hop href="../scribe/index.html">See Scribe</a></div>
 </main>
 <script src="../dots.js"></script>
 <script>
-{ const c = getComputedStyle(document.documentElement); testDots(document.getElementById("tests"), { on: c.getPropertyValue("--nexus"), rest: c.getPropertyValue("--elsewhere") }); }
+{ const c = getComputedStyle(document.documentElement); testDots(document.getElementById("tests"), { on: "#12d27d", rest: "#ffffff" }); }
 </script>
 <script>
 const $ = id => document.getElementById(id);
@@ -102,5 +103,6 @@ $('wait').onclick = () => {
 };
 show();
 </script>
+<script src="../buddy.js"></script>
 </body>
 </html>

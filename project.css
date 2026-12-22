@@ -1,11 +1,11 @@
 @property --tint{syntax:"<color>";inherits:true;initial-value:#ffffff00}
 :root{color-scheme:light;--bg:#e7eaf7;--ink:#171625;--soft:#525770;--card:#f7f8fe;--line:#bfc5dc;--faint:#17162514;--wl:.925;--wc:.05;
- --haven:#ac2666;--scribe:#1b7557;--nexus:#2b5fd9;--office:#7340d0;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
+ --haven:#ac2666;--scribe:#6d28d9;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
  --head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#66d3a6;--nexus:#8fb2ff;--office:#b79bff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}
+ --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#66d3a6;--nexus:#8fb2ff;--office:#b79bff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}}
+ --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 /* The faint dots are the commits I haven't made yet */
 body,#projects,.sheet{background-image:radial-gradient(circle,var(--faint) 2.2px,transparent 2.7px);background-size:34px 34px}
@@ -21,10 +21,16 @@ a{color:inherit;text-underline-offset:4px}
 .btn,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:99px;font:700 16px var(--body);text-decoration:none;cursor:pointer;background:var(--b,var(--p,var(--ink)));color:var(--c,var(--bg));transition:background .2s,color .2s,scale .15s}
 .btn:hover{background:var(--ink);color:var(--bg)}.btn:active,.pill:active,.chip:active{scale:.96}
 /* Shared by the project pages (scribe/, nexus/). The first lines match index.html. */
-body{background-color:oklch(from var(--p) var(--wl) var(--wc) h)}
+html{--page:oklch(from var(--p) var(--wl) var(--wc) h)}body{background-color:var(--page)}
+/* Scribe is purple and white, Nexus is emerald on navy, like the real products */
+:root.scribe.scribe{--page:#f0e8ff;--line:#d3c0f5}:root.scribe[data-theme=dark]{--page:#1d1033;--card:#2b1a4a;--line:#46306f}
+@media(prefers-color-scheme:dark){:root.scribe:not([data-theme=light]){--page:#1d1033;--card:#2b1a4a;--line:#46306f}}
+:root.scribe .demo{background:#5b1fb8}:root.scribe .demo .btn{--b:#6d28d9;--c:#fff}:root.scribe .demo .btn.plain{--b:#fff;--c:#4a1799}:root.scribe .note{color:#ddcbff}
+:root.nexus.nexus{color-scheme:dark;--page:#0a2540;--bg:#0a2540;--ink:#fff;--soft:#a8bcd1;--card:#133150;--line:#2c4b6d;--p:#24d786!important;--faint:#ffffff14}:root.nexus .demo{background:#041120}:root.nexus .demo .btn{--b:#12d27d;--c:#041120}:root.nexus .demo .btn.plain{--b:#fff;--c:#041120}
 :root[data-theme=dark] .demo{background:var(--card)}
 main{padding:24px max(20px,calc((100% - 1160px)/2)) 90px}
-.back{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}.back:hover{background:var(--p);color:var(--bg)}
+.bar-top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:12px;margin:-24px calc(50% - 50vw) 0;padding:14px max(20px,calc((100vw - 1160px)/2));background:var(--page)}
+.back,.next{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}.back{background:var(--ink);color:var(--bg)}.next{box-shadow:inset 0 0 0 1.5px var(--line)}:is(.back,.next):hover{background:var(--p);color:var(--bg)}
 header{margin:clamp(36px,6vw,80px) 0 48px}h1{font-size:clamp(64px,14vw,190px);font-weight:800;line-height:.9;letter-spacing:-.06em}
 header .lead{margin-top:28px}.when{font-weight:700;color:var(--p)}h2{font-size:clamp(28px,3.6vw,44px)}
 .row{display:flex;flex-wrap:wrap;gap:12px}.btn.plain{--b:var(--ink);--c:var(--bg)}.btn.plain:hover{background:var(--p);color:var(--bg)}
@@ -37,9 +43,20 @@ header .lead{margin-top:28px}.when{font-weight:700;color:var(--p)}h2{font-size:c
 .note{font-size:15px;margin:14px 0 0;color:#aab1c4}.log{list-style:none;margin:14px 0 0;padding:0}.log li{border-top:1px solid #ffffff44;padding:10px 0}.say{min-height:3.2em;margin:16px 0 0;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin:64px 0 0}
 .study{margin-top:72px;border-top:2px solid var(--ink);padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:0 32px}.study h2{grid-column:1/-1;margin-bottom:14px}.study h4{margin:14px 0 6px}.study p{margin:14px 0 6px}
-.key{display:flex;justify-content:space-between;gap:16px;font-weight:700;margin:8px 0 14px}.key span:first-child{color:var(--nexus)}.key span+span{color:var(--elsewhere)}.tests{display:block;width:100%;height:clamp(200px,24vw,280px);margin-top:28px}
+.key{display:flex;justify-content:space-between;gap:16px;font-weight:700;margin:8px 0 14px}.key span:first-child{color:var(--nexus)}.key span+span{color:#fff}:root.nexus .key span:first-child{color:#24d786}.tests{display:block;width:100%;height:clamp(200px,24vw,280px);margin-top:28px}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #c9cfdb;vertical-align:top}
 .stack{font-size:15px;color:var(--soft);margin:56px 0 24px}
-@media(max-width:800px){.demo,.grid{grid-template-columns:minmax(0,1fr)}.study{display:block}.study p{margin-top:2px}.demo{margin-inline:-8px}}
+@media(max-width:800px){.back,.next{padding:0 18px}.back{min-width:0}.back span{overflow:hidden;text-overflow:ellipsis}.next{flex:none}.demo,.grid{grid-template-columns:minmax(0,1fr)}.study{display:block}.study p{margin-top:2px}.demo{margin-inline:-8px}}
 @view-transition{navigation:auto}
+/* going in: the project's dot grows until it is the page. Going back: the page shrinks into the exact spot you came from */
+html[data-iris]::view-transition-group(root){animation-duration:.62s}
+html[data-iris]::view-transition-old(root),html[data-iris]::view-transition-new(root){mix-blend-mode:normal;animation:none}
+html[data-iris=in]::view-transition-new(root){z-index:1;animation:iris-in .62s cubic-bezier(.55,0,.15,1) both}
+html[data-iris=out]::view-transition-old(root){z-index:1;animation:iris-out .56s cubic-bezier(.5,0,.2,1) both}
+@keyframes iris-in{from{clip-path:circle(0 at var(--ix) var(--iy))}to{clip-path:circle(var(--ir) at var(--ix) var(--iy))}}
+@keyframes iris-out{from{clip-path:circle(var(--ir) at var(--ix) var(--iy))}to{clip-path:circle(0 at var(--ix) var(--iy))}}
+/* links that leave the site open a new tab, and say so */
+a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;height:.72em;margin-left:.42em;background:currentColor;-webkit-mask:var(--out) 50%/contain no-repeat;mask:var(--out) 50%/contain no-repeat;--out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Cpath d='M4.5 1.5H1.5v9h9v-3M7 1.2h3.8V5M10.6 1.4 5.6 6.4'/%3E%3C/svg%3E")}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.back-icon{flex:none;width:14px;height:14px;margin:0 9px 0 -4px;fill:none;stroke:currentColor;stroke-width:2.4}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

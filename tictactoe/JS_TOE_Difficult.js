@@ -321,7 +321,9 @@ function restartGame() {
 
 
 function goBack() {
-    if (window.history.length > 1) {
+    if (window.parent !== window) {
+        window.location.replace('index.html'); // running inside my portfolio
+    } else if (window.history.length > 1) {
         window.history.back();
     } else {
         document.getElementById('page1').style.display = 'block';

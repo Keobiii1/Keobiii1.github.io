@@ -16,12 +16,12 @@
 <style>
 @property --tint{syntax:"<color>";inherits:true;initial-value:#ffffff00}
 :root{color-scheme:light;--bg:#e7eaf7;--ink:#171625;--soft:#525770;--card:#f7f8fe;--line:#bfc5dc;--faint:#17162514;--wl:.925;--wc:.05;
- --haven:#ac2666;--scribe:#1b7557;--nexus:#2b5fd9;--office:#7340d0;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
+ --haven:#ac2666;--scribe:#6d28d9;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
  --head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#66d3a6;--nexus:#8fb2ff;--office:#b79bff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}
+ --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#66d3a6;--nexus:#8fb2ff;--office:#b79bff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}}
+ --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 /* The faint dots are the commits I haven't made yet */
 body,#projects,.sheet{background-image:radial-gradient(circle,var(--faint) 2.2px,transparent 2.7px);background-size:34px 34px}
@@ -63,9 +63,20 @@ section{padding-block:clamp(72px,10vw,150px)}
 .steps-pill{display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--card)}
 .steps-nav button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:inherit;font:600 15px var(--body);cursor:pointer}
 .steps-nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.steps-nav .cue{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;background:var(--card);color:var(--ink)}.steps-nav .cue:hover{background:var(--ink);color:var(--bg)}
-.cue i{position:relative;width:14px;height:28px;border:2px solid currentColor;border-radius:9px;overflow:hidden}.cue i::before{content:"";position:absolute;left:50%;top:9px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#db3f86}
-@media(prefers-reduced-motion:no-preference){.cue i::before{animation:drop 1.5s cubic-bezier(.5,0,.6,1) infinite,hue 7.5s steps(1) infinite}@keyframes drop{0%{translate:0 -17px}35%,55%{translate:0 0}100%{translate:0 19px}}@keyframes hue{0%{background:#db3f86}20%{background:#c79400}40%{background:#0b9db8}60%{background:#8a5ae6}80%{background:#d0602b}}}
+.steps-nav{align-items:center}.steps-nav .cue{display:flex;align-items:center;gap:10px;min-height:52px;margin-left:10px;padding:0 8px;font:700 17px var(--head);text-align:left}.steps-nav .cue:hover>span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.nexts{display:inline-grid}.nexts b{grid-area:1/1;visibility:hidden;font-weight:inherit}[data-stage="0"] .nexts b:nth-child(1),[data-stage="1"] .nexts b:nth-child(2),[data-stage="2"] .nexts b:nth-child(3){visibility:visible}
+.cue svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}@media(prefers-reduced-motion:no-preference){.cue svg{animation:nudge 2.4s ease-in-out infinite}@keyframes nudge{0%,60%,100%{translate:0 -2px}80%{translate:0 4px}}}
+/* the side track: one stop for each section, and the ball is you. It replaces the scrollbar, so it can be dragged too */
+#track{display:none}body{overflow-x:clip}.sheet-in{overflow-x:clip}.tracked{scrollbar-width:none}.tracked::-webkit-scrollbar{display:none}
+.tracked #track{display:block;position:fixed;z-index:6;right:0;top:50%;translate:0 -50%;width:34px;height:min(46vh,380px);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;transition:opacity .3s}
+#track .line{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:radial-gradient(circle,#8b88a6 1.5px,#0000 2px) 0 0/4px 10px repeat-y}
+#track a{position:absolute;left:0;width:100%;height:28px;margin-top:-14px}#track a::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;translate:-50% -50%;border-radius:50%;background:#8b88a6;transition:scale .2s}#track a:hover::before{scale:1.4}
+#track a span{position:absolute;right:calc(100% - 2px);top:50%;translate:0 -50%;padding:7px 13px;border-radius:99px;background:#171625;color:#fff;box-shadow:0 0 0 1.5px #ffffff30;font:600 14px/1.2 var(--body);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}#track:not(.drag) a:hover span,#track.drag a.on span{opacity:1}
+#track .you{position:absolute;left:50%;top:0;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--at,#ff6fae);box-shadow:0 0 0 2.5px #fff,0 0 0 4px #17162540;pointer-events:none;transition:background .3s}
+#track b{position:absolute;top:calc(100% + 16px);left:50%;translate:-50% 0;writing-mode:vertical-rl;font:700 14px/1 var(--head);transition:opacity .3s}#track:not(.top) b{opacity:0}
+@media(prefers-reduced-motion:no-preference){#track.top .you::before{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:lead 2.4s ease-in infinite}@keyframes lead{0%,30%{transform:none;opacity:.9}90%,100%{transform:translateY(46px);opacity:0}}}
+@media(max-width:1440px){.tracked #track{width:20px}}
+@media(max-width:760px){.tracked #track{pointer-events:none;height:36vh}#track:not(.top,.moving){opacity:0}#track .you{width:12px;height:12px;margin:-6px}#track a::before{width:7px;height:7px}#track b{display:none}}
 #tip{position:absolute;z-index:3;left:0;top:0;pointer-events:none;white-space:nowrap;padding:9px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font:600 15px/1.3 var(--body);opacity:0;transition:opacity .15s}#tip.on{opacity:1}
 #bars{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s}[data-stage="1"] #bars{opacity:1;visibility:visible;transition-delay:.35s}
 #bars li{position:absolute;left:0;top:0;font:700 17px/1.3 var(--head);white-space:nowrap}#bars b{margin-left:10px;color:var(--soft);font:600 16px var(--body)}
@@ -102,21 +113,54 @@ html:not(.js) .story{height:auto}html:not(.js) .pin{position:static;height:auto;
 .cursor{position:fixed;z-index:9;left:0;top:0;pointer-events:none;padding:12px 20px;border-radius:99px;background:var(--p,var(--ink));color:var(--bg);font:700 15px var(--body);opacity:0;transition:opacity .15s}
 .cursor.on{opacity:1}
 .none{grid-column:1/-1}
+/* where you came from lights up for a moment */
+.landed{position:relative}.landed::before{content:"";position:absolute;z-index:3;inset:-4px;border-radius:26px;border:4px solid var(--p,var(--ink));pointer-events:none;animation:landed 1.5s ease-out forwards}.tile.landed::before{inset:-10px -10px -8px}
+@keyframes landed{0%{opacity:0;scale:.96}18%{opacity:1;scale:1}60%{opacity:1}100%{opacity:0;scale:1.01}}
 /* booking demo */
-.try{--p:var(--haven)}
-.clash{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:clamp(16px,2.4vw,36px);align-items:center}
-.clash h2{margin-bottom:18px}.clash-say{padding-right:clamp(0px,3vw,48px)}.tiny{font-size:15px;color:var(--soft);margin:18px 0 0}#clash-say{font-weight:700;min-height:5em}
-.phone{align-self:stretch;background:var(--card);border:8px solid light-dark(#171625,#3b404d);border-radius:36px;padding:26px 16px 18px;min-height:460px;display:flex;flex-direction:column;gap:10px}
-.phone b{font:700 19px var(--head)}.phone button{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:inherit;font:600 16px var(--body);cursor:pointer}
-.phone button:hover:enabled{border-color:var(--ink)}.phone button[aria-pressed=true]{border:2.5px solid var(--p)}
-.phone button:disabled{cursor:default;text-decoration:line-through;color:var(--soft);background:none}
-.phone .send{margin-top:auto;background:var(--p);border-color:var(--p);color:var(--bg);font-weight:700}.phone .send:disabled{background:none;color:var(--soft);text-decoration:none;border-color:var(--line)}
-.phone p{margin:0;font-size:15px;line-height:1.4;min-height:4.2em}.phone p.bad{color:light-dark(#b3261e,#ff9185);font-weight:700}.phone p.ok{color:light-dark(#0f6b36,#7fe0a3);font-weight:700}
+
+.clash{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:clamp(16px,2.6vw,36px);align-items:start;margin:clamp(48px,6vw,80px) 0}
+.clash{scroll-margin-top:96px}.clash h3{font-size:clamp(26px,3vw,40px);margin:0 0 14px}.clash-say{padding-right:clamp(0px,2vw,32px)}.clash-say p{margin:0 0 12px}.clash .tiny{font-size:15px;color:var(--soft)}#clash-say{font-weight:700;margin-top:26px}#clash-reset[hidden]{display:none}
+.client>p{margin:0 0 10px;text-align:center;font-weight:700}
+.phone{color-scheme:light;--rose:#8f4259;display:flex;flex-direction:column;overflow:hidden;border:8px solid #171625;border-radius:38px;background:linear-gradient(#fbdfe6,#fff8fa 70%);color:#43202c;box-shadow:0 0 0 1.5px light-dark(#0000,#ffffff40)}
+.bars3{display:flex;gap:6px;padding:22px 18px 16px}.bars3 i{flex:1;height:4px;border-radius:9px;background:#b05a74}.bars3 i:last-child{background:#f4c6d3}
+.phone b{padding:0 18px;font:700 20px/1.2 var(--head);color:var(--rose)}.phone .day{margin:2px 0 14px;padding:0 18px;font-size:14px;color:#7a5562}
+.slots{display:grid;gap:9px;padding:0 18px 22px}.phone button{min-height:48px;border-radius:99px;font:600 16px var(--body);cursor:pointer}
+.slots button{border:1.5px solid #eebdcb;background:#fff;color:var(--rose)}.slots button:hover:enabled{border-color:var(--rose)}.slots button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.slots button:disabled{cursor:default;text-decoration:line-through;background:#f8e6eb;color:#8d6d78}.slots button[aria-pressed=true]:disabled{background:var(--rose);color:#fff;text-decoration:none}
+.pay{margin-top:auto;padding:12px 18px 18px;border-top:1.5px solid #f4c6d3;background:#fff}.pay p{margin:0 0 10px;font-size:14px;line-height:1.4;min-height:2.8em;color:#7a5562}.pay p.bad{color:#b3261e;font-weight:700}.pay p.ok{color:#0f6b36;font-weight:700}
+.send{width:100%;border:0;background:var(--rose);color:#fff}.send:hover:enabled{background:#743247}.send:disabled{cursor:default;background:#f3dbe2;color:#8d6d78}
 /* experience */
 .exp-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;margin-bottom:56px;align-items:end}.exp-intro p{margin:0}
 .job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr) auto;gap:12px 32px;align-items:center;padding:34px 0;border-top:2px solid var(--ink);text-decoration:none}
 .job:last-of-type{border-bottom:2px solid var(--ink)}.job h3{font-size:clamp(34px,4.4vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:0;transition:translate .3s ease-out}
 .job p{margin:0}.job .pill{--b:var(--ink);--c:var(--bg)}.job:hover h3{translate:14px 0;color:var(--p)}.job:hover .pill{background:var(--p);color:var(--bg)}
+/* the versions I said no to */
+#site{--wash:var(--bg)}.tries .shot{border-radius:16px;box-shadow:0 0 0 1.5px var(--line)}
+.nopes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);padding:0 clamp(14px,2.4vw,34px);align-items:center}.nopes>span{position:relative;display:block}.nopes img{display:block;width:100%;height:auto;border-radius:10px}.nopes b{position:absolute;left:50%;bottom:-.55em;translate:-50% 0;padding:.35em .8em;border-radius:99px;background:#fff;color:#171625;font:800 clamp(15px,1.5vw,21px)/1.2 var(--head);white-space:nowrap}
+.tries{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;gap:clamp(40px,5vw,72px)}.tries li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(24px,4vw,56px);align-items:center}.tries li:nth-child(even) .shot{order:2}.tries li:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.tries img{display:block;width:100%;height:auto;border-radius:16px}.tries h3{margin:0 0 2px}.tries p{margin:0 0 .8em;max-width:46ch}.tries .when{font-weight:700;color:var(--soft)}.relay-more{margin:14px 0 0;max-width:62ch}
+/* AI team and brain */
+.ai-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 64px;align-items:end}.ai-head p{margin:0}
+#relay{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+#relay li{position:relative;padding-top:46px}#relay li:not(:last-of-type)::before{content:"";position:absolute;left:34px;right:-14px;top:13px;height:3px;background:radial-gradient(circle,var(--line) 1.5px,transparent 2px) 0 50%/11px 3px repeat-x}
+#relay li i{position:absolute;left:0;top:0;width:28px;height:28px;border:3px solid var(--ink);border-radius:50%;transition:background .3s}
+#relay b{display:block;font:700 23px/1.2 var(--head);letter-spacing:-.02em}#relay em{display:block;margin:4px 0 8px;font-style:normal;font-weight:700;color:var(--p,var(--ink))}#relay span{display:block;color:var(--soft);font-size:16px;line-height:1.5;max-width:26ch}
+#relay li.now b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--haven)}
+.ball{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transition:transform .75s cubic-bezier(.6,-.2,.3,1.3)}.ball::before{content:"";position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#db3f86}
+.relay-say{margin:30px 0 0;font-weight:700;min-height:1.7em}
+.brain{position:relative;margin-top:clamp(56px,7vw,96px);border-radius:28px;background:#1b1a2b;color:#f3f2f8;overflow:hidden;--p:#fff}
+.brain{background:light-dark(#1b1a2b,#252239)}html:not(.js) :is(.brain,.relay-say,#skill-say){display:none}
+.brain-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:20px 48px;padding:clamp(22px,3vw,40px) clamp(20px,3vw,40px) 0}.brain-top h2{font-size:clamp(28px,3.6vw,46px);margin-bottom:12px}.brain-top p{margin:0;color:#c3c1d6;max-width:62ch}.brain-top p b{color:#fff}
+.brain-mode{display:flex;gap:2px;padding:4px;border-radius:99px;background:#2d2b43}.brain-mode button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:inherit;font:600 15px var(--body);cursor:pointer}.brain-mode button[aria-pressed=true]{background:#fff;color:#1b1a2b}
+.brain-stage{position:relative}#brain-map{display:block;width:100%;height:clamp(420px,42vw,600px);touch-action:pan-y}
+#brain-groups{position:absolute;left:clamp(12px,2.4vw,32px);top:50%;translate:0 -50%;display:grid;gap:2px;width:258px}
+#brain-groups button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;color:inherit;font:600 15px/1.2 var(--body);text-align:left;cursor:pointer}#brain-groups button::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:var(--g)}
+#brain-groups button:hover{background:#ffffff14}#brain-groups button[aria-pressed=true]{background:var(--g);color:#14131f}#brain-groups button[aria-pressed=true]::before{background:#14131f}#brain-groups small{margin-left:auto;font:inherit;opacity:.75}
+#brain-say{margin:0;padding:0 clamp(20px,3vw,40px) clamp(20px,2.4vw,32px);font-weight:600;min-height:3.4em;max-width:none}
+.ai-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);margin-top:clamp(56px,6vw,88px)}
+.uses{margin:18px 0 0}.uses div{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1.5px solid var(--line)}.uses dt{font:700 18px/1.4 var(--head)}.uses dd{margin:0}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}#skill-say{margin:20px 0 0;font-weight:700;min-height:3.4em}
+/* the arcade cabinet: the game runs inside the page */
+#play{overflow:hidden;background:#3f8dff}#play .sheet-bar{background:#12306e;padding-inline:max(20px,calc((100% - 1160px)/2))}#play .sheet-bar .pill{--b:#fff;--c:#12306e}#play .fit-box{position:relative;height:calc(100dvh - 76px);overflow:hidden}#play iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;transform-origin:0 0;background:#5b9dff}
 /* office */
 .walk{background:#171625;color:#f1f2f5;--p:#f1f2f5}
 :root[data-theme=dark] .walk{background:var(--card)}
@@ -143,14 +187,14 @@ html:not(.js) .story{height:auto}html:not(.js) .pin{position:static;height:auto;
 .about h2{margin-bottom:22px}
 /* contact */
 .contact{--p:var(--office);background:var(--card);background:light-dark(oklch(from var(--p) .885 .07 h),oklch(from var(--p) .3 .075 h));padding-bottom:120px}
-.contact h2{margin-bottom:32px;max-width:18ch}
-.address{display:inline-block;font:700 clamp(21px,5.4vw,80px)/1.1 var(--head);letter-spacing:-.045em;text-decoration-thickness:.05em;text-underline-offset:.14em}
-.address:hover{text-decoration:none}.contact .row{margin-top:36px}.wink{margin:44px 0 0;font-weight:600}.contact .btn+.btn{--b:transparent;--c:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.contact .btn+.btn:hover{background:var(--ink);color:var(--bg)}
+.contact h2{margin-bottom:20px;max-width:18ch}
+.address{display:inline-block;font:700 clamp(20px,2.3vw,32px)/1.2 var(--head);letter-spacing:-.02em;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.address:hover{text-decoration:none}.contact .row{margin-top:28px}.contact .btn{--b:var(--ink);--c:var(--bg)}.wink{margin:44px 0 0;font-weight:600}.contact .btn+.btn{--b:transparent;--c:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.contact .btn+.btn:hover{background:var(--ink);color:var(--bg)}
 /* project sheet */
 .sheet{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;--wash:oklch(from var(--p) var(--wl) var(--wc) h);background-color:color-mix(in oklab,var(--p) 11%,var(--bg));background-color:var(--wash);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
-.sheet::backdrop{background:none}html:has(.sheet[open]){overflow:hidden}
+html{scrollbar-color:color-mix(in oklab,var(--ink) 45%,var(--bg)) var(--bg)}.sheet{scrollbar-color:color-mix(in oklab,var(--p) 60%,var(--bg)) #0000}.sheet::backdrop{background:none}html:has(.sheet[open]){overflow:hidden}
 .sheet-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:14px max(20px,calc((100% - 1160px)/2));background:var(--wash,var(--bg))}
-.sheet-bar .pill{--b:var(--ink);--c:var(--bg);white-space:nowrap}.sheet-bar a.pill{--b:transparent;--c:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden;text-overflow:ellipsis;display:block;line-height:48px}
+.sheet-bar .pill{--b:var(--ink);--c:var(--bg);white-space:nowrap;flex:none}.sheet-bar a.pill{--b:transparent;--c:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;display:block;line-height:48px}
 .sheet-bar .pill:hover{background:var(--p);color:var(--bg)}
 .sheet-in{padding:clamp(28px,5vw,72px) max(20px,calc((100% - 1160px)/2)) 110px}
 .sheet header{margin-bottom:30px}.sheet header h2{font-size:clamp(38px,6.4vw,88px);overflow-wrap:break-word}.sheet .role{margin:16px 0 0;font-weight:700;color:var(--p)}
@@ -180,41 +224,58 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 #viewer{border:0;border-radius:16px;padding:0;background:#151823;max-width:min(96vw,1280px);max-height:94svh;overflow:auto;overscroll-behavior:contain}#viewer::backdrop{background:#0d0f17e6}#viewer img{width:auto;max-width:none}#viewer .fit{max-width:100%}
 #viewer form{position:sticky;top:10px;left:0;z-index:1;display:flex;justify-content:flex-end;height:0;padding-right:10px}
 @media(max-width:1000px){
- .tile{--w:6!important;--ar:4/3!important}.tile[href='#websites']{--w:12!important;--ar:2/1!important}.lead-tile{--w:12!important}.lead-tile .pic{aspect-ratio:4/3;min-height:0}.wide{--w:12!important}.grid.few .tile{grid-column:span 6}
- .clash{grid-template-columns:1fr 1fr}.clash-say{grid-column:1/-1;padding:0}.phone{min-height:420px}
- .walk-in,.about,.exp-intro{grid-template-columns:minmax(0,1fr)}
+ .tile{--w:6!important;--ar:4/3!important}.tile[href='#site']{--w:12!important;--ar:2/1!important}.lead-tile{--w:12!important}.lead-tile .pic{aspect-ratio:4/3;min-height:0}.wide{--w:12!important}.grid.few .tile{grid-column:span 6}
+ .clash{grid-template-columns:1fr 1fr;gap:18px 14px}.clash-say{display:contents}.clash-say>*,.clash .clash-say>p{grid-column:1/-1;margin-block:0}.client{order:1}#clash-say{order:2}#clash-reset{order:3;justify-self:start}
+ .tries li,.tries li:nth-child(even){grid-template-columns:minmax(0,1fr)}.tries li:nth-child(even) .shot{order:0}
+ .walk-in,.about,.exp-intro,.ai-head,.ai-cols{grid-template-columns:minmax(0,1fr)}
+ #relay{grid-template-columns:minmax(0,1fr);gap:0}#relay li{padding:0 0 30px 50px}#relay li:not(:last-of-type)::before{left:12px;right:auto;top:36px;bottom:6px;width:3px;height:auto;background:radial-gradient(circle,var(--line) 1.5px,transparent 2px) 50% 0/3px 11px repeat-y}#relay span{max-width:52ch}.relay-say{margin-top:0}
  .job{grid-template-columns:minmax(0,1fr) auto}.job .when{grid-column:1/-1}.job .what{grid-column:1/-1;grid-row:3}
  .steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;gap:16px;align-items:baseline}
 }
 @media(max-width:640px){
  html{scroll-padding-top:20px}
- .menu{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}.menu a{padding:0 11px}.menu a[href="#walk"]{display:none}
+ .menu{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}.menu a{padding:0 11px}.menu a:is([href="#walk"],[href="#about"]){display:none}
  .tile,.grid.few .tile{grid-column:1/-1!important}.tile .pic{aspect-ratio:4/3}
  .tile[data-tags^=school],.grid.few .tile[data-tags^=school]{grid-column:span 6!important}.tile[data-tags^=school] .pic{aspect-ratio:1;border-radius:18px}.tile[data-tags^=school] h3{font-size:17px;margin-top:12px}.tile[data-tags^=school] p{font-size:15px}
  .two,.facts,.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:240px}
- .clash{gap:16px 10px}.phone{padding:20px 9px 12px;border-width:6px;border-radius:28px;min-height:400px}.phone button{font-size:15px;padding:0 2px}
+ .clash{gap:16px 10px}.phone{border-width:6px;border-radius:28px}.bars3{padding:16px 12px 12px}.phone b,.phone .day{padding-inline:12px}.phone b{font-size:18px}.slots{padding:0 12px 16px}.pay{padding:10px 12px 12px}.pay p{min-height:4.2em}
+ .nx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .brain{margin-inline:-20px;border-radius:0}#brain-map{height:min(74vw,420px);min-height:300px;margin-top:18px}#brain-groups{position:static;translate:none;width:auto;display:flex;flex-wrap:wrap;gap:4px;padding:6px 14px 14px}#brain-groups button{padding:0 13px 0 11px;gap:8px;background:#ffffff12}.uses div{grid-template-columns:minmax(0,1fr)}
  .walk-in{margin-inline:-20px}.walk-in>div:first-child{padding-inline:20px}.stage,.still{border-radius:0}#world{aspect-ratio:auto;height:min(56svh,460px)}.card{grid-template-columns:minmax(0,1fr);min-height:176px;align-content:start}.card .btn{justify-self:start}
  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding:20px}.phones img{flex:none;width:64%;scroll-snap-align:start}
  .sheet-bar a.pill{padding:0 18px}
 }
 @media(max-height:500px) and (min-width:641px){.pin{min-height:0}.s0{bottom:76px!important;gap:10px 16px!important;grid-template-areas:"h1 row"!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center}.s0 h1{font-size:20px}.s0 :is(.me,.btn+.btn,.who p),.s0 .key,.s1 p,.s2>*{display:none}.s1{top:78px}.s1 h2{display:none}.steps-nav{bottom:12px}.node{font-size:14px}#bars li{font-size:14px}#world{aspect-ratio:auto;height:calc(100svh - 130px)}.walk-in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:360px){.menu a{padding:0 9px;font-size:14px}.menu button{width:36px}}
+@media(max-width:360px){.menu a{padding:0 8px;font-size:14px}.menu button{width:36px}}
 @media(max-width:1100px) and (min-width:761px){.s0{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me h1" "me row" "key key"}.s0 .key{max-width:none}.s0 .key b{display:inline;font-size:30px;margin-right:8px}}
 @media(max-width:760px){
  .s0{bottom:152px;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me h1" "key key" "row row";gap:14px 16px}.s0 .me{width:92px;border-radius:16px;align-self:start}.s0 h1{font-size:22px}.s0 .key{max-width:none}.s0 .key b{display:inline;font-size:26px;margin-right:6px}
- .s1,.s2{top:24px}.s1 p,.s2 p{font-size:15px;margin-top:6px}#bars li{font-size:15px}.steps-nav{bottom:86px}.cue .more{display:none}.steps-nav .cue{padding:0 17px 0 14px;gap:9px}.steps-nav button{padding:0 15px}.node{font-size:14px}.pin{min-height:560px}
+ .s1,.s2{top:24px}.s1 p,.s2 p{font-size:15px;margin-top:6px}#bars li{font-size:15px}.steps-nav{bottom:86px}.cue .more{display:none}.steps-nav .cue{padding:0 2px 0 0;gap:9px;margin-left:4px}.steps-nav button{padding:0 15px}.node{font-size:14px}.pin{min-height:560px}
 }
 @media(max-width:760px) and (max-height:740px){.s2 p,.s0 .who p{display:none}.s0 .me,.s0 .btn+.btn{display:none}.s0{grid-template-areas:"h1 h1" "key key" "row row"}}
-@media(max-width:360px){.steps-nav button{padding:0 11px}.steps-nav .cue{padding:0 13px 0 11px;gap:7px}.node{font-size:13px}.s2 h2,.s1 h2{font-size:25px}}
+@media(max-width:360px){.steps-nav button{padding:0 11px}.steps-nav .cue{gap:6px;margin-left:0}.node{font-size:13px}.s2 h2,.s1 h2{font-size:25px}}
 @view-transition{navigation:auto}
-::view-transition-group(shot){animation-duration:.4s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
+/* going in: the project's dot grows until it is the page. Going back: the page shrinks into the exact spot you came from */
+html[data-iris]::view-transition-group(root){animation-duration:.62s}
+html[data-iris]::view-transition-old(root),html[data-iris]::view-transition-new(root){mix-blend-mode:normal;animation:none}
+html[data-iris=in]::view-transition-new(root){z-index:1;animation:iris-in .62s cubic-bezier(.55,0,.15,1) both}
+html[data-iris=out]::view-transition-old(root){z-index:1;animation:iris-out .56s cubic-bezier(.5,0,.2,1) both}
+@keyframes iris-in{from{clip-path:circle(0 at var(--ix) var(--iy))}to{clip-path:circle(var(--ir) at var(--ix) var(--iy))}}
+@keyframes iris-out{from{clip-path:circle(var(--ir) at var(--ix) var(--iy))}to{clip-path:circle(0 at var(--ix) var(--iy))}}
+/* links that leave the site open a new tab, and say so */
+a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;height:.72em;margin-left:.42em;background:currentColor;-webkit-mask:var(--out) 50%/contain no-repeat;mask:var(--out) 50%/contain no-repeat;--out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Cpath d='M4.5 1.5H1.5v9h9v-3M7 1.2h3.8V5M10.6 1.4 5.6 6.4'/%3E%3C/svg%3E")}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.back-icon{flex:none;width:14px;height:14px;margin:0 9px 0 -4px;fill:none;stroke:currentColor;stroke-width:2.4}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
+<link rel="expect" href="#contact" blocking="render">
+<script src="back.js"></script>
 <noscript><style>.sheet{display:block;position:static;height:auto}.sheet-bar,.filters,.try,.tools-list,.menu button{display:none}</style></noscript>
 </head>
 <body>
 <nav class="menu" aria-label="Main">
-  <a href="#projects">Projects</a><a href="#work">Experience</a><a href="#walk">Office</a><a href="#about">About</a>
+  <a href="#projects">Projects</a><a href="#work">Experience</a><a href="#ai">AI</a><a href="#walk">Office</a><a href="#about">About</a>
   <a class="mail" href="#contact">Contact</a>
   <button type="button" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </nav>
@@ -231,7 +292,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   <ul id="bars" aria-label="Commits by language"></ul>
   <div class="scene s2 wrap"><h2>What the dots became</h2><p>Pick a project to open it. Scribe and Nexus are company code, so their circles stay empty. The faint dots behind everything are commits I haven't made yet.</p></div>
   <nav id="nodes" aria-label="Projects by number of commits"></nav>
-  <div class="steps-nav"><div class="steps-pill" role="group" aria-label="Arrange the dots"><button type="button" data-stage="0" aria-pressed="true">Name</button><button type="button" data-stage="1" aria-pressed="false">Tools</button><button type="button" data-stage="2" aria-pressed="false">Projects</button></div><button type="button" class="cue" id="cue"><i aria-hidden="true"></i><span>Scroll<span class="more">, they move</span></span></button></div>
+  <div class="steps-nav"><div class="steps-pill" role="group" aria-label="Arrange the dots"><button type="button" data-stage="0" aria-pressed="true">Name</button><button type="button" data-stage="1" aria-pressed="false">Tools</button><button type="button" data-stage="2" aria-pressed="false">Projects</button></div><button type="button" class="cue" id="cue" aria-label="Scroll to the next part"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M2 8l5 4.7L12 8"/></svg><span>Scroll<span class="more"> <span class="nexts"><b>to sort them</b><b>to group them</b><b>for the full list</b></span></span></span></button></div>
   <div id="tip" aria-hidden="true"></div>
 </div></header>
 
@@ -243,37 +304,65 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
     </div></div>
   <div class="grid" id="grid">
     <a class="tile lead-tile" href="#haven" data-tags="personal,C#,Blazor,PostgreSQL,Playwright" style="--c1:var(--haven);--w:8;--t:#f3bcd6"><div class="pic"><img class="a" src="img/haven-admin.webp" width="1180" height="1073" alt=""><img class="b" src="img/haven-book.webp" width="640" height="1386" alt=""></div><h3>Haven Claws</h3><p>A live booking app for a nail studio, built in 46 days. Yes, I can explain Gel-X now.</p></a>
-    <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--scribe);--t:#1f5c4d;--ar:3/2"><div class="pic"><div class="art"><canvas id="sync" aria-hidden="true"></canvas><span id="sync-say">No signal. Saved on the phone.</span></div></div><h3>Scribe</h3><p>A healthcare app that saves patient visits with no signal.</p></a>
-    <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--nexus);--t:#2c4fae;--ar:3/2"><div class="pic"><div class="art"><canvas id="tests" aria-hidden="true"></canvas><span><b id="tests-n">3,389</b> tests, one dot each</span></div></div><h3>Nexus</h3><p>HR, finance, inventory and sales in one business system.</p></a>
+    <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--scribe);--t:#6d28d9;--ar:3/2"><div class="pic"><div class="art"><canvas id="sync" aria-hidden="true"></canvas><span id="sync-say">No signal. Saved on the phone.</span></div></div><h3>Scribe</h3><p>A healthcare app that saves patient visits with no signal.</p></a>
+    <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--nexus);--t:#0a2540;--ar:3/2"><div class="pic"><div class="art"><canvas id="tests" aria-hidden="true"></canvas><span><b id="tests-n">3,389</b> tests, one dot each</span></div></div><h3>Nexus</h3><p>HR, finance, inventory and sales in one business system.</p></a>
     <a class="tile" href="#office" data-tags="personal,C#,Blazor,JavaScript" style="--c1:var(--office);--w:5;--ar:5/4"><div class="pic"><canvas data-room="about" data-view="146,160,174,126"></canvas><img src="img/room-boss.png" width="324" height="234" alt=""></div><h3>Keobi's Office and my-brain</h3><p>A pixel office that shows what my AI agents are doing. I'm the one with the crown.</p></a>
     <a class="tile" href="#elsewhere" data-tags="personal" style="--c1:var(--elsewhere);--w:7;--ar:7/3.92"><div class="pic"><img src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt=""></div><h3>The Elsewhere</h3><p>A channel of strange short stories, built like a software project.</p></a>
-    <a class="tile" href="#cis" data-tags="personal,C#,Blazor,SQL Server" style="--c1:var(--cis);--t:#dfe7fb"><div class="pic"><svg class="sign" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" d="M92 92c-4 38-10 82-16 122M150 88c-24 30-50 48-72 58 26 10 48 36 74 62 14 12 22-6 30-22 6-12 12-20 14-10 2 14-4 30 6 28 12-4 16-34 24-34 6 2-2 14 6 14 10 0 14-16 22-14 6 4-4 26 6 26 16-2 24-60 28-96 0 40-8 92 2 94 12 2 20-32 14-38-8-6-14 4-12 14 6 16 34 2 44-22-6 26-4 40 6 36 12-6 20-20 26-36-2 40-10 78-26 84-16 4-14-20 10-34"/><path d="M60 246h280" style="stroke:#14213d;stroke-width:2"/></svg></div><h3>Bank CIS form</h3><p>A long paper form, minus the paper. Your pen can retire.</p></a>
-    <a class="tile" href="#bottle2print" data-tags="school,PHP,Arduino" style="--c1:var(--bottle2print)"><div class="pic"><img src="img/bottle2print.webp" width="714" height="835" loading="lazy" alt=""></div><h3>Bottle2Print</h3><p>Feed it a plastic bottle, get printed pages.</p></a>
-    <a class="tile" href="#jof" data-tags="school,PHP,JavaScript" style="--c1:var(--jof)"><div class="pic"><img src="img/jof-booking.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>Jack of Fades</h3><p>Barbershop bookings, so nobody fights over a chair.</p></a>
-    <a class="tile" href="#tictactoe" data-tags="school,JavaScript" style="--c1:var(--tictactoe);--w:3"><div class="pic"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt=""></div><h3>Under the Sea TicTacToe</h3><p>Play it here, if you can beat Expert.</p></a>
-    <a class="tile" href="#notibin" data-tags="school" style="--c1:var(--notibin);--w:3"><div class="pic"><img src="img/notibin.webp" width="560" height="420" loading="lazy" alt=""></div><h3>NotiBin</h3><p>A trash bin that tells you when it's had enough.</p></a>
-    <a class="tile" href="#lab" data-tags="school,Java" style="--c1:var(--lab);--w:3;--t:#27408b"><div class="pic"><div class="three"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt=""></div></div><h3>Lab reservation app</h3><p>Four computer labs, one schedule, fewer arguments.</p></a>
-    <a class="tile" href="#websites" data-tags="school,PHP,JavaScript" style="--c1:var(--websites);--w:3"><div class="pic"><img src="img/web-home.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>My first websites</h3><p>Yes, one says "Keobi the Great". I stand by it.</p></a>
+    <a class="tile" href="#cis" data-tags="personal,C#,Blazor,SQL Server" style="--c1:var(--cis);--t:#dfe7fb;--w:4"><div class="pic"><svg class="sign" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" d="M92 92c-4 38-10 82-16 122M150 88c-24 30-50 48-72 58 26 10 48 36 74 62 14 12 22-6 30-22 6-12 12-20 14-10 2 14-4 30 6 28 12-4 16-34 24-34 6 2-2 14 6 14 10 0 14-16 22-14 6 4-4 26 6 26 16-2 24-60 28-96 0 40-8 92 2 94 12 2 20-32 14-38-8-6-14 4-12 14 6 16 34 2 44-22-6 26-4 40 6 36 12-6 20-20 26-36-2 40-10 78-26 84-16 4-14-20 10-34"/><path d="M60 246h280" style="stroke:#14213d;stroke-width:2"/></svg></div><h3>Bank CIS form</h3><p>A long paper form, minus the paper. Your pen can retire.</p></a>
+    <a class="tile" href="#bottle2print" data-tags="school,PHP,Arduino" style="--c1:var(--bottle2print);--w:3;--ar:.978"><div class="pic"><img src="img/bottle2print.webp" width="714" height="835" loading="lazy" alt=""></div><h3>Bottle2Print</h3><p>Feed it a plastic bottle, get printed pages.</p></a>
+    <a class="tile" href="#jof" data-tags="school,PHP,JavaScript" style="--c1:var(--jof);--w:5;--ar:1.688"><div class="pic"><img src="img/jof-booking.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>Jack of Fades</h3><p>Barbershop bookings, so nobody fights over a chair.</p></a>
+    <a class="tile" href="#tictactoe" data-tags="school,JavaScript" style="--c1:var(--tictactoe);--w:5;--ar:1.688"><div class="pic"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt=""></div><h3>Under the Sea TicTacToe</h3><p>Play it here, if you can beat Expert.</p></a>
+    <a class="tile" href="#notibin" data-tags="school" style="--c1:var(--notibin);--w:3;--ar:.978"><div class="pic"><img src="img/notibin.webp" width="560" height="420" loading="lazy" alt=""></div><h3>NotiBin</h3><p>A trash bin that tells you when it's had enough.</p></a>
+    <a class="tile" href="#lab" data-tags="school,Java" style="--c1:var(--lab);--w:4;--t:#27408b"><div class="pic"><div class="three"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt=""></div></div><h3>Lab reservation app</h3><p>Four computer labs, one schedule, fewer arguments.</p></a>
+    <a class="tile" href="#websites" data-tags="school,PHP,JavaScript" style="--c1:var(--websites);--w:5;--ar:1.688"><div class="pic"><img src="img/web-home.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>My first websites</h3><p>Yes, one says "Keobi the Great". I stand by it.</p></a>
+    <a class="tile" href="#site" data-tags="personal,JavaScript" style="--c1:var(--site);--w:7;--ar:2.398;--t:#3c4250"><div class="pic"><div class="nopes"><span><img src="img/site-office.webp" width="1280" height="800" loading="lazy" alt=""><b>Nope.</b></span><span><img src="img/site-red.webp" width="1280" height="800" loading="lazy" alt=""><b>Also nope.</b></span></div></div><h3>This website</h3><p>Four designs in one day. The old ones still work.</p></a>
   </div>
 </section>
 
-<section class="try"><div class="wrap">
-<div class="clash" id="try-haven">
-    <div class="clash-say"><h2>Two people, one slot</h2>
-      <p>Pick Saturday 1:00 PM on both phones, then press Send on each. Only one can have it.</p>
-      <p id="clash-say" role="status">Both phones loaded the same free times.</p>
-      <button class="btn" type="button" id="clash-reset">Start again</button>
-      <p class="tiny">A small replica I made for this page. The clients are made up, so no real friendships are at risk. Nothing is sent.</p></div>
-    <div class="phone" data-who="Client A"></div>
-    <div class="phone" data-who="Client B"></div>
-  </div>
-  </div></section>
 
 <section class="wrap" id="work">
-  <div class="exp-intro"><h2>Experience</h2><p class="lead">I'm a Junior Software Developer at <a href="https://erpcodex.com/">Codex Business Solutions</a>. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation.</p></div>
+  <div class="exp-intro"><h2>Experience</h2><p class="lead">I'm a Junior Software Developer at <a href="https://erpcodex.com/" target="_blank" rel="noopener">Codex Business Solutions<span class="sr"> (opens in a new tab)</span></a>. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation.</p></div>
   <a class="job" id="scribe" style="--p:var(--scribe)" href="scribe/index.html"><p class="when">September 2026 to now</p><h3>Scribe</h3><p class="what">A mobile web app for recording patient visits, even with no connection. I work on visit forms, clock-in with GPS and signatures, and the sync.</p><span class="pill">Try the demo</span></a>
   <a class="job" id="nexus" style="--p:var(--nexus)" href="nexus/index.html"><p class="when">February to September 2026</p><h3>Nexus</h3><p class="what">The company's flagship business system. I built features across HR, finance, inventory and sales, and a suite of 3,389 automated tests.</p><span class="pill">Try the demo</span></a>
   <p class="stack-line">The code belongs to the company and its clients, so there are no screenshots or client names here.</p>
+</section>
+
+<section class="wrap" id="ai">
+  <div class="ai-head"><h2>AI types faster. I'm still the boss.</h2><p class="lead">I plan the work, AI agents help write it, and I test it by hand before it ships. They all read the same rules, so I can switch tools without starting over. Of my 430 Haven Claws commits, 229 name an AI as co-author.</p></div>
+  <ol id="relay">
+    <li><i aria-hidden="true"></i><b>Plan</b><em>Claude</em><span>Turns a task into a short plan: what changes and how to test it.</span></li>
+    <li><i aria-hidden="true"></i><b>Approve</b><em>Me</em><span>Nothing starts until I say yes.</span></li>
+    <li><i aria-hidden="true"></i><b>Build</b><em>Claude, Gemini or Codex</em><span>Same rules, same skills. Whoever is free picks it up.</span></li>
+    <li><i aria-hidden="true"></i><b>Review</b><em>A fresh agent</em><span>It never saw the code being written, and it isn't allowed to edit.</span></li>
+    <li><i aria-hidden="true"></i><b>Test</b><em>Me</em><span>I click through everything by hand. Then it ships.</span></li>
+    <div class="ball" aria-hidden="true"></div>
+  </ol>
+  <p class="relay-say" id="relay-say" aria-hidden="true">A new task comes in.</p>
+  <p class="relay-more">With a team like this, trying an idea is cheap. This site had four designs in one day, and every one of them still works. <a href="#site">See all four</a></p>
+
+  <div class="brain">
+    <div class="brain-top"><div><h2>This is my brain</h2><p>A folder of notes in Obsidian that my agents read from. Each dot is a real note and each line is a real link: <b data-brain="notes">0</b> notes and <b data-brain="links">0</b> links on <span data-brain="date"></span>. The moving light reads the way an agent does. It starts at one note and follows the links.</p></div>
+      <div class="brain-mode" role="group" aria-label="Arrange the notes"><button type="button" data-brain-mode="brain" aria-pressed="true">As a brain</button><button type="button" data-brain-mode="graph" aria-pressed="false">As a graph</button></div></div>
+    <div class="brain-stage"><canvas id="brain-map" role="img" aria-label="A map of my Obsidian notes in the shape of a brain. Each color is a kind of note, and the buttons light up one kind at a time."></canvas><div id="brain-groups" role="group" aria-label="Kinds of notes"></div></div>
+    <p id="brain-say" role="status">Tap a dot to see what it is. It's tidier than the brain I was born with.</p>
+  </div>
+
+  <div class="ai-cols">
+    <div><h3>What I use</h3>
+      <dl class="uses">
+        <div><dt>Claude</dt><dd>Planning, coding and reviews. The one I talk to most.</dd></div>
+        <div><dt>Gemini</dt><dd>Works in Antigravity on my personal projects, from task cards Claude wrote.</dd></div>
+        <div><dt>Codex</dt><dd>OpenAI's coding agent, ready to take over with the same notes. Not my employer Codex. Yes, it gets confusing.</dd></div>
+        <div><dt>Obsidian</dt><dd>Where the brain lives. It saves itself to GitHub every 10 minutes, because I would forget.</dd></div>
+        <div><dt>Visual Studio, VS Code</dt><dd>One for the code, one for talking to the agents.</dd></div>
+        <div><dt>My pixel office</dt><dd>Shows what every agent is doing. <a href="#office">See how I built it</a></dd></div>
+      </dl></div>
+    <div><h3>Skills I wrote for them</h3>
+      <p style="margin-top:14px">A skill is a page of instructions an agent loads when it needs it. I keep <span data-brain="skills">53</span>: 14 I wrote for my own projects, and the rest are for my day job or adapted from open source. Tap one to find it in the brain.</p>
+      <div class="skill-list"><button type="button" class="chip" data-skill="log-issue" data-say="Checks if I already solved this bug before anyone panics." aria-pressed="false">log-issue</button><button type="button" class="chip" data-skill="grill-me" data-say="Asks me questions until the requirements make sense." aria-pressed="false">grill-me</button><button type="button" class="chip" data-skill="test-worth" data-say="Asks if a test is worth keeping." aria-pressed="false">test-worth</button><button type="button" class="chip" data-skill="agent-team" data-say="Explore, plan, build, check, review, test. In that order." aria-pressed="false">agent-team</button><button type="button" class="chip" data-skill="day-plan" data-say="Turns the board into today's task cards." aria-pressed="false">day-plan</button><button type="button" class="chip" data-skill="day-review" data-say="Checks what the other agents built today." aria-pressed="false">day-review</button><button type="button" class="chip" data-skill="manual-qa" data-say="Writes the list of things I should click before I call it done." aria-pressed="false">manual-qa</button><button type="button" class="chip" data-skill="study-codebase" data-say="Learns how a codebase works and keeps only the general lessons." aria-pressed="false">study-codebase</button><button type="button" class="chip" data-skill="new-project" data-say="Interviews me first, then sets up every project the same way." aria-pressed="false">new-project</button><button type="button" class="chip" data-skill="switch-laptop" data-say="Moves unfinished work to my other laptop." aria-pressed="false">switch-laptop</button><button type="button" class="chip" data-skill="wrap-up" data-say="Ends the day with a log and what I learned." aria-pressed="false">wrap-up</button><button type="button" class="chip" data-skill="pwa-sync" data-say="How an app should save and sync when it's offline." aria-pressed="false">pwa-sync</button><button type="button" class="chip" data-skill="radzen-blazor" data-say="How I build calendars in Blazor." aria-pressed="false">radzen-blazor</button><button type="button" class="chip" data-skill="haven-ui-review" data-say="A checklist for every Haven Claws screen." aria-pressed="false">haven-ui-review</button></div>
+      <p id="skill-say" role="status">Tap a skill to see what it does.</p>
+      <p class="stack-line">With thanks to Superpowers, Ponytail, UI UX Pro Max, Graphify and Modern Web Guidance, which I trimmed to fit how I work.</p></div>
+  </div>
 </section>
 
 <section class="walk" id="walk"><div class="wrap"><div class="walk-in">
@@ -305,15 +394,15 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 <footer class="contact" id="contact"><section class="wrap" style="padding-bottom:0">
   <h2>Hiring, or have something to build?</h2>
   <a class="address" href="mailto:kirbygonatice@gmail.com">kirbygonatice@gmail.com</a>
-  <div class="row"><button class="btn" type="button" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/kirby-gonatice-a145492b8/">LinkedIn</a><a class="btn" href="https://github.com/Keobiii1">GitHub</a><a class="btn" href="https://www.facebook.com/keobiiii/">Facebook</a><a class="btn" href="https://www.instagram.com/_keobs/">Instagram</a></div>
+  <div class="row"><button class="btn" type="button" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/kirby-gonatice-a145492b8/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a class="btn" href="https://github.com/Keobiii1" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a><a class="btn" href="https://www.facebook.com/keobiiii/" target="_blank" rel="noopener">Facebook<span class="sr"> (opens in a new tab)</span></a><a class="btn" href="https://www.instagram.com/_keobs/" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new tab)</span></a></div>
   <p class="wink" id="wink">You reached the end and never poked the dots at the top. Go on, they like it.</p>
 </section></footer>
 
 <dialog class="sheet" id="haven" style="--p:var(--haven)" aria-labelledby="t-haven">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#cis">Next: Bank CIS form</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#cis">Next<span class="nx">: Bank CIS form</span></a></div>
   <article class="sheet-in"><header><h2 id="t-haven">Haven Claws</h2><p class="role">Personal project, live since November 29, 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>430 commits since October 2026.</p></div></header>
   <p class="lead">A booking app for a nail studio in Baguio and Villasis. Clients pick a set, a date and a time, then pay the deposit by QR. The owner approves bookings and runs her day from an iPad.</p>
-  <a class="btn" href="https://havenclaws.com">Visit havenclaws.com</a>
+  <a class="btn" href="https://havenclaws.com" target="_blank" rel="noopener">Visit havenclaws.com<span class="sr"> (opens in a new tab)</span></a>
   <div class="shots">
     <figure><img src="img/haven-admin.webp" width="1180" height="1073" alt="Admin calendar for December 2026 with bookings colored by location."><figcaption>The owner's calendar, one color per location. Names are test data.</figcaption></figure>
     <figure><img src="img/haven-book.webp" width="640" height="1386" loading="lazy" alt="Phone screen for picking a date and time."><figcaption>Picking a time on a phone.</figcaption></figure>
@@ -323,6 +412,17 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
     <div><dt>automated test methods run on every change</dt><dd>2,000+</dd></div>
     <div><dt>click-through scripts that replay the app's main journeys in a browser</dt><dd>68</dd></div>
   </dl>
+  <section class="clash" id="try-haven" aria-labelledby="t-clash">
+    <div class="clash-say"><h3 id="t-clash">Try to double-book it</h3>
+      <p>Two clients can want the same time, but only one can have it. Here, you get to play both of them.</p>
+      <p><b>Pick 1:00 PM on both phones, then press Send on each.</b></p>
+      <p class="tiny">A small copy I made for this page. The clients are made up, so no real friendships are at risk.</p>
+      <p id="clash-say" role="status"></p>
+      <button class="btn" type="button" id="clash-reset" hidden>Start again</button></div>
+    <div class="client"><p>Client A</p><div class="phone" data-who="Client A" role="group" aria-label="Client A's phone"></div></div>
+    <div class="client"><p>Client B</p><div class="phone" data-who="Client B" role="group" aria-label="Client B's phone"></div></div>
+  </section>
+  
   <div class="two">
     <div><h3>The hard part was the rules</h3><p>Deposits, timed holds, late fees, reschedules, price quotes and no-shows all change what a client may do next. Those decisions live in plain functions with their own tests, so the screens can't disagree with each other.</p></div>
     <div><h3>The test runner uses no AI</h3><p>I wrote a small tool that reads click-through flows from Markdown files and plays them with Playwright. The same steps run the same way every time, and a failure comes back as a short report.</p></div>
@@ -343,7 +443,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </article>
 </dialog>
 <dialog class="sheet" id="cis" style="--p:var(--cis)" aria-labelledby="t-cis">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#office">Next: Keobi's Office and my-brain</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#office">Next<span class="nx">: Keobi's Office and my-brain</span></a></div>
   <article class="sheet-in"><header><h2 id="t-cis">Bank CIS form</h2><p class="role">Showcase project</p><div class="commits"><canvas aria-hidden="true"></canvas><p>47 commits in March and April 2026.</p></div></header>
   <div class="two" style="align-items:center">
     <div>
@@ -370,7 +470,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </article>
 </dialog>
 <dialog class="sheet" id="office" style="--p:var(--office)" aria-labelledby="t-office">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#elsewhere">Next: The Elsewhere</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#elsewhere">Next<span class="nx">: The Elsewhere</span></a></div>
   <article class="sheet-in"><header><h2 id="t-office">Keobi's Office and my-brain</h2><p class="role">Personal project</p><div class="commits"><canvas aria-hidden="true"></canvas><p>127 commits since October 2026: 6 in the office and 121 in the notebook.</p></div></header>
   <div class="solo">
     
@@ -392,7 +492,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </article>
 </dialog>
 <dialog class="sheet" id="elsewhere" style="--p:var(--elsewhere)" aria-labelledby="t-elsewhere">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#bottle2print">Next: Bottle2Print</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#bottle2print">Next<span class="nx">: Bottle2Print</span></a></div>
   <article class="sheet-in"><header><h2 id="t-elsewhere">The Elsewhere</h2><p class="role">Personal project, YouTube</p></header>
   <img class="banner" src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt="The Elsewhere channel banner: a row of dark doors with golden light coming through.">
   <div class="two" style="align-items:center">
@@ -401,7 +501,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
       <p class="lead">A YouTube channel of short, strange stories in one shared universe: an infinite hotel, a monster apartment, an endless train and three more series.</p>
       <p>The images are made with AI. I run it like a software project, with a story bible, character sheets, a script template and a build script that assembles each episode and checks it for visual glitches.</p>
       <p>Episode 1, "Room 4,117", is a draft right now. Nothing has been released yet.</p>
-      <a class="btn" href="https://www.youtube.com/@ElsewhereDoors">Open the channel</a>
+      <a class="btn" href="https://www.youtube.com/@ElsewhereDoors" target="_blank" rel="noopener">Open the channel<span class="sr"> (opens in a new tab)</span></a>
     </div>
     <div class="film">
       <img src="img/elsewhere-03.webp" width="640" height="1138" loading="lazy" alt="Episode frame: a lone figure at the end of a long hotel corridor with a red carpet.">
@@ -417,7 +517,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </article>
 </dialog>
 <dialog class="sheet" id="bottle2print" style="--p:var(--bottle2print)" aria-labelledby="t-bottle2print">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#notibin">Next: NotiBin</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#notibin">Next<span class="nx">: NotiBin</span></a></div>
   <article class="sheet-in"><header><h2 id="t-bottle2print">Bottle2Print</h2><p class="role">Developer and project manager, 2025</p></header>
   <div class="build two" style="align-items:center">
     <div>
@@ -443,7 +543,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </article>
 </dialog>
 <dialog class="sheet" id="notibin" style="--p:var(--notibin)" aria-labelledby="t-notibin">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#jof">Next: Jack of Fades barbershop portal</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#jof">Next<span class="nx">: Jack of Fades barbershop portal</span></a></div>
   <article class="sheet-in"><header><h2 id="t-notibin">NotiBin</h2><p class="role">Developer and project manager, 2024</p></header>
   <div class="build two" style="align-items:center">
     <figure style="margin:0"><img class="photo" src="img/notibin.webp" width="560" height="420" loading="lazy" alt="NotiBin, a red bin with a recycling symbol, two small screens and a green light on its lid, beside its project poster."><figcaption>NotiBin on show at IT Month 2024. Photo by Abigail Amparo, cropped.</figcaption></figure>
@@ -457,7 +557,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </article>
 </dialog>
 <dialog class="sheet" id="jof" style="--p:var(--jof)" aria-labelledby="t-jof">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#tictactoe">Next: Under the Sea TicTacToe</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#tictactoe">Next<span class="nx">: Under the Sea TicTacToe</span></a></div>
   <article class="sheet-in"><header><h2 id="t-jof">Jack of Fades barbershop portal</h2><p class="role">Developer and project manager, 2024 to 2025</p><div class="commits"><canvas aria-hidden="true"></canvas><p>87 of the team's 296 commits, in January and February 2025.</p></div></header>
   <div class="build two" style="align-items:center">
     <div>
@@ -478,16 +578,16 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </article>
 </dialog>
 <dialog class="sheet" id="tictactoe" style="--p:var(--tictactoe)" aria-labelledby="t-tictactoe">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#lab">Next: Lab reservation app</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#lab">Next<span class="nx">: Lab reservation app</span></a></div>
   <article class="sheet-in"><header><h2 id="t-tictactoe">Under the Sea TicTacToe</h2><p class="role">Developer, team of four, 2024</p></header>
   <div class="build two" style="align-items:center">
-    <a class="game" href="tictactoe/index.html"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt="Title screen of Under the Sea Tic Tac Toe, with a smiling shark, a squid and coral."></a>
+    <a class="game" href="#play"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt="Title screen of Under the Sea Tic Tac Toe, with a smiling shark, a squid and coral."></a>
     <div>
       
       
       <p>A 5 by 6 board where any full line wins, even the two-square corners. Play a friend or a computer with three difficulty levels. First to five rounds takes it.</p>
-      <a class="btn" href="tictactoe/index.html">Play it now</a>
-      <a class="btn" style="--b:#0f4346;--c:#fff6e2" href="https://github.com/Keobiii1/TicTacToe">See the code</a>
+      <a class="btn" href="#play">Play it now</a>
+      <a class="btn" style="--b:#0f4346;--c:#fff6e2" href="https://github.com/Keobiii1/TicTacToe" target="_blank" rel="noopener">See the code<span class="sr"> (opens in a new tab)</span></a>
       <details class="case" id="case-tictactoe"><summary>Case study: teaching the computer to block</summary><div class="file">
     <h4>The problem</h4><p>On this board, two squares in a corner are enough to win. A computer that plays at random loses almost at once.</p>
     <h4>How Expert thinks</h4><p>It checks in order. Can I win now? Can you win next turn? If so, it takes that square. Then it moves to guard the corners, and only after that does it pick at random.</p>
@@ -498,7 +598,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </article>
 </dialog>
 <dialog class="sheet" id="lab" style="--p:var(--lab)" aria-labelledby="t-lab">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#websites">Next: My first websites</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#websites">Next<span class="nx">: My first websites</span></a></div>
   <article class="sheet-in"><header><h2 id="t-lab">Lab reservation app</h2><p class="role">Back-end developer, 2023</p></header>
   <div class="build two" style="align-items:center">
     <div>
@@ -518,7 +618,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   </article>
 </dialog>
 <dialog class="sheet" id="websites" style="--p:var(--websites)" aria-labelledby="t-websites">
-  <div class="sheet-bar"><button type="button" class="pill" data-close>Close</button><a class="pill" href="#haven">Next: Haven Claws</a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#site">Next<span class="nx">: This website</span></a></div>
   <article class="sheet-in"><header><h2 id="t-websites">My first websites</h2><p class="role">Developer, 2023 to 2024</p><div class="commits"><canvas aria-hidden="true"></canvas><p>20 commits in December 2023 and January 2024.</p></div></header>
   <div class="build">
     
@@ -529,13 +629,45 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
       <figure style="margin:0"><img class="photo" src="img/web-home.webp" width="1280" height="800" loading="lazy" alt="My January 2024 portfolio home page, with a photo of me and the words Hello, I am Kirby."><img class="photo" style="margin-top:14px" src="img/web-hobbies.webp" width="1280" height="440" loading="lazy" alt="The hobbies section, with a black and red mechanical keyboard held up at the beach."><figcaption>January 2024, plain HTML. Yes, that says "Keobi the Great".</figcaption></figure>
       <figure style="margin:0"><img class="photo" src="img/web-php-hobby.webp" width="1280" height="490" loading="lazy" alt="Hobby gallery from March 2024 showing three custom mechanical keyboards."><img class="photo" style="margin-top:14px" src="img/web-php-feedback.webp" width="1280" height="590" loading="lazy" alt="Feedback form beside a table of recent feedback loaded from the database."><figcaption>March 2024, with PHP and a database. The messages are sample data.</figcaption></figure>
     </div>
-    <a class="btn" style="margin-top:24px" href="https://github.com/Keobiii1/Webprog_Website">See the January code</a>
+    <a class="btn" style="margin-top:24px" href="https://github.com/Keobiii1/Webprog_Website" target="_blank" rel="noopener">See the January code<span class="sr"> (opens in a new tab)</span></a>
   </div>
   </article>
+</dialog>
+<dialog class="sheet" id="site" style="--p:var(--site)" aria-labelledby="t-site">
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#haven">Next<span class="nx">: Haven Claws</span></a></div>
+  <article class="sheet-in"><header><h2 id="t-site">This website</h2><p class="role">Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>17 commits when I last counted, on December 22, 2026.</p></div></header>
+  <div class="build">
+    <p>Four designs in one day. The first was saved at 5:15 AM on December 22, 2026, and the one you're looking at was standing by 2:45 PM. The first three still work, so open them and judge for yourself.</p>
+    <p>That's what AI changed for me. I can see a whole idea working before I decide if it's any good. It makes the tries faster. Saying no is still my job.</p>
+    <p class="stack-line">Times are from the git history, in US Central time. They show when each design was saved, not how long it took.</p>
+  </div>
+  <ol class="tries">
+    <li><div class="shot"><img src="img/site-rooms.webp" width="1280" height="800" loading="lazy" alt="The first design of this site. The heading says Hi, I'm Kirby. Pick a room, next to a picture of a pixel office."></div><div><h3>Pick a room</h3><p class="when">5:15 AM</p><p>My pixel office was the menu, and each room opened a project. But it was only a picture with links. You could look, not walk in.</p><a class="btn" href="versions/rooms/index.html" target="_blank" rel="noopener">Open this design<span class="sr"> (opens in a new tab)</span></a></div></li>
+    <li><div class="shot"><img src="img/site-office.webp" width="1280" height="800" loading="lazy" alt="The second design. The heading says Hi, I'm Kirby. Walk around my office, next to a playable pixel office map."></div><div><h3>Walk around my office</h3><p class="when">1:31 PM</p><p>So I made it playable. I love this one. But anyone in a hurry had to play a game before seeing any work, so the office moved further down the page.</p><a class="btn" href="versions/office/index.html" target="_blank" rel="noopener">Open this design<span class="sr"> (opens in a new tab)</span></a></div></li>
+    <li><div class="shot"><img src="img/site-red.webp" width="1280" height="800" loading="lazy" alt="The third design, with a bright red background, my portrait in the middle and my name across it."></div><div><h3>One bold red</h3><p class="when">1:43 PM</p><p>It looked modern until you scrolled. Every project has its own color, and the red argued with all of them.</p><a class="btn" href="versions/red/index.html" target="_blank" rel="noopener">Open this design<span class="sr"> (opens in a new tab)</span></a></div></li>
+    <li><div class="shot"><img src="img/site-dots.webp" width="1280" height="800" loading="lazy" alt="This design: the name Kirby made of 732 colored dots on a pale background."></div><div><h3>No color of its own</h3><p class="when">2:45 PM, and still going</p><p>The menu and main buttons stay neutral, and the page borrows the color of the project you're looking at. The artwork is my own commits, because nobody else has the same ones.</p><p>Then a friend tried it and kept getting lost on the way back from a project. So now every page shrinks into the exact spot you came from.</p></div></li>
+  </ol>
+  <div class="ai-cols">
+    <div><h3>Who did what on this site</h3><dl class="uses">
+      <div><dt>Me</dt><dd>The ideas, the direction, every yes and every no, and the final check in the browser.</dd></div>
+      <div><dt>Claude</dt><dd>The typing. It wrote the code and the first drafts from my directions, and I sent back what wasn't right.</dd></div>
+      <div><dt>My rule for it</dt><dd>Every number has to come from a repo, a log or a note. No rounding up and no guessing.</dd></div></dl></div>
+    <div><h3>What I traded away</h3><dl class="uses">
+      <div><dt>No framework</dt><dd>Nothing to build or update. The price is that some styles live in two files, and I have to change both.</dd></div>
+      <div><dt>No 3D</dt><dd>It's popular right now. But I already had a pixel office, and that one is mine.</dd></div>
+      <div><dt>The code</dt><dd><a href="https://github.com/Keobiii1/Keobiii1.github.io" target="_blank" rel="noopener">See it on GitHub<span class="sr"> (opens in a new tab)</span></a></dd></div></dl></div>
+  </div>
+  </article>
+</dialog>
+<dialog class="sheet" id="play" aria-labelledby="t-play">
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><h2 class="sr" id="t-play">Under the Sea TicTacToe</h2></div>
+  <div class="fit-box" id="cabinet"></div>
 </dialog>
 <dialog id="viewer" aria-label="Larger picture"><form method="dialog"><button class="btn">Close</button></form><img alt=""></dialog>
 <div class="cursor" id="cursor" aria-hidden="true">Open</div>
 
+<script src="brain.js"></script>
+<nav id="track" aria-hidden="true"><i class="line"></i><i class="you"></i><b>Scroll</b></nav>
 <script src="dots.js"></script>
 <script src="office.js"></script>
 <script>
@@ -573,30 +705,69 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
     $('tools').append(b);
   }
 
-  // Each project opens as a full page over this one, with its own link (#haven, #case-haven and so on)
+  // Each project opens as a full page over this one, with its own link (#haven, #case-haven and so on).
+  // Closing it, the Back button and the phone's back swipe all return to the exact spot it was opened from.
   const sheetFor = hash => { const el = hash.length > 1 && $(decodeURIComponent(hash.slice(1))); return el ? el.closest('dialog.sheet') : null; };
   const current = () => document.querySelector('dialog.sheet[open]');
   const moved = { '#case-offline': 'scribe', '#case-tests': 'nexus', '#case-billing': 'nexus' };
-  const show = () => {
+  const PLACES = [['.story', 'the dots'], ['#projects', 'projects'], ['#work', 'experience'], ['#ai', 'the AI team'], ['#walk', 'the office'], ['#about', 'about me']];
+  const placeOf = e => { const s = e.closest('dialog.sheet'); if (s) return s.querySelector('h2').textContent; return PLACES.find(([q]) => e.closest(q))?.[1] || 'where I was'; };
+  let origin = null; // the link that opened the first sheet
+  const backText = (sheet, label) => { sheet.querySelector('[data-close] span').textContent = 'Back to ' + label; };
+  const show = keep => {
     const hash = location.hash;
     if (moved[hash]) return location.replace(`${moved[hash]}/index.html${hash}`);
     const next = sheetFor(hash), now = current();
-    if (next !== now) { now?.close(); if (next) { next.showModal(); next.scrollTop = 0; dispatchEvent(new Event('resize')); window.projectDots?.(next); } }
-    const part = hash.startsWith('#case-') && $(hash.slice(1));
-    if (part) { part.open = true; part.scrollIntoView(); }
+    if (next !== now) {
+      if (now) { now.dataset.y = now.scrollTop; now.close(); if (now.id === 'play') $('cabinet').replaceChildren(); }
+      if (next) { next.showModal(); next.scrollTop = keep === true ? +next.dataset.y || 0 : 0; dispatchEvent(new Event('resize')); if (keep !== true) window.projectDots?.(next); if (next.id === 'play') startGame(); }
+    }
+    const part = /^#(case-|try-)/.test(hash) && $(hash.slice(1));
+    if (part) { if ('open' in part) part.open = true; part.scrollIntoView(); }
     if (hash === '#school') { filter('school'); $('projects').scrollIntoView(); }
   };
+  const travel = (way, spot, change) => {
+    if (!document.startViewTransition || calm.matches) { change(); iris.clear(); return Promise.resolve(); }
+    iris.set(way, ...spot); const t = document.startViewTransition(change); t.ready.catch(() => {});
+    return t.finished.catch(() => {}).then(iris.clear);
+  };
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !sheetFor(a.hash)) return;
+    const a = e.target.closest('a[href]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const href = a.getAttribute('href');
+    if (/^(scribe|nexus)\//.test(href)) { memory.set('from', { href, i: [...document.querySelectorAll(`a[href="${href}"]`)].indexOf(a), y: scrollY, spot: iris.middle(a), label: placeOf(a) }); return; }
+    if (href[0] !== '#' || !sheetFor(a.hash)) return;
     e.preventDefault();
-    const pic = a.querySelector('.pic'), title = sheetFor(a.hash).querySelector('h2');
-    if (pic) pic.style.viewTransitionName = 'shot';
-    morph(() => { if (pic) { pic.style.viewTransitionName = ''; title.style.viewTransitionName = 'shot'; } history.pushState({ sheet: 1 }, '', a.hash); show(); }).finished.then(() => { title.style.viewTransitionName = ''; });
+    const inside = current(), target = sheetFor(a.hash), swap = inside && a.closest('.sheet-bar'); // "Next" replaces, so one Back is always enough
+    if (!inside) origin = a;
+    if (!swap) backText(target, placeOf(a)); else backText(target, inside.querySelector('[data-close] span').textContent.slice(8));
+    travel('in', iris.middle(a), () => { swap ? history.replaceState(history.state, '', a.hash) : history.pushState({ sheet: true }, '', a.hash); show(); });
   });
-  const leave = () => { const from = current(); morph(() => { history.pushState(null, '', location.pathname + location.search); show(); }); const t = from && tiles.find(t => t.hash === '#' + from.id && t.getAttribute('href')[0] === '#'); if (t && !t.hidden) t.focus({ preventScroll: true }); };
+  // Where the page shrinks to: the project's own tile if it is on screen, or else the link that opened it
+  const home = id => { const tile = tiles.find(t => !t.hidden && t.getAttribute('href') === '#' + id); return [tile, origin].find(iris.seen) || null; };
+  const goBack = (now, change) => {
+    let spot = null; const deep = sheetFor(location.hash);
+    travel('out', [innerWidth / 2, innerHeight / 2], () => {
+      change();
+      if (current()) { spot = [...current().querySelectorAll('a[href="#' + now.id + '"]')].find(iris.seen); } // back inside another sheet
+      else { spot = home(now.id); if (!spot && !origin) { spot = tiles.find(t => !t.hidden && t.getAttribute('href') === '#' + now.id); spot?.scrollIntoView({ block: 'center', behavior: 'instant' }); } }
+      if (spot) iris.set('out', ...iris.middle(spot));
+    }).then(() => { if (spot) { iris.land(spot); spot.focus({ preventScroll: true }); } if (!current()) origin = null; });
+  };
+  const leave = () => { const now = current(); if (!now) return; if (history.state?.sheet) return history.back(); goBack(now, () => { history.replaceState(null, '', location.pathname + location.search); show(); }); };
+  let popped = 0; // a Back press fires hashchange too; popstate has it covered
+  addEventListener('popstate', e => {
+    popped = performance.now();
+    const now = current(), next = sheetFor(location.hash);
+    if (e.hasUAVisualTransition || now === next) return show(true); // the phone already animated its own back swipe
+    if (now) goBack(now, () => show(true)); else show();
+  });
+  addEventListener('hashchange', () => { if (performance.now() - popped > 400 && sheetFor(location.hash) !== current()) show(); });
   for (const s of document.querySelectorAll('dialog.sheet')) { s.querySelector('[data-close]').onclick = leave; s.addEventListener('cancel', e => { if (e.target === s) { e.preventDefault(); leave(); } }); }
-  addEventListener('popstate', show); addEventListener('hashchange', show);
+  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'leave-game') leave(); });
+  // The game boards were drawn 640 px wide, so on a phone the whole screen is scaled to fit
+  const fitGame = () => { const box = $('cabinet'), game = box.firstChild; if (!game) return; const want = +(game.contentDocument?.querySelector('meta[name=viewport]')?.content.match(/width=(\d+)/)?.[1] || 0), k = want > box.clientWidth ? box.clientWidth / want : 1; Object.assign(game.style, { width: box.clientWidth / k + 'px', height: box.clientHeight / k + 'px', transform: `scale(${k})` }); };
+  function startGame() { const game = Object.assign(document.createElement('iframe'), { id: 'game', title: 'Under the Sea TicTacToe', src: 'tictactoe/index.html', onload: fitGame }); $('cabinet').append(game); }
+  addEventListener('resize', fitGame);
 
   // The menu marks where you are
   const links = [...document.querySelectorAll('.menu a')];
@@ -645,41 +816,44 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   }
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 
-  // Two phones, one slot. Each phone keeps the version it loaded; the "server" refuses an old one.
-  const times = ['Sat 10:00 AM', 'Sat 1:00 PM', 'Sat 4:00 PM'];
-  const say = document.getElementById('clash-say'), phones = [...document.querySelectorAll('.phone')];
+  // Two clients, one slot. Each phone keeps the version it loaded; the "server" refuses an old one.
+  const times = ['10:00 AM', '1:00 PM', '4:00 PM'], day = 'Sat, Dec 12';
+  const say = $('clash-say'), again = $('clash-reset'), phones = [...document.querySelectorAll('.phone')];
+  const make = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   let server, state;
   const start = () => {
     server = times.map(() => ({ version: 1, owner: null }));
-    state = phones.map(() => ({ loaded: server.map(s => ({ ...s })), pick: null, note: 'Pick a time.', kind: '', done: false }));
-    say.textContent = 'Both phones loaded the same free times.';
+    state = phones.map(() => ({ loaded: server.map(s => ({ ...s })), pick: null, note: 'Pick a time', kind: '', done: false }));
+    say.textContent = 'Both phones are showing the same free times.'; again.hidden = true;
     phones.forEach(draw);
   };
   const draw = (box, i) => {
-    const p = state[i];
-    box.replaceChildren(Object.assign(document.createElement('b'), { textContent: box.dataset.who }));
-    times.forEach((time, k) => {
-      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: time, disabled: p.done || !!p.loaded[k].owner });
+    const p = state[i], who = box.dataset.who;
+    const slots = times.map((time, k) => {
+      const b = make('button', { type: 'button', textContent: time, disabled: p.done || !!p.loaded[k].owner });
       b.setAttribute('aria-pressed', p.pick === k);
-      b.onclick = () => { p.pick = k; p.note = 'Ready to send.'; p.kind = ''; draw(box, i); box.querySelectorAll('button')[k].focus(); };
-      box.append(b);
+      b.onclick = () => { p.pick = k; p.note = `${day} at ${time}`; p.kind = ''; draw(box, i); box.querySelectorAll('.slots button')[k].focus(); };
+      return b;
     });
-    box.append(Object.assign(document.createElement('p'), { textContent: p.note, className: p.kind }));
-    const send = Object.assign(document.createElement('button'), { type: 'button', className: 'send', textContent: p.done ? 'Booked' : 'Send', disabled: p.done || p.pick === null });
+    const send = make('button', { type: 'button', className: 'send', textContent: p.done ? 'Booked' : 'Send', disabled: p.done || p.pick === null });
     send.onclick = () => {
-      const k = p.pick, slot = server[k], who = box.dataset.who;
+      const k = p.pick, slot = server[k]; again.hidden = false;
       if (slot.version === p.loaded[k].version) {
         slot.version++; slot.owner = who; p.done = true; p.note = `${times[k]} is yours.`; p.kind = 'ok';
-        say.textContent = `${who} sent version 1 and the server still had version 1, so it saved. The slot is now version 2. The other phone doesn't know yet.`;
+        say.textContent = `${who} got it. The phone sent version 1 of that slot, the server also had version 1, so it saved. Now it's version 2, and the other phone doesn't know yet.`;
       } else {
         p.loaded = server.map(s => ({ ...s })); p.pick = null; p.note = 'That time was just taken. Please pick another.'; p.kind = 'bad';
-        say.textContent = `${who} sent version 1, but the slot is already version 2. The server refused it and sent back fresh times.`;
+        say.textContent = `${who} was too late. The phone still sent version 1, but the slot is already version 2. The server said no and sent back fresh times.`;
       }
       draw(box, i);
     };
-    box.append(send);
+    box.replaceChildren(
+      make('div', { className: 'bars3' }, make('i'), make('i'), make('i')),
+      make('b', { textContent: 'Pick a time' }), make('p', { className: 'day', textContent: 'Sat, December 12' }),
+      make('div', { className: 'slots' }, ...slots),
+      make('div', { className: 'pay' }, make('p', { textContent: p.note, className: p.kind }), send));
   };
-  document.getElementById('clash-reset').onclick = start;
+  again.onclick = () => { start(); phones[0].querySelector('.slots button').focus(); };
   start();
 
   // Signature pad
@@ -707,5 +881,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   show();
 }
 </script>
+<script src="track.js"></script>
+<script src="buddy.js"></script>
 </body>
 </html>
