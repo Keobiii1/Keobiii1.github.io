@@ -481,7 +481,7 @@ function drawView(){
 }
 function bubble(text, x, y){
   const r = cam.r, pad = 9*r, lh = 18*r, max = Math.min(210*r, cv.width-40*r);
-  v.font = `500 ${14*r}px Figtree, system-ui, sans-serif`; v.textBaseline = 'middle';
+  v.font = `500 ${14*r}px 'Open Sans', system-ui, sans-serif`; v.textBaseline = 'middle';
   const lines = ['']; for (const w of text.split(' ')) { const t = (lines[lines.length-1]+' '+w).trim(); if (v.measureText(t).width > max) lines.push(w); else lines[lines.length-1] = t; }
   const w = Math.max(...lines.map(l => v.measureText(l).width))+pad*2, h = lines.length*lh+pad;
   const bx = Math.round(Math.max(6*r, Math.min(cv.width-w-6*r, x-w/2))), by = Math.round(Math.max(6*r, y-h-6*r));
@@ -515,7 +515,7 @@ function card(){
   }
   if (shown === spot.name) return;
   shown = spot.name; nameEl.textContent = spot.name; textEl.textContent = spot.text;
-  goEl.hidden = false; goEl.href = spot.href || '#'+id; goEl.textContent = spot.cta || 'Open this room';
+  goEl.hidden = false; goEl.href = spot.href || '#'+id; goEl.textContent = spot.cta || 'Open';
 }
 
 // ---------- input ----------
