@@ -54,7 +54,7 @@
   <h2>Billing each cycle once</h2>
   <h4>The problem</h4><p>Subscriptions needed invoices on schedule, for companies in different time zones. A restart in the middle of a run must not bill anyone twice.</p>
     <h4>What I built</h4><p>A background service works out "today" from each company's own time zone. The database holds a unique key for each subscription and cycle, so a second attempt is refused there even if the code tries again. Each subscription saves on its own, so one bad record cannot undo the rest.</p>
-    <h4>When something fails</h4><p>It retries a limited number of times, then flags the subscription for a person to check.</p>
+    <h4>When something is not ready</h4><p>If an order is still a draft, the service skips it and tries again on a later run, so the cycle is not lost.</p>
     <h4>What I took from it</h4><p>A rule about money belongs in the database, where a restart cannot skip it.</p>
 </article>
 

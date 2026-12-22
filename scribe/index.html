@@ -52,7 +52,7 @@
   <h2>Saving a visit with no signal</h2>
   <h4>The problem</h4><p>Clinicians fill in long forms in places where the signal drops. They must never lose what they typed, and an older copy must never replace newer data on the server.</p>
     <h4>How it works</h4><p>Every save goes to the device first and then joins a queue. Records for the same patient sync one at a time, in order. Before sending, the app fetches the latest server copy. If it cannot get one, it waits.</p>
-    <h4>A detail that matters</h4><p>If a tab closes in the middle of a sync, its "busy" lock must not hold up later saves. So a running sync keeps refreshing its lock, and a lock that goes quiet is cleared. Browsers slow down hidden tabs, so the app waits two minutes before it decides a sync has stopped.</p>
+    <h4>When a visit cannot sync</h4><p>Some visits kept failing and only said "Pending". Now the app says why and lets the clinician retry or discard the change, so nothing sits there unexplained.</p>
     <h4>What I took from it</h4><p>Being offline is a normal state for this app, so it has to be designed first and not added at the end.</p>
 </article>
 
