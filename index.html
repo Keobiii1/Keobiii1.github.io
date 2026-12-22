@@ -206,23 +206,58 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 </section>
 
 <style>
-#school{background:#17595c}
-.builds{list-style:none;margin:36px 0 0;padding:0;border-top:3px solid #7fd1c9}
-.builds li{display:grid;grid-template-columns:70px minmax(0,3fr) minmax(0,5fr) minmax(0,2fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid #7fd1c980}
-.builds b{font-size:19px}
-@media(max-width:800px){.builds li{grid-template-columns:56px minmax(0,1fr)}.builds li>:nth-child(n+3){grid-column:2}}
+#school{background:#17595c;--b:#ffd36b;--c:#1c2b10}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{background:#0f4346;border-top:6px solid #ffd36b;padding:14px 16px;font-size:16px;line-height:1.4;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:600 30px/1.1 "Pixelify Sans",sans-serif;margin-bottom:4px}
+.build{margin-top:56px}.build h3{font-size:26px}
+.role{font-weight:700;color:#ffd36b;margin-bottom:12px}
+.game{display:block;border:6px solid #0c2f31}.game:hover{border-color:#ffd36b}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px;border-top:3px solid #7fd1c9;padding-top:28px}
+.more p{margin:0}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;gap:14px;align-items:baseline}.more{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="school">
   <h2>School builds</h2>
-  <p class="lead" style="margin-top:14px">Projects from my IT degree. I managed three of them, and two of those had real hardware to wire up.</p>
-  <ul class="builds">
-    <li><span>2025</span><b>Bottle2Print</b><span>A reverse vending machine built on Arduino and ESP32, with a PHP platform behind it.</span><span>Project manager</span></li>
-    <li><span>2025</span><b>Barbershop portal</b><span>A web portal for a barbershop with its own appointment system.</span><span>Project manager</span></li>
-    <li><span>2024</span><b>NotiBin</b><span>A smart trash bin that sends a notification as it fills up.</span><span>Project manager</span></li>
-    <li><span>2024</span><b>Web TicTacToe</b><span>The classic game with AI difficulty levels and leaderboards.</span><span></span></li>
-    <li><span>2023</span><b>Lab reservation app</b><span>Booking for the school's computer laboratories.</span><span>Back-end developer</span></li>
-  </ul>
-  <img class="px room" style="margin-top:40px" src="img/room-breakroom.png" width="952" height="186" loading="lazy" alt="Pixel-art break room with sofas, a table-tennis table and arcade machines.">
+  <p class="lead" style="margin-top:14px">Projects from my IT degree, most of them team builds. I was a developer on every one, and I managed three of them too.</p>
+
+  <div class="build">
+    <h3>Bottle2Print</h3>
+    <p class="role">Developer and project manager, 2025</p>
+    <p>A machine that trades empty plastic bottles for printed pages. An Arduino runs the card reader, sensors and servo, an ESP32 connects it to Wi-Fi, and a PHP app handles accounts, points and the printer.</p>
+    <ol class="steps">
+      <li>Tap an RFID card to log in.</li>
+      <li>Drop in bottles. Anything that isn't plastic gets flagged.</li>
+      <li>Points land on your account.</li>
+      <li>Upload a document from your phone.</li>
+      <li>Print it, and the points pay for the pages.</li>
+    </ol>
+  </div>
+
+  <div class="build two">
+    <div>
+      <h3>JOF barbershop portal</h3>
+      <p class="role">Developer and project manager, 2024 to 2025</p>
+      <p>A booking site with separate areas for customers, barbers and the owner. Customers pick a barber and a time slot and send a GCash payment. The owner handles walk-ins, services and earnings, with monthly reports.</p>
+      <p>Three of us built it over about ten weeks. I wrote 87 of the 296 commits, mostly on booking, time slots, payments and walk-ins.</p>
+      <p class="stack-line">PHP, MySQL, JavaScript, PHPMailer.</p>
+    </div>
+    <div>
+      <h3>Under the Sea TicTacToe</h3>
+      <p class="role">Developer, team of four, 2024</p>
+      <a class="game" href="tictactoe/index.html"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt="Title screen of Under the Sea Tic Tac Toe, with a smiling shark, a squid and coral."></a>
+      <p style="margin-top:14px">A 5 by 6 board where any full line wins, even the two-square corners. Play a friend or a computer with three difficulty levels. First to five rounds takes it.</p>
+      <a class="btn" href="tictactoe/index.html">Play it now</a>
+      <a class="btn" style="--b:#0f4346;--c:#fff6e2" href="https://github.com/Keobiii1/TicTacToe">See the code</a>
+    </div>
+  </div>
+
+  <div class="more">
+    <div><h3>NotiBin</h3><p class="role">Developer and project manager, 2024</p><p>A smart trash bin that sends a notification as it fills up.</p></div>
+    <div><h3>Lab reservation app</h3><p class="role">Back-end developer, 2023</p><p>Booking for the school's computer laboratories.</p></div>
+    <div><h3>My first websites</h3><p class="role">Developer, 2023 to 2024</p><p>Personal sites that started as plain HTML templates and grew a PHP login and message database.</p></div>
+  </div>
+  <img class="px room" style="margin-top:56px" src="img/room-breakroom.png" width="952" height="186" loading="lazy" alt="Pixel-art break room with sofas, a table-tennis table and arcade machines.">
 </section>
 
 <style>
