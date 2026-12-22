@@ -155,6 +155,7 @@ function spriteFor(s, pose, f){
     if(s.hairStyle==='bun'){ r(6,-3,4,3,hair); r(6,-3,4,1,shade(hair,1.3)); }
     if(s.glasses){ c.fillStyle='#1d1b28'; c.fillRect(ox+4,oy+4,4,1); c.fillRect(ox+8,oy+4,4,1); c.fillRect(ox+4,oy+4,1,3); c.fillRect(ox+11,oy+4,1,3); c.fillRect(ox+7,oy+5,2,1); c.fillStyle='rgba(180,220,255,.35)'; c.fillRect(ox+5,oy+5,2,2); c.fillRect(ox+9,oy+5,2,2); }
   }
+  if(s.clip) r(11,1,3,2,s.clip);
   // headwear
   if(s.hat==='cap'){ r(3,0,10,3,s.hatColor); r(3,0,10,1,shade(s.hatColor,1.3)); if(!back) r(1,3,8,1,shade(s.hatColor,.7)); }
   if(s.hat==='hardhat'){ r(3,-1,10,4,'#ffcf33'); r(4,-2,8,1,'#ffe27a'); r(2,3,12,1,'#d9a800'); r(7,-1,2,4,'#ffe27a'); }
@@ -266,6 +267,7 @@ aChair(360,230,'#1f2f6a'); aChair(408,230,'#1f2f6a'); aPlant(438,244);
 // Break room
 put(318, () => tvSet(34,LY+2,T0()), 30,300,52,18);
 for (const [y,c] of [[LY+42,'#3d5a8a'],[LY+74,'#7a3a5a']]) put(y+11, () => { sofaSeat(16,y,80,c); sofaBack(16,y,80,c); }, 12, y-6, 88, 16);
+solid(4,340,96,40); // the corner under the character slots
 put(346, () => beanbag(104,LY+34,'#ff8a3a'), 102,333,22,12); put(374, () => beanbag(118,LY+62,'#4fae6b'), 116,361,22,12);
 put(352, () => pingPong(196,LY+46,T0(),!calm.matches), 196,336,64,14);
 put(320, () => arcade(300,LY+2,T0(),'#3a2a6a'), 300,300,18,20); put(320, () => arcade(322,LY+2,T0()+9,'#6a2a3a'), 322,300,18,20);
@@ -350,7 +352,12 @@ const people = [ boss,
   person('pong1','linker',188,346,{ say:['11-9, my game.','I let them score.'] }), person('pong2','founder',268,346,{ say:['Rematch?','The table is tilted.'] }),
   person('courier','courier',392,364,{ say:['I came for the free soda.','Trade a bottle, print a page.','The bin tells you when it\'s full.'], roam:true })
 ];
-const you = person('you','', 178, 276, { shirt:'#f0b94f', hair:'#5a3a20', hairStyle:'fringe', skin:2, pants:'#2d3350' });
+// The visitor picks one of these. Same yellow shirt, so the hint under the map is always right.
+const YOU = {
+  boy:  { shirt:'#f0b94f', hair:'#5a3a20', hairStyle:'fringe', skin:2, pants:'#2d3350', clip:null },
+  girl: { shirt:'#f0b94f', hair:'#5a3a20', hairStyle:'long', skin:2, pants:'#7a45d6', clip:'#ff6fae' }
+};
+const you = person('you','', 178, 276, YOU.boy);
 
 // ---------- walking ----------
 const blocked = (x, y) => solids.some(([a,b,w,h]) => x > a-5 && x < a+w+5 && y > b-1 && y < b+h+3);
@@ -469,15 +476,27 @@ function drawView(){
   v.fillStyle = '#120d22'; v.fillRect(0,0,cv.width,cv.height); v.imageSmoothingEnabled = false;
   v.drawImage(scene, ox, oy, WW*cam.s, WH*cam.s);
   const at = (x,y) => [ox+x*cam.s, oy+y*cam.s];
-  // your marker, until you have moved
-  if (!started) { const [x,y] = at(you.x, you.y-30), b = calm.matches ? 0 : Math.round(Math.sin(time/12)*3)*cam.r, u = 3*cam.r; v.fillStyle='#120d22'; v.fillRect(x-3*u,y-4*u+b,6*u,3*u); v.fillStyle='#ffd36b'; for (let i=0;i<3;i++) v.fillRect(x-(3-i)*u+u/2, y-(4-i)*u+b+u/2, (5-i*2)*u, u); }
   if (you.path.length) { const [x,y] = at(...you.path[you.path.length-1]); v.strokeStyle='#ffd36b'; v.lineWidth=2*cam.r; v.strokeRect(x-4*cam.s, y-2*cam.s, 8*cam.s, 4*cam.s); }
-  if (talking) bubble(talking.say[talking.line], ...at(talking.x, Math.min(talking.y, Math.abs(you.x-talking.x) < 60 ? you.y : 999)-30));
+  const close = talking && Math.abs(you.x-talking.x) < 60, tag = close ? 24*cam.r : 0; // leave room for "You"
+  if (talking) { const [x,y] = at(talking.x, Math.min(talking.y, close ? you.y : 999)-30); bubble(talking.say[talking.line], x, y-tag); }
+  youSign(...at(you.x, you.y-(you.hat ? 33 : 27)));
+  if (!talking && time < sayUntil) { const [x,y] = at(you.x, you.y-30); bubble(mySay, x, y-24*cam.r); }
   if (small.matches) {
     const [mx,my,mw,mh] = MINI(), k = mw/WW;
     v.fillStyle='#120d22'; v.fillRect(mx-3*cam.r,my-3*cam.r,mw+6*cam.r,mh+6*cam.r); v.imageSmoothingEnabled=true; v.drawImage(scene,mx,my,mw,mh);
     v.fillStyle='#ffd36b'; v.fillRect(mx+you.x*k-3*cam.r, my+you.y*k-5*cam.r, 6*cam.r, 6*cam.r);
   }
+}
+// "You" in pixel letters above the visitor: no box, just a dark edge and shadow so it reads on any floor
+let mySay = '', sayUntil = 0;
+const YOU_PIXELS = [];
+['X...X............','X...X............','.X.X..XXX..X...X.','..X..X...X.X...X.','..X..X...X.X...X.','..X..X...X.X...X.','..X...XXX...XXXX.'].forEach((row, y) => [...row].forEach((c, x) => { if (c === 'X') YOU_PIXELS.push([x,y]); }));
+function youSign(x, y){
+  const r = cam.r, u = Math.round(2*r), hop = calm.matches || started ? 0 : Math.round(Math.abs(Math.sin(time/14))*5*r);
+  const left = Math.round(x - 8.5*u), top = Math.round(y - 7*u - 3*r - hop), edge = Math.max(1, Math.round(r));
+  const word = (dx, dy, c) => { v.fillStyle = c; for (const [a,b] of YOU_PIXELS) v.fillRect(left+a*u+dx, top+b*u+dy, u, u); };
+  for (const [a,b] of [[-1,0],[1,0],[0,-1],[-1,-1],[1,-1]]) word(a*edge, b*edge, '#1a1430');
+  word(u, u, '#1a1430'); word(0, u, '#1a1430'); word(0, 0, '#ffffff');
 }
 function bubble(text, x, y){
   const r = cam.r, pad = 9*r, lh = 18*r, max = Math.min(210*r, cv.width-40*r);
@@ -533,6 +552,28 @@ cv.addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => keys.delete(KEY[e.key] || KEY[e.key.toLowerCase()]));
 cv.addEventListener('blur', () => keys.clear());
+// Boy or girl: the choice is remembered on this device
+const picks = [...document.querySelectorAll('[data-look]')], LINES = { boy:['Back to business.','Same shirt, still clean.'], girl:['New look, same bugs.','I still can\'t play ping-pong.'] };
+function choose(look, talk){
+  Object.assign(you, YOU[look]); cache.clear();
+  for (const b of picks) b.setAttribute('aria-pressed', b.dataset.look === look);
+  if (talk) { const l = LINES[look]; mySay = l[(sayIndex++) % l.length]; sayUntil = time + 150; try { localStorage.setItem('office-look', look); } catch {} }
+  wake();
+}
+// The slot icons, one character per pixel. To swap the colors, swap the two color values.
+const ICONS = {
+  boy: { color:'#33ccf8', rows:[
+    '.........XXXXXXX','.........XXXXXXX','............XXXX','...........XX.XX','..........XX..XX','.........XX...XX','..XXXXXXXX....XX','.XXXXXXXX.......',
+    'XXX....XXX......','XX......XX......','XX......XX......','XX......XX......','XX......XX......','XXX....XXX......','.XXXXXXXX.......','..XXXXXX........'] },
+  girl: { color:'#fd5890', rows:[
+    '.....XXXXXX.....','....XXXXXXXX....','...XXX....XXX...','...XX......XX...','...XX......XX...','...XX......XX...','...XX......XX...','...XXX....XXX...',
+    '....XXXXXXXX....','.....XXXXXX.....','.......XX.......','.......XX.......','....XXXXXXXX....','....XXXXXXXX....','.......XX.......','.......XX.......'] }
+};
+for (const b of picks) {
+  const k = b.querySelector('canvas').getContext('2d'), icon = ICONS[b.dataset.look];
+  for (const [d, color] of [[1,'#0d0820'],[0,icon.color]]) { k.fillStyle = color; icon.rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === 'X') k.fillRect(x+d, y+d, 1, 1); })); }
+  b.addEventListener('click', e => { choose(b.dataset.look, true); if (e.detail) cv.focus({ preventScroll:true }); }); // after a mouse click the arrow keys work at once
+}
 const lights = el('lights');
 const setLights = () => { lights.textContent = night ? 'Turn the lights on' : 'Turn the lights off'; };
 lights.addEventListener('click', () => { night = !night; setLights(); wake(); }); setLights();
@@ -557,6 +598,7 @@ document.addEventListener('visibilitychange', wake);
 new ResizeObserver(() => { measure(); cam.x = clampView(you.x, cv.width/cam.s, WW); cam.y = clampView(you.y-8, cv.height/cam.s, WH); wake(); }).observe(cv);
 
 document.documentElement.classList.add('play');
+try { const l = localStorage.getItem('office-look'); if (YOU[l]) choose(l); } catch {}
 measure(); drawScene();
 // The small map that stays with you while you read
 const mini = el('mini-map'); if (mini) { const k = mini.getContext('2d'); k.drawImage(scene,0,0,mini.width,mini.height); }

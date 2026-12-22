@@ -59,9 +59,13 @@ section{padding-block:clamp(72px,10vw,150px)}
 .s0 .who{grid-area:h1}.s0 .who p{margin:10px 0 0;color:var(--soft);max-width:36em}
 .key{max-width:25em;margin:0;font-size:15px;line-height:1.5;color:var(--soft)}.key b{display:block;font:700 clamp(40px,4.4vw,62px)/1 var(--head);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}
 .s1,.s2{top:96px}.s1 h2,.s2 h2{font-size:clamp(28px,3.6vw,48px)}.s1 p,.s2 p{margin:10px 0 0;color:var(--soft);max-width:56ch;font-size:16px;line-height:1.5}
-.steps-nav{position:absolute;z-index:2;left:50%;bottom:24px;translate:-50% 0;display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--card)}
+.steps-nav{position:absolute;z-index:2;left:50%;bottom:24px;translate:-50% 0;display:flex;gap:8px;width:max-content}
+.steps-pill{display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--card)}
 .steps-nav button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:inherit;font:600 15px var(--body);cursor:pointer}
 .steps-nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.steps-nav .cue{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;background:var(--card);color:var(--ink)}.steps-nav .cue:hover{background:var(--ink);color:var(--bg)}
+.cue i{position:relative;width:14px;height:28px;border:2px solid currentColor;border-radius:9px;overflow:hidden}.cue i::before{content:"";position:absolute;left:50%;top:9px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#db3f86}
+@media(prefers-reduced-motion:no-preference){.cue i::before{animation:drop 1.5s cubic-bezier(.5,0,.6,1) infinite,hue 7.5s steps(1) infinite}@keyframes drop{0%{translate:0 -17px}35%,55%{translate:0 0}100%{translate:0 19px}}@keyframes hue{0%{background:#db3f86}20%{background:#c79400}40%{background:#0b9db8}60%{background:#8a5ae6}80%{background:#d0602b}}}
 #tip{position:absolute;z-index:3;left:0;top:0;pointer-events:none;white-space:nowrap;padding:9px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font:600 15px/1.3 var(--body);opacity:0;transition:opacity .15s}#tip.on{opacity:1}
 #bars{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s}[data-stage="1"] #bars{opacity:1;visibility:visible;transition-delay:.35s}
 #bars li{position:absolute;left:0;top:0;font:700 17px/1.3 var(--head);white-space:nowrap}#bars b{margin-left:10px;color:var(--soft);font:600 16px var(--body)}
@@ -118,6 +122,11 @@ html:not(.js) .story{height:auto}html:not(.js) .pin{position:static;height:auto;
 :root[data-theme=dark] .walk{background:var(--card)}
 .walk-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,5vw,80px);align-items:center}
 .walk-in h2{margin-bottom:18px}
+/* character slots, inside the map. They sit over the sofas, where nobody can walk */
+.board{position:relative}.pick{position:absolute;left:10px;bottom:10px;display:grid;grid-template-columns:auto auto;gap:5px;color:#fff;text-shadow:1px 0 #1a1430,-1px 0 #1a1430,0 -1px #1a1430,0 1px #1a1430,2px 2px #1a1430}
+.pick p{grid-column:1/-1;margin:0;font:700 14px/1.2 var(--body)}
+.pick button{display:grid;place-items:center;width:58px;height:58px;padding:0;border:3px solid #8d87a6;border-radius:0;background:#1a1430ee;cursor:pointer}
+.pick button:hover{background:#3a3160}.pick button[aria-pressed=true]{border-color:#fff;background:#4a4170}.pick canvas{width:34px;height:34px;image-rendering:pixelated}
 .stage{display:none;flex-direction:column;border-radius:24px;overflow:hidden;background:#0d0f17}.play .stage{display:flex}.play .still{display:none}.still{border-radius:24px}
 #world{display:block;width:100%;aspect-ratio:5/4;cursor:pointer;touch-action:pan-y;outline-offset:-4px}
 .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;min-height:96px;padding:14px 20px;background:#fff;color:#151823}
@@ -179,8 +188,9 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 }
 @media(max-width:640px){
  html{scroll-padding-top:20px}
- .menu{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}.menu a{padding:0 12px}.menu .mail{display:none}
+ .menu{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}.menu a{padding:0 11px}.menu a[href="#walk"]{display:none}
  .tile,.grid.few .tile{grid-column:1/-1!important}.tile .pic{aspect-ratio:4/3}
+ .tile[data-tags^=school],.grid.few .tile[data-tags^=school]{grid-column:span 6!important}.tile[data-tags^=school] .pic{aspect-ratio:1;border-radius:18px}.tile[data-tags^=school] h3{font-size:17px;margin-top:12px}.tile[data-tags^=school] p{font-size:15px}
  .two,.facts,.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:240px}
  .clash{gap:16px 10px}.phone{padding:20px 9px 12px;border-width:6px;border-radius:28px;min-height:400px}.phone button{font-size:15px;padding:0 2px}
  .walk-in{margin-inline:-20px}.walk-in>div:first-child{padding-inline:20px}.stage,.still{border-radius:0}#world{aspect-ratio:auto;height:min(56svh,460px)}.card{grid-template-columns:minmax(0,1fr);min-height:176px;align-content:start}.card .btn{justify-self:start}
@@ -192,10 +202,10 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 @media(max-width:1100px) and (min-width:761px){.s0{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me h1" "me row" "key key"}.s0 .key{max-width:none}.s0 .key b{display:inline;font-size:30px;margin-right:8px}}
 @media(max-width:760px){
  .s0{bottom:152px;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"me h1" "key key" "row row";gap:14px 16px}.s0 .me{width:92px;border-radius:16px;align-self:start}.s0 h1{font-size:22px}.s0 .key{max-width:none}.s0 .key b{display:inline;font-size:26px;margin-right:6px}
- .s1,.s2{top:24px}.s1 p,.s2 p{font-size:15px;margin-top:6px}#bars li{font-size:15px}.steps-nav{bottom:86px}.steps-nav button{padding:0 15px}.node{font-size:14px}.pin{min-height:560px}
+ .s1,.s2{top:24px}.s1 p,.s2 p{font-size:15px;margin-top:6px}#bars li{font-size:15px}.steps-nav{bottom:86px}.cue .more{display:none}.steps-nav .cue{padding:0 17px 0 14px;gap:9px}.steps-nav button{padding:0 15px}.node{font-size:14px}.pin{min-height:560px}
 }
 @media(max-width:760px) and (max-height:740px){.s2 p,.s0 .who p{display:none}.s0 .me,.s0 .btn+.btn{display:none}.s0{grid-template-areas:"h1 h1" "key key" "row row"}}
-@media(max-width:360px){.steps-nav button{padding:0 12px}.node{font-size:13px}.s2 h2,.s1 h2{font-size:25px}}
+@media(max-width:360px){.steps-nav button{padding:0 11px}.steps-nav .cue{padding:0 13px 0 11px;gap:7px}.node{font-size:13px}.s2 h2,.s1 h2{font-size:25px}}
 @view-transition{navigation:auto}
 ::view-transition-group(shot){animation-duration:.4s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
@@ -221,7 +231,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   <ul id="bars" aria-label="Commits by language"></ul>
   <div class="scene s2 wrap"><h2>What the dots became</h2><p>Pick a project to open it. Scribe and Nexus are company code, so their circles stay empty. The faint dots behind everything are commits I haven't made yet.</p></div>
   <nav id="nodes" aria-label="Projects by number of commits"></nav>
-  <div class="steps-nav" role="group" aria-label="Arrange the dots"><button type="button" data-stage="0" aria-pressed="true">Name</button><button type="button" data-stage="1" aria-pressed="false">Tools</button><button type="button" data-stage="2" aria-pressed="false">Projects</button></div>
+  <div class="steps-nav"><div class="steps-pill" role="group" aria-label="Arrange the dots"><button type="button" data-stage="0" aria-pressed="true">Name</button><button type="button" data-stage="1" aria-pressed="false">Tools</button><button type="button" data-stage="2" aria-pressed="false">Projects</button></div><button type="button" class="cue" id="cue"><i aria-hidden="true"></i><span>Scroll<span class="more">, they move</span></span></button></div>
   <div id="tip" aria-hidden="true"></div>
 </div></header>
 
@@ -270,7 +280,8 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
   <div><h2>Walk around my office</h2>
     <p class="lead">I built this pixel office to watch my AI agents work. Every room opens one of my projects, and the arcade works.</p></div>
   <div class="stage">
-    <canvas id="world" tabindex="0" role="application" aria-label="A pixel-art office you can walk around with the arrow keys. Every room opens a project that is also in the Projects list above."></canvas>
+    <div class="board"><canvas id="world" tabindex="0" role="application" aria-label="A pixel-art office you can walk around with the arrow keys. Every room opens a project that is also in the Projects list above."></canvas>
+      <div class="pick" role="group" aria-label="Choose your character"><p>Play as</p><button type="button" data-look="boy" aria-label="Boy" title="Boy" aria-pressed="true"><canvas width="17" height="17" aria-hidden="true"></canvas></button><button type="button" data-look="girl" aria-label="Girl" title="Girl" aria-pressed="false"><canvas width="17" height="17" aria-hidden="true"></canvas></button></div></div>
     <div class="card" aria-live="polite"><div><h3 id="card-name">You're the one in yellow</h3><p id="card-text"></p></div><a class="btn" id="card-go" href="#haven" hidden>Open</a></div>
     <div class="tools"><span id="card-count">7 rooms to visit</span><button type="button" id="lights">Turn the lights on</button></div>
   </div>

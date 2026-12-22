@@ -197,6 +197,9 @@ function story() {
   }, { passive: true });
   for (const b of buttons) b.addEventListener('click', () => scrollTo({ top: box.offsetTop + reach() * [0, .47, 1][b.dataset.stage], behavior: calmDots.matches ? 'auto' : 'smooth' }));
 
+  // The scroll cue goes to the next arrangement, and from the last one to the project list
+  el('cue').addEventListener('click', () => stage < 2 ? buttons[stage + 1].click() : el('projects').scrollIntoView({ behavior: calmDots.matches ? 'auto' : 'smooth' }));
+
   // ---------- pointer ----------
   const tip = el('tip'); let touched = false, pokes = 0, hush = 0;
   const QUIPS = ['Ouch.', `You just knocked over ${N} commits.`, 'They always come back. Like bugs.', "You'd be great at QA.", 'Git blame says it was you.', 'Okay, now you owe them a snack.', "Still here? My projects are just below.", 'Ouch. Again.'];
