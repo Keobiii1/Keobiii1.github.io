@@ -214,8 +214,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
 .role{font-weight:700;color:#ffd36b;margin-bottom:12px}
 .game{display:block;border:6px solid #0c2f31}.game:hover{border-color:#ffd36b}
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.phones img{border:4px solid #0c2f31;border-radius:14px}
-.more{margin-top:56px;border-top:3px solid #7fd1c9;padding-top:28px}
-.more p{margin:0}.photo{width:100%;border:6px solid #0c2f31}
+.photo{width:100%;border:6px solid #0c2f31}
 @media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;gap:14px;align-items:baseline}}
 </style>
 <section id="school">
@@ -281,7 +280,17 @@ section,footer{padding:clamp(56px,8vw,104px) max(16px,calc((100% - 1200px)/2))}
     <figure style="margin:0"><div class="phones"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt="Student home screen with buttons to reserve a lab, view the schedule and see requests."><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt="Reservation form with section, lab, time, date and purpose."><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt="Admin screen with Accept and Decline buttons."></div><figcaption>Screens redrawn from the app's layout files, with sample data.</figcaption></figure>
   </div>
 
-  <div class="more"><h3>My first websites</h3><p>In 2023 and 2024 I made personal sites that started as plain HTML templates and grew a PHP login and message database.</p></div>
+  <div class="build two" style="align-items:center">
+    <figure style="margin:0"><img class="photo" src="img/web-home.webp" width="1280" height="800" loading="lazy" alt="My 2024 portfolio home page, with a photo of me and the words Hello, I am Kirby."><img class="photo" style="margin-top:14px" src="img/web-hobbies.webp" width="1280" height="440" loading="lazy" alt="The hobbies section, with a black and red mechanical keyboard held up at the beach."><figcaption>My second-year portfolio, January 2024. Yes, that says "Keobi the Great".</figcaption></figure>
+    <div>
+      <h3>My first websites</h3>
+      <p class="role">Developer, 2023 to 2024</p>
+      <p>I started with a ready-made HTML template and filled it with my own words and photos. A later version added a PHP login and a database for messages.</p>
+      <p>Back then I rated my front-end design at 30%.</p>
+      <p class="stack-line">HTML, CSS, Bootstrap, JavaScript, PHP, MySQL.</p>
+      <a class="btn" href="https://github.com/Keobiii1/Webprog_Website">See the code</a>
+    </div>
+  </div>
   <img class="px room" style="margin-top:56px" src="img/room-breakroom.png" width="952" height="186" loading="lazy" alt="Pixel-art break room with sofas, a table-tennis table and arcade machines.">
 </section>
 
