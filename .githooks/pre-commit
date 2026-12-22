@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs by itself on every commit. It adds a fingerprint of each script and style file to the pages that use it,
+# like dots.js?v=1a2b3c4d. A changed file gets a new fingerprint, so visitors never mix old files with a new page.
+# Turn it on once per laptop:  git config core.hooksPath .githooks
+# The old designs in versions/ never change, so they are skipped. This never stops a commit.
+cd "$(git rev-parse --show-toplevel)" || exit 0
+git ls-files -- '*.html' ':!versions' | while IFS= read -r page; do
+  [ -f "$page" ] || continue
+  dir=$(dirname "$page")
+  before=$(git hash-object --no-filters "$page")
+  grep -oE '(src|href)="[^":]+\.(js|css)(\?v=[0-9a-f]+)?"' "$page" | sed -E 's/^[a-z]+="//; s/(\?v=[0-9a-f]+)?"$//' | sort -u | while IFS= read -r ref; do
+    [ -f "$dir/$ref" ] || continue
+    v=$(tr -d '\r' < "$dir/$ref" | git hash-object --stdin | cut -c1-8)
+    safe=$(printf '%s' "$ref" | sed 's/[.]/\\./g')
+    sed -b -i -E "s#(src|href)=\"$safe(\?v=[0-9a-f]+)?\"#\1=\"$ref?v=$v\"#g" "$page"
+  done
+  [ "$before" = "$(git hash-object --no-filters "$page")" ] || git add -- "$page"
+done
+exit 0
