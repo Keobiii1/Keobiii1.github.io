@@ -459,7 +459,7 @@ const cam = { x:WW/2, y:WH/2, s:1, w:0, h:0, r:1 };
 const small = matchMedia('(max-width: 800px), (max-height: 500px)');
 function measure(){
   const b = cv.getBoundingClientRect(); if (!b.width) return;
-  cam.r = Math.min(3, devicePixelRatio || 1); cam.w = b.width; cam.h = b.height;
+  cam.r = Math.min(small.matches ? 2 : 3, devicePixelRatio || 1); cam.w = b.width; cam.h = b.height;
   cv.width = Math.round(b.width*cam.r); cv.height = Math.round(b.height*cam.r);
   // Phones follow you up close; wider screens show the whole office.
   const fit = Math.min(cv.width/WW, cv.height/WH);
@@ -513,7 +513,7 @@ function bubble(text, x, y){
 const windows = [...document.querySelectorAll('canvas[data-room]')].map(c => ({ c, k:c.getContext('2d'), rect:c.dataset.view.split(',').map(Number), on:false }));
 for (const w of windows) { w.c.width = w.rect[2]*S*2; w.c.height = w.rect[3]*S*2; }
 const seen = new IntersectionObserver(list => { for (const e of list) { const w = windows.find(o => o.c === e.target); if (w) w.on = e.isIntersecting; else heroOn = e.isIntersecting; } wake(); });
-let heroOn = true;
+let heroOn = false;
 seen.observe(cv); windows.forEach(w => seen.observe(w.c));
 
 // ---------- the card under the map ----------
@@ -579,7 +579,8 @@ const setLights = () => { lights.textContent = night ? 'Turn the lights on' : 'T
 lights.addEventListener('click', () => { night = !night; setLights(); wake(); }); setLights();
 
 // ---------- loop: 60 steps a second, about 30 drawings, and nothing at all while off screen ----------
-let raf = 0, last = 0, owed = 0, odd = false;
+let raf = 0, last = 0, owed = 0, odd = false, swiped = 0;
+addEventListener('scroll', () => { swiped = performance.now(); }, { passive:true });
 function wake(){ if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
 function frame(now){
   raf = 0;
@@ -587,7 +588,8 @@ function frame(now){
   owed = Math.min(100, owed + (last ? now-last : 17)); last = now;
   let moved = false;
   while (owed >= 16.6) { step(); owed -= 16.6; moved = true; }
-  if (moved && (odd = !odd)) {
+  // On phones the office holds still during a swipe, so the scroll gets all the power
+  if (moved && !(small.matches && now - swiped < 130) && (odd = !odd)) {
     drawScene();
     if (heroOn) { drawView(); card(); }
     for (const w of windows) if (w.on) { w.k.imageSmoothingEnabled = false; const [x,y,a,b] = w.rect; w.k.drawImage(scene, x*S, y*S, a*S, b*S, 0, 0, w.c.width, w.c.height); }

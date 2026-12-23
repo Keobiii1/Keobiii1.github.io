@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../project.css?v=5dbcb13f">
+<link rel="stylesheet" href="../project.css?v=81e7b1d5">
 <script src="../back.js?v=0dfd0ab0"></script>
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
@@ -20,8 +20,9 @@
 <main>
 <div class="bar-top"><a class="back" data-back href="../index.html#projects"><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>All projects</span></a><a class="next" data-hop href="../nexus/index.html">Next: Nexus</a></div>
 <header>
+  <p class="ready">Works offline</p>
   <h1>Scribe</h1>
-  <p class="lead">A mobile web app that lets clinicians record patient visits, even where there's no connection.</p>
+  <p class="lead">Clinicians use it to clock in, document care and get consent forms signed, with or without a connection.</p>
   <p class="when">Junior Software Developer at <a href="https://erpcodex.com/" target="_blank" rel="noopener">Codex Business Solutions<span class="sr"> (opens in a new tab)</span></a>, September 2026 to now</p>
 </header>
 
@@ -33,6 +34,7 @@
     <label for="text">Note</label>
     <textarea id="text" rows="3">Visit went well. Next one is on Friday.</textarea>
     <button class="btn" id="save" type="button" style="margin-top:12px">Save visit</button>
+    <div class="waits"><b>Offline mode available</b><span id="waits">Nothing is waiting to sync.</span></div>
   </div>
   <div>
     <h2 id="try">Lose the signal and save anyway</h2>
@@ -44,11 +46,17 @@
   </div>
 </section>
 
-<section class="grid" aria-label="What I work on">
-  <div><h3>Visit forms</h3><p>I build and fix the forms clinicians fill in, including missed visits and physician visits.</p></div>
-  <div><h3>Clock-in and clock-out</h3><p>Each visit records when and where it started and ended, with GPS and signatures.</p></div>
-  <div><h3>Two-way sync</h3><p>Work saved offline reaches the server later, without overwriting newer data.</p></div>
+<section class="does" aria-labelledby="does">
+  <h2 id="does">What a clinician carries into a visit</h2>
+  <ul>
+    <li style="--i:#e6d5fb;--j:#8200db"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg><div><h3>Clock-in and clock-out (EVV)</h3><p>Electronic visit verification: each visit records when and where it started and ended, with GPS and signatures. I work on this part.</p></div></li>
+    <li style="--i:#d3e4e2;--j:#15703f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><div><h3>Consent forms</h3><p>Patients review and sign on the spot, even with no signal.</p></div></li>
+    <li style="--i:#cdeafe;--j:#0878ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 1-4.5-6.500M8 11.500l3.5 3.500L21 5.5"/></svg><div><h3>Care documentation</h3><p>Visit notes, photos and long clinical forms in one place. I build and fix the visit forms, including missed visits and physician visits.</p></div></li>
+    <li style="--i:#f3e6d3;--j:#9a6200"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"/></svg><div><h3>Works offline</h3><p>Work is saved on the device and reaches the server later, without overwriting newer data. I work on this sync too.</p></div></li>
+    <li style="--i:#ead9fd;--j:#8200db"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l1.8 5.200L17 11l-5.2 1.800L10 18l-1.8-5.200L3 11l5.2-1.800zM18 15l.9 2.100L21 18l-2.1.9L18 21l-.9-2.100L15 18l2.1-.9z"/></svg><div><h3>AI help</h3><p>Suggestions that help clinicians write their notes faster.</p></div></li>
+  </ul>
 </section>
+
 
 <article class="study" id="case-offline">
   <h2>Saving a visit with no signal</h2>
@@ -73,13 +81,14 @@ const $ = id => document.getElementById(id);
 let online = true, busy = false, count = 0;
 const waiting = [];
 const mark = (item, text, on) => { item.tag.textContent = text; item.tag.className = 'tag ' + (on ? 'on' : 'off'); };
+const tally = () => { const n = waiting.length; $('waits').textContent = n ? `${n} ${n === 1 ? 'visit is' : 'visits are'} waiting on this device.` : 'Nothing is waiting to sync.'; };
 async function sync() {
   if (busy) return;
   busy = true;
   while (online && waiting.length) {
     await new Promise(r => setTimeout(r, 700));
     if (!online) break;
-    mark(waiting.shift(), 'On the server', true);
+    mark(waiting.shift(), 'On the server', true); tally();
     $('say').textContent = waiting.length ? 'Sending the next one, in order.' : 'Everything has reached the server.';
   }
   busy = false;
@@ -99,11 +108,11 @@ $('save').onclick = () => {
   while ($('log').children.length > 4) $('log').lastChild.remove();
   const item = { tag };
   mark(item, 'On this device', false);
-  waiting.push(item);
+  waiting.push(item); tally();
   $('say').textContent = online ? 'Saved on the device first. Now sending.' : 'Saved on the device. It will send itself when the signal is back.';
   sync();
 };
 </script>
-<script src="../buddy.js?v=6558d1b7"></script>
+<script src="../buddy.js?v=4404d19e"></script>
 </body>
 </html>

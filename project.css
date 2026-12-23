@@ -1,6 +1,6 @@
 @property --tint{syntax:"<color>";inherits:true;initial-value:#ffffff00}
 :root{color-scheme:light;--bg:#e7eaf7;--ink:#171625;--soft:#525770;--card:#f7f8fe;--line:#bfc5dc;--faint:#17162514;--wl:.925;--wc:.05;
- --haven:#ac2666;--scribe:#6d28d9;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
+ --haven:#ac2666;--scribe:#7c12d0;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
  --head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
  --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}
@@ -23,9 +23,9 @@ a{color:inherit;text-underline-offset:4px}
 /* Shared by the project pages (scribe/, nexus/). The first lines match index.html. */
 html{--page:oklch(from var(--p) var(--wl) var(--wc) h)}body{background-color:var(--page)}
 /* Scribe is purple and white, Nexus is emerald on navy, like the real products */
-:root.scribe.scribe{--page:#f0e8ff;--line:#d3c0f5}:root.scribe[data-theme=dark]{--page:#1d1033;--card:#2b1a4a;--line:#46306f}
+:root.scribe.scribe{--page:#f1efff;--card:#fff;--line:#d5c8f3}:root.scribe:not([data-theme=dark]) :is(h1,h2,h3){color:light-dark(#2f0a5e,#f3f2f8)}:root.scribe[data-theme=dark]{--page:#1d1033;--card:#2b1a4a;--line:#46306f}
 @media(prefers-color-scheme:dark){:root.scribe:not([data-theme=light]){--page:#1d1033;--card:#2b1a4a;--line:#46306f}}
-:root.scribe .demo{background:#5b1fb8}:root.scribe .demo .btn{--b:#6d28d9;--c:#fff}:root.scribe .demo .btn.plain{--b:#fff;--c:#4a1799}:root.scribe .note{color:#ddcbff}
+:root.scribe .demo{background:#5a0fa8}:root.scribe .demo h2{color:#fff}:root.scribe .screen h3{color:#2f0a5e}:root.scribe .demo .btn{--b:#8200db;--c:#fff}:root.scribe .screen .btn{width:100%;border-radius:8px}:root.scribe .screen .tag{border:1.5px solid;border-radius:9px}:root.scribe .screen .tag.on{background:#e6f3ec;color:#15703f}:root.scribe .demo .btn.plain{--b:#fff;--c:#4a1799}:root.scribe .note{color:#ddcbff}
 :root.nexus.nexus{color-scheme:dark;--page:#0a2540;--bg:#0a2540;--ink:#fff;--soft:#a8bcd1;--card:#133150;--line:#2c4b6d;--p:#24d786!important;--faint:#ffffff14}:root.nexus .demo{background:#041120}:root.nexus .demo .btn{--b:#12d27d;--c:#041120}:root.nexus .demo .btn.plain{--b:#fff;--c:#041120}
 :root[data-theme=dark] .demo{background:var(--card)}
 main{padding:24px max(20px,calc((100% - 1160px)/2)) 90px}
@@ -55,6 +55,20 @@ html[data-iris=in]::view-transition-new(root){z-index:1;animation:iris-in .62s c
 html[data-iris=out]::view-transition-old(root){z-index:1;animation:iris-out .56s cubic-bezier(.5,0,.2,1) both}
 @keyframes iris-in{from{clip-path:circle(0 at var(--ix) var(--iy))}to{clip-path:circle(var(--ir) at var(--ix) var(--iy))}}
 @keyframes iris-out{from{clip-path:circle(var(--ir) at var(--ix) var(--iy))}to{clip-path:circle(0 at var(--ix) var(--iy))}}
+/* Nexus: the modules around one database. The lines are drawn by the page, behind the boxes */
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.8fr) minmax(0,1fr);gap:18px clamp(36px,7vw,100px);grid-template-areas:"hr hub finance" "assets hub kyc" "accounting hub inventory";margin-top:34px}
+.map svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#2f6f63;stroke-width:2}.map .wires .on{stroke:#24d786;stroke-width:3}.map .wires circle{fill:#fff;stroke:#24d786;stroke-width:3}
+.map button{position:relative;display:flex;align-items:center;gap:14px;min-height:92px;padding:14px 18px;border:0;border-radius:16px;background:#fff;color:#0a2540;font:700 18px/1.25 var(--head);letter-spacing:-.01em;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.map button svg{flex:none;width:40px;height:40px;padding:9px;border-radius:10px;background:#e2f8ec;color:#0a7044;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.map button:hover{background:#d9f7e7}.map button[aria-pressed=true]{background:#12d27d;color:#041120}.map button.linked{box-shadow:0 0 0 4px #12d27d}
+.hub{position:relative;grid-area:hub;align-self:center;padding:26px 14px;border-radius:20px;background:#041120;box-shadow:0 0 0 2px #24d786;color:#fff;text-align:center;line-height:1.45}.hub b{display:block;font:800 30px/1.1 var(--head);letter-spacing:-.03em;margin-bottom:8px}
+.module{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(28px,5vw,64px);margin-top:26px;padding-top:26px;border-top:2px solid #24d786;min-height:250px;align-content:start}.module h3{grid-column:1/-1;font-size:clamp(24px,2.6vw,32px)}.module h4{color:#24d786}.module p{margin:4px 0 14px}.module ul{margin:4px 0 0;padding:0;list-style:none}.module li{padding:4px 0}
+/* Scribe: what the app does, in its own icon colors */
+.does{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,6vw,88px);margin-top:72px;align-items:start}.does ul{list-style:none;margin:0;padding:0;display:grid;gap:26px}.does li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px;align-items:start}.does li>svg{width:56px;height:56px;padding:15px;border-radius:10px;background:var(--i);color:var(--j);fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+:root.scribe .does li h3{color:var(--p);margin-bottom:2px}.does li p{margin:0}
+.ready{display:inline-flex;margin:0 0 18px;padding:5px 14px;border:1.5px solid #7dbfa2;border-radius:99px;background:#dcebe8;color:#125c36;font-weight:700;font-size:15px}
+.waits{margin-top:14px;padding:12px 14px;border:1.5px solid #a9d3bd;border-radius:8px;background:#e6f1ec;font-size:15px;line-height:1.45}.waits b{display:block;color:#15703f}
+@media(max-width:800px){.map{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 12px;grid-template-areas:"hr assets" "hub hub" "finance kyc" "inventory accounting"}.map button{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;font-size:16px;min-height:104px}.map button svg{width:34px;height:34px;padding:7px}.hub{padding:16px;justify-self:center;width:min(100%,260px)}.hub b{font-size:24px;margin-bottom:4px}.module,.does{grid-template-columns:minmax(0,1fr)}}
 /* links that leave the site open a new tab, and say so */
 a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;height:.72em;margin-left:.42em;background:currentColor;-webkit-mask:var(--out) 50%/contain no-repeat;mask:var(--out) 50%/contain no-repeat;--out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Cpath d='M4.5 1.5H1.5v9h9v-3M7 1.2h3.8V5M10.6 1.4 5.6 6.4'/%3E%3C/svg%3E")}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

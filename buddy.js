@@ -1,5 +1,6 @@
 // Pixel me. He stands in the empty space next to each heading, so he never covers anything.
 // Tap him for a tip and the next stop. Pick him up and something goes wrong, every time in a different way.
+// Where you pull him matters too: down opens a parachute, any other way and he flies head first behind your finger.
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), page = document.documentElement.dataset.page || 'home', $ = (q, o = document) => o.querySelector(q);
 
@@ -27,6 +28,13 @@
     tickle: [['Hahaha! Stop! I\'ll talk!', 'Okay, okay! It was me! I broke the build!'], ['I told you everything I know.', 'Fine. I\'ll fix the bug.']],
     stretch: [['I\'m not that flexible!', 'My legs! They\'re responsive!'], ['And back to normal size.', 'I was tall for a second. It was beautiful.']]
   };
+  // What he shouts when you pull him somewhere, and what he says after a parachute landing
+  const WAY = {
+    down: ['Parachute! I packed it myself!', 'Going down. Like a deploy on a Friday.', 'It opened! I\'m as surprised as you are.'],
+    up: ['To the cloud! The real one!', 'Finally, a promotion!', 'I can see my commits from here!'],
+    left: ['Git revert! Git revert!', 'Ctrl+Z! Ctrl+Z!', 'We\'re going back? I just got here!'],
+    right: ['Fast-forward merge!', 'Shipping it!', 'No speed limit in this browser!']
+  }, SOFT = ['Soft landing. No rollback needed.', 'Now I have to fold this thing.'];
   const pickFrom = (list, k) => list[k % list.length];
 
   // ---------- style: shared by the home page, Scribe and Nexus ----------
@@ -53,11 +61,13 @@
   const puff = (n, x, y, c, up = 1) => { if (!calm.matches) for (let i = 0; i < n; i++) bits.push([x + (Math.random() - .5) * 10, y, (Math.random() - .5) * 26, -Math.random() * 12 * up, .45 + Math.random() * .3, c]); };
 
   function paint(s) {
-    const { t, arms = 'down', eyes = 'open', mouth = 'smile', legs = 'stand', prop, crown = 0, long = 0, mode, stars, light, flip } = s, fast = Math.floor(t * 14) % 2, mid = Math.floor(t * 7) % 2;
+    const { t, arms = 'down', eyes = 'open', mouth = 'smile', legs = 'stand', prop, crown = 0, long = 0, mode, stars, light, flip, open = 0, cape = 0, wind = 0 } = s, fast = Math.floor(t * 14) % 2, mid = Math.floor(t * 7) % 2;
     g.clearRect(0, 0, W, H);
     // behind him
     if (mode === 'jetpack') { r(-1, 9, 5, 10, '#c9ced8'); r(12, 9, 5, 10, '#aab1bf'); r(-1, 11, 5, 2, '#e0405a'); r(12, 11, 5, 2, '#e0405a'); r(0, 19, 3, 2, '#5b6272'); r(13, 19, 3, 2, '#5b6272'); }
     if (mode === 'wings') { if (fast) { r(-9, 3, 5, 3, '#fff'); r(-7, 5, 6, 4, '#fff'); r(-4, 8, 6, 3, '#dfe6f5'); r(20, 3, 5, 3, '#fff'); r(17, 5, 6, 4, '#fff'); r(14, 8, 6, 3, '#dfe6f5'); } else { r(-8, 14, 5, 4, '#fff'); r(-6, 11, 6, 4, '#fff'); r(-3, 9, 5, 3, '#dfe6f5'); r(19, 14, 5, 4, '#fff'); r(16, 11, 6, 4, '#fff'); r(14, 9, 5, 3, '#dfe6f5'); } }
+    if (cape > .05) for (let y = 0, n = Math.round(6 + cape * 20); y < n; y++) { const w = 7 + Math.round(y * .32), o = Math.round(Math.sin(t * 16 - y * .42) * y * .1); r(8 - w / 2 + o, 10 + y, w, 1, y > n - 3 ? '#92222a' : '#d0303a'); }
+    if (open > .05) [12, 18, 22, 26, 28, 28, 28].forEach((full, y) => { const w = Math.max(4, Math.round(full * open / 2) * 2); for (let x = -w / 2; x < w / 2; x++) r(8 + x, -31 + y + Math.round((1 - open) * 8), 1, 1, y === 0 ? '#ffcc33' : Math.floor((x / w + .5) * 6) % 2 ? '#fff' : '#e0405a'); });
     // legs
     const a = legs === 'kick' ? (mid ? 2 : -1) : legs === 'walk' ? (Math.floor(t * 9) % 2 ? 1 : -1) : 0, L = Math.round(long), wob = long > 1 ? Math.round(Math.sin(t * 22) * 1.4) : 0;
     r(5, 17 - Math.max(0, a), 3, 5 + Math.max(0, a), PANTS); r(8, 17 - Math.max(0, -a), 3, 5 + Math.max(0, -a), PANTS);
@@ -68,7 +78,7 @@
     // arms: each hand's place is kept for the props
     const down = x => { r(x, 11, 2, 5, x < 8 ? SUIT : SUIT2); r(x, 16, 2, 1, SKIN); }, up = (x, k = 0) => { r(x, 4 - k, 2, 7 + k, x < 8 ? SUIT : SUIT2); r(x, 3 - k, 2, 1, SKIN); }, side = (x, y = 11) => { r(x < 8 ? -2 : 12, y, 6, 2, x < 8 ? SUIT : SUIT2); r(x < 8 ? -3 : 18, y, 1, 2, SKIN); };
     if (arms === 'up') { up(2); up(12); } else if (arms === 'flail') { if (mid) { up(2, 1); side(12, 9); } else { side(2, 9); up(12, 1); } } else if (arms === 'side') { side(2, 10 + fast); side(12, 10 + (1 - fast)); }
-    else if (arms === 'fly') { up(2, 2); up(12, 2); } else if (arms === 'hug') { r(3, 12, 10, 2, SUIT2); r(4, 12, 2, 2, SKIN); r(10, 12, 2, 2, SKIN); }
+    else if (arms === 'reach') { down(2); up(12, 8); } else if (arms === 'fly') { up(2, 2); up(12, 2); } else if (arms === 'hug') { r(3, 12, 10, 2, SUIT2); r(4, 12, 2, 2, SKIN); r(10, 12, 2, 2, SKIN); }
     else if (arms === 'wave') { down(2); up(12, mid); } else if (arms === 'hold') { down(2); up(12); } else { down(2); down(12); }
     // head
     r(7, 9, 2, 1, SKIN2); r(4, 1, 8, 9, SKIN); r(3, 2, 10, 7, SKIN); r(11, 2, 2, 7, SKIN2); r(4, 9, 8, 1, SKIN2);
@@ -101,6 +111,9 @@
     out.globalCompositeOperation = 'source-over'; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) out.drawImage(paper, dx, dy);
     out.globalCompositeOperation = 'source-in'; out.fillStyle = light ? '#d9d6ea' : '#15121d'; out.fillRect(0, 0, W, H); out.globalCompositeOperation = 'source-over'; out.drawImage(paper, 0, 0); out.restore();
     if (mode === 'jetpack' && s.fuel > 0 && (s.fuel === 1 || fast)) for (const x of [0, 13]) { const h = 5 + Math.round(Math.random() * 6); f(x, 21, 3, h, '#ff8a1f'); f(x, 21, 3, h - 3, '#ffd047'); f(x + 1, 21, 1, h - 4, '#fff'); }
+    if (open > .3) { const e = Math.round(13 * open), y0 = -24 + Math.round((1 - open) * 8); for (const [a, b] of [[8 - e, 2], [8 - e * .4, 3], [7 + e * .4, 12], [7 + e, 13]]) for (let y = y0; y < 2; y++) f(a + (b - a) * (y - y0) / (2 - y0), y, 1, 1, light ? '#d9d6ea' : '#15121d'); }
+    // the wind shows which way he is going: it always blows past him from the front
+    if (wind > .1) for (let i = 0; i < 6; i++) { const q = ((t * 110 + i * 23) % 60) / 60, y = open > .3 ? 38 - q * 40 : -12 + q * 52; out.globalAlpha = wind * Math.sin(q * 3.14) * .8; f([-13, 25, -7, 20, -17, 29][i], y, 1, 6, light ? '#d9d6ea' : '#6b6783'); } out.globalAlpha = 1;
     if (stars) for (let i = 0; i < 3; i++) { const q = t * 5 + i * 2.09, x = 8 + Math.cos(q) * 10, y = -7 + Math.sin(q) * 3; f(x - 1, y, 3, 1, '#ffd047'); f(x, y - 1, 1, 3, '#ffd047'); }
     if (mode === 'panic') { f(-1 - mid, 2 + fast, 1, 2, '#58b7f2'); f(16 + mid, 1 + fast, 1, 2, '#58b7f2'); }
     if (s.sleep) { f(15, -4 - mid * 2, 3, 1, '#8c9dff'); f(16, -3 - mid * 2, 1, 1, '#8c9dff'); f(15, -2 - mid * 2, 3, 1, '#8c9dff'); }
@@ -120,7 +133,7 @@
   if (!spots.length) return;
 
   const say = Object.assign(document.createElement('div'), { id: 'buddy-say', hidden: true }); say.setAttribute('role', 'status');
-  let here = null, mode = 'idle', t = 0, last = 0, raf = 0, x = 0, y = 0, vx = 0, vy = 0, turn = 0, turnV = 0, crown = 0, crownV = 0, long = 0, longV = 0, squash = 0, hop = 1, stars = 0, wait = 0, still = 0, act = 'panic', fuel = 1, taps = {}, hold = null, bag = [], hush = 0, light = false, flip = false, blink = 2;
+  let here = null, mode = 'idle', t = 0, last = 0, raf = 0, x = 0, y = 0, vx = 0, vy = 0, turn = 0, turnV = 0, crown = 0, crownV = 0, long = 0, longV = 0, squash = 0, hop = 1, stars = 0, wait = 0, still = 0, act = 'panic', fuel = 1, taps = {}, hold = null, bag = [], hush = 0, light = false, flip = false, way = null, slow = 0, open = 0, cape = 0, wind = 0, chute = false, said = {}, quietTill = 0;
   const unit = () => (here ? parseFloat(getComputedStyle(here.spot).getPropertyValue('--u')) : 3) || 3;
   const home = () => here.spot.getBoundingClientRect();
   const loose = on => { buddy.classList.toggle('loose', on); say.classList.toggle('loose', on); if (!on) { buddy.style.cssText = ''; } };
@@ -140,7 +153,7 @@
   const quiet = () => { say.hidden = true; clearTimeout(hush); };
   function placeSay() {
     if (say.hidden) return;
-    if (say.classList.contains('loose')) { const b = buddy.getBoundingClientRect(), w = say.offsetWidth, h = say.offsetHeight, above = b.top - h - unit() * 9; say.style.cssText = `left:${Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2))}px;top:${above > 8 ? above : Math.min(innerHeight - h - 8, b.bottom + unit() * 6)}px`; return; }
+    if (say.classList.contains('loose')) { const b = buddy.getBoundingClientRect(), w = say.offsetWidth, h = say.offsetHeight, above = b.top - h - unit() * (9 + (open > .05 ? 20 : 0)); say.style.cssText = `left:${Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2))}px;top:${above > 8 ? above : Math.min(innerHeight - h - 8, b.bottom + unit() * 6)}px`; return; }
     if (inFlow()) { say.style.cssText = 'position:static;margin:14px 0 18px'; return; }
     // Beside him if there is room, or else above the heading. Never on top of text
     const B = here.box.getBoundingClientRect(), s = home(), free = B.right - s.right - 14, w = Math.min(300, say.scrollWidth + 4);
@@ -164,7 +177,7 @@
   });
   function lift() {
     if (!bag.length) bag = Object.keys(DRAG).sort(() => Math.random() - .5);
-    const b = buddy.getBoundingClientRect(), u = unit(); act = bag.pop(); fuel = 1; mode = 'drag'; hold.far = true; vx = vy = 0; stars = 0; bits.length = 0; buddy.classList.add('held'); hop = 1;
+    const b = buddy.getBoundingClientRect(), u = unit(); act = bag.pop(); fuel = 1; mode = 'drag'; hold.far = true; way = null; chute = false; quietTill = t + .9; vx = vy = 0; stars = 0; bits.length = 0; buddy.classList.add('held'); hop = 1;
     if (!buddy.classList.contains('loose')) { x = b.left; y = b.top; loose(true); Object.assign(buddy.style, { left: 0, top: 0, width: b.width + 'px', height: b.height + 'px' }); const z = (buddy.style.transform = 'none', buddy.getBoundingClientRect()); hold.ox = z.left; hold.oy = z.top; base = [z.left, z.top]; }
     talk(pickFrom(DRAG[act][0], Math.floor(Math.random() * 9)), null, 60000); wake();
   }
@@ -177,8 +190,8 @@
     if (!hold || e.pointerId !== hold.id) return; const was = hold; hold = null;
     removeEventListener('pointermove', move); removeEventListener('pointerup', drop); removeEventListener('pointercancel', drop); buddy.classList.remove('held');
     if (!was.far) { if (e.type === 'pointerup') poke(); return; }
-    mode = 'fly'; wait = act === 'jetpack' ? 1 : 0; vx = Math.max(-900, Math.min(900, vx)); vy = Math.max(-900, Math.min(700, vy)); still = 0; stars = was.turns >= 4 ? 2.4 : 0;
-    if (act === 'jetpack') { fuel = .5; talk('Uh oh.', null, 4000); } wake();
+    mode = 'fly'; chute = way === 'down' && open > .4; way = null; wait = act === 'jetpack' && !chute ? 1 : 0; vx = Math.max(-900, Math.min(900, vx)); vy = Math.max(-900, Math.min(700, vy)); still = 0; stars = was.turns >= 4 ? 2.4 : 0;
+    if (chute) { vx *= .4; vy = Math.min(vy, 200); } else if (act === 'jetpack') { fuel = .5; talk('Uh oh.', null, 4000); } wake();
   }
   buddy.addEventListener('click', e => { if (e.detail === 0) poke(); }); // Enter and Space
   buddy.addEventListener('keydown', e => { if (e.key === 'Escape' && !say.hidden) { e.stopPropagation(); e.preventDefault(); quiet(); } });
@@ -190,21 +203,29 @@
     squash += (0 - squash) * Math.min(1, d * 9); stars = Math.max(0, stars - (mode === 'drag' ? 0 : d));
     // the crown has its own gravity, so it always arrives late
     if (mode === 'fly' || crown < 0) { const fallV = mode === 'fly' ? vy / u : 0; crownV += (mode === 'fly' ? 150 : 320) * d; crown += (crownV - fallV) * d; if (crown < -16) { crown = -16; crownV = fallV; } if (crown >= 0) { crown = 0; crownV = mode === 'fly' ? fallV : Math.abs(crownV) > 60 ? -crownV * .35 : 0; if (crownV < 0) crown = -.5; } }
-    const wantLong = mode === 'drag' && act === 'stretch' ? Math.min(20, 4 + Math.hypot(vx, vy) / 60) : 0; longV += ((wantLong - long) * 190 - longV * 11) * d; long = Math.max(0, long + longV * d);
+    const ease = (now, to, k) => Math.abs(to - now) < .01 ? to : now + (to - now) * Math.min(1, d * k), flying = mode === 'drag' && way && way !== 'down';
+    open = ease(open, (mode === 'drag' && way === 'down') || chute ? 1 : 0, 11); cape = ease(cape, flying && act !== 'jetpack' && act !== 'wings' && act !== 'stretch' ? 1 : 0, 9); wind = calm.matches ? 0 : ease(wind, mode === 'drag' && way ? Math.min(1, Math.hypot(vx, vy) / 500) : chute ? .5 : 0, 8);
+    const wantLong = way !== 'down' && mode === 'drag' && act === 'stretch' ? Math.min(20, 4 + Math.hypot(vx, vy) / 60) : 0; longV += ((wantLong - long) * 190 - longV * 11) * d; long = Math.max(0, long + longV * d);
     if (mode === 'drag') {
       const b = buddy.getBoundingClientRect(), nx = hold.x - b.width / 2, ny = Math.min(innerHeight - b.height * .6, hold.y - u * 5), ox = x, oy = y, ease = Math.min(1, d * 22); x += (nx - x) * ease; y += (ny - y) * ease;
-      vx += ((x - ox) / d - vx) * .35; vy += ((y - oy) / d - vy) * .35; const lean = act === 'jetpack' || act === 'wings' ? vx * .035 : -vx * .05;
-      turnV += ((Math.max(-60, Math.min(60, lean)) - turn) * 90 - turnV * 9) * d; turn += turnV * d;
+      vx += ((x - ox) / d - vx) * .35; vy += ((y - oy) / d - vy) * .35; let lean = act === 'jetpack' || act === 'wings' ? vx * .035 : -vx * .05;
+      // Which way he is being pulled: 0 is up, 90 is right. He keeps the pose for a moment after you slow down
+      const speed = Math.hypot(vx, vy), aim = Math.atan2(vx, -vy) * 57.3;
+      if (speed > 190) { slow = 0; const to = Math.abs(aim) > 125 ? 'down' : Math.abs(aim) < 40 ? 'up' : aim < 0 ? 'left' : 'right'; if (to !== way) { way = to; if (t > quietTill && hold.turns < 4) { quietTill = t + 1.6; talk(pickFrom(WAY[to], said[to] = (said[to] ?? -1) + 1), null, 60000); } } }
+      else if (way && (slow += d) > (way === 'down' ? .6 : .28)) way = null;
+      if (way === 'down') lean = -vx * .06; else if (way) lean = speed > 60 ? Math.max(-95, Math.min(95, aim)) : turn;
+      turnV += (((way && way !== 'down' ? lean : Math.max(-60, Math.min(60, lean))) - turn) * 110 - turnV * 13) * d; turn += turnV * d;
       const dir = Math.abs(vx) > 350 ? Math.sign(vx) : 0; hold.since += d; if (dir && dir !== hold.dir) { hold.turns = hold.since < .6 ? hold.turns + 1 : 0; hold.dir = dir; hold.since = 0; if (hold.turns === 5) { stars = 3; talk('Okay okay okay. I\'m dizzy.', null, 60000); } }
-      if (act === 'jetpack' && Math.random() < d * 22) puff(1, 8, 30, '#b9bdc9', -1.4); if (act === 'tickle' && Math.random() < d * 14) bits.push([Math.random() < .5 ? 2 : 12, 5, (Math.random() - .5) * 50, -14, .5, '#58b7f2']);
+      if (act === 'jetpack' && Math.random() < d * 22) puff(1, 8, 30, '#b9bdc9', -1.4); if (act === 'tickle' && !way && Math.random() < d * 14) bits.push([Math.random() < .5 ? 2 : 12, 5, (Math.random() - .5) * 50, -14, .5, '#58b7f2']);
     } else if (mode === 'fly') {
       const down = floorY(), wide = buddy.offsetWidth;
       if (wait > 0) { wait -= d; vx *= 1 - 3 * d; vy = Math.sin(t * 9) * 40; if (Math.random() < d * 16) puff(1, 8, 26, '#6b6f7d', -1); if (wait <= 0) { fuel = 0; vy = 0; } }
+      else if (chute) { vy += (150 - vy) * Math.min(1, d * 5); vx += (Math.sin(t * 2.6) * 70 - vx) * d * 3; }
       else if (act === 'wings') { vy += (Math.min(130, vy + 500 * d) - vy); if (vy > 130) vy = 130; vx += (Math.sin(t * 5) * 130 - vx) * d * 4; } else vy += 1900 * d;
-      x += vx * d; y += vy * d; turnV += (((act === 'wings' ? vx * .08 : vx * .03) - turn) * 60 - turnV * 7) * d; turn += turnV * d;
+      x += vx * d; y += vy * d; turnV += (((chute ? -vx * .16 : act === 'wings' ? vx * .08 : vx * .03) - turn) * 60 - turnV * 7) * d; turn += turnV * d;
       if (x < 4 || x > innerWidth - wide - 4) { x = Math.max(4, Math.min(innerWidth - wide - 4, x)); vx *= -.6; }
       if (y < 4 && vy < 0) { y = 4; vy *= -.3; }
-      if (y >= down && vy >= 0) { y = down; const hard = vy; squash = Math.min(.45, hard / 2200); puff(Math.min(10, 3 + hard / 110 | 0), 8, 23, '#b9bdc9'); if (hard > 520 && act !== 'wings') { vy = -hard * .32; vx *= .6; crownV = -40; } else { if (hard > 300 || stars) stars = Math.max(stars, 1.5); vx = vy = 0; turn = turnV = 0; mode = 'dizzy'; wait = stars ? 1.5 : .7; talk(pickFrom(DRAG[act][1], Math.floor(Math.random() * 9)), null, 4200); } }
+      if (y >= down && vy >= 0) { y = down; const hard = vy; squash = Math.min(.45, hard / 2200); puff(Math.min(10, 3 + hard / 110 | 0), 8, 23, '#b9bdc9'); if (hard > 520 && act !== 'wings') { vy = -hard * .32; vx *= .6; crownV = -40; } else { if (hard > 300 || stars) stars = Math.max(stars, 1.5); vx = vy = 0; turn = turnV = 0; mode = 'dizzy'; wait = stars ? 1.5 : .7; talk(pickFrom(chute ? SOFT : DRAG[act][1], Math.floor(Math.random() * 9)), null, 4200); chute = false; } }
     } else if (mode === 'dizzy') { y = floorY(); wait -= d; if (wait <= 0) { mode = 'walk'; stars = 0; } }
     else if (mode === 'walk') {
       const s = home(), far = s.left - x, pace = Math.max(150, Math.abs(far) * 1.6) * d; y += (floorY() - y) * Math.min(1, d * 12); flip = far < 0;
@@ -213,17 +234,18 @@
     else still += d;
   }
   function show() {
-    const s = { t, crown, long, light, flip, mode: null, stars: stars > 0, fuel };
-    if (mode === 'drag' || mode === 'fly') { s.mode = act; s.legs = 'kick'; s.mouth = 'yell'; s.eyes = stars ? 'x' : act === 'tickle' ? 'laugh' : act === 'jetpack' && fuel === 1 ? 'open' : 'wide'; s.arms = { panic: 'flail', jetpack: 'fly', wings: 'side', tickle: 'hug', stretch: 'up' }[act]; if (act === 'jetpack' && fuel === 1) s.mouth = 'smile'; if (mode === 'fly' && act === 'tickle') s.mode = null; }
+    const s = { t, crown, long, light, flip, mode: null, stars: stars > 0, fuel, open, cape, wind };
+    if (mode === 'drag' || mode === 'fly') { s.mode = act; s.legs = 'kick'; s.mouth = 'yell'; s.eyes = stars ? 'x' : act === 'tickle' ? 'laugh' : act === 'jetpack' && fuel === 1 ? 'open' : 'wide'; s.arms = { panic: 'flail', jetpack: 'fly', wings: 'side', tickle: 'hug', stretch: 'up' }[act]; if (act === 'jetpack' && fuel === 1) s.mouth = 'smile'; if (mode === 'fly' && act === 'tickle') s.mode = null;
+      if (way === 'down' || chute) { s.mode = null; s.arms = 'up'; s.eyes = stars ? 'x' : 'wide'; s.mouth = chute ? 'smile' : 'oh'; s.legs = chute ? 'stand' : 'kick'; } else if (way && !stars) { if (act !== 'jetpack' && act !== 'wings') s.mode = null; s.arms = 'reach'; s.eyes = 'open'; s.mouth = way === 'left' ? 'yell' : 'smile'; } }
     else if (mode === 'dizzy') { s.eyes = stars ? 'x' : 'open'; s.mouth = 'oh'; } else if (mode === 'walk') { s.legs = 'walk'; }
     else { s.prop = here.prop; s.arms = here.prop === 'shades' ? 'down' : here.prop === 'nails' ? 'up' : here.prop ? 'hold' : mode === 'hop' ? 'up' : !say.hidden && still < 1.6 ? 'wave' : 'down'; s.sleep = still > 25 && !here.prop; s.eyes = s.sleep || (t % 3.4 > 3.25) ? 'shut' : here.prop === 'nails' ? 'laugh' : 'open'; }
     paint(s);
-    const wild = act === 'tickle' && mode === 'drag' ? Math.sin(t * 60) * 3 : 0, u = unit(), lift = mode === 'hop' ? (hop < .55 && here.fresh ? (1 - hop / .55) * 33 : -Math.sin(Math.max(0, here.fresh ? (hop - .55) / .45 : (hop - .45) / .55) * Math.PI) * 7) * u : 0;
+    const wild = act === 'tickle' && mode === 'drag' && !way ? Math.sin(t * 60) * 3 : 0, u = unit(), lift = mode === 'hop' ? (hop < .55 && here.fresh ? (1 - hop / .55) * 33 : -Math.sin(Math.max(0, here.fresh ? (hop - .55) / .45 : (hop - .45) / .55) * Math.PI) * 7) * u : 0;
     if (buddy.classList.contains('loose')) buddy.style.transform = `translate(${x - base[0]}px,${y - base[1]}px)`;
     cv.style.transform = `translateY(${lift}px) rotate(${turn + wild}deg)` + (squash > .01 ? ` translateY(${squash * 14 * u}px) scale(${1 + squash * .7},${1 - squash})` : '');
     buddy.style.clipPath = mode === 'hop' && here.fresh ? 'inset(-300px -300px 0)' : ''; if (say.classList.contains('loose')) placeSay();
   }
-  const busy = () => mode !== 'idle' || crown < 0 || long > .3 || squash > .01 || bits.length || stars > 0 || (!say.hidden && still < 1.8);
+  const busy = () => mode !== 'idle' || crown < 0 || long > .3 || open > 0 || cape > 0 || wind > 0 || squash > .01 || bits.length || stars > 0 || (!say.hidden && still < 1.8);
   function frame(now) { raf = 0; const d = Math.min(.034, last ? (now - last) / 1000 : .016); last = now; if (mode === 'drag' && !hold) mode = 'fly'; step(d); show(); if (busy()) raf = requestAnimationFrame(frame); else last = 0; }
   function wake() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
   // When nothing is going on he only blinks, four small drawings a second
@@ -237,12 +259,13 @@
     if (mode !== 'idle' && mode !== 'hop') return; const sheet = document.querySelector('dialog.sheet[open]'), mine = spots.filter(s => (s.sheet || null) === (sheet || null));
     if (here && mine.includes(here) && seen(here) && !force) return; const next = mine.filter(seen); if (next.length) stand(next.includes(here) ? here : next[0]); else if (sheet && !mine.length) quiet();
   }
-  let due = 0; const soon = () => { if (!due) due = requestAnimationFrame(() => { due = 0; follow(); }); };
+  // Looking for his next spot means measuring, so ten times a second is plenty while the page scrolls
+  let due = 0; const soon = () => { if (!due) due = setTimeout(() => { due = 0; requestAnimationFrame(() => follow()); }, 100); };
   addEventListener('scroll', soon, { passive: true, capture: true }); addEventListener('resize', () => { soon(); placeSay(); });
-  for (const d of document.querySelectorAll('dialog.sheet')) new MutationObserver(() => { if (mode !== 'idle' && mode !== 'hop') { hold = null; loose(false); mode = 'idle'; crown = turn = 0; } soon(); }).observe(d, { attributes: true, attributeFilter: ['open'] });
+  for (const d of document.querySelectorAll('dialog.sheet')) new MutationObserver(() => { if (mode !== 'idle' && mode !== 'hop') { hold = null; loose(false); mode = 'idle'; crown = turn = open = cape = wind = 0; way = null; chute = false; } soon(); }).observe(d, { attributes: true, attributeFilter: ['open'] });
   const st = $('#story'); if (st) new MutationObserver(() => { soon(); setTimeout(soon, 420); }).observe(st, { attributes: true, attributeFilter: ['data-stage'] });
   new MutationObserver(() => { if (here) { light = dark(); show(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   document.addEventListener('click', e => { if (!say.hidden && !e.target.closest('#buddy,#buddy-say')) quiet(); });
   spots[0].spot.append(buddy); here = null; follow();
-  window.pixelMe = { get mode() { return mode; }, get act() { return act; }, get here() { return here?.id; }, next(a) { bag.push(a); } }; // for testing: pixelMe.next('jetpack')
+  window.pixelMe = { get mode() { return mode; }, get act() { return act; }, get way() { return way; }, get chute() { return chute; }, get here() { return here?.id; }, next(a) { bag.push(a); } }; // for testing: pixelMe.next('jetpack')
 })();

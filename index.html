@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
-@property --tint{syntax:"<color>";inherits:true;initial-value:#ffffff00}
+@property --tint{syntax:"<color>";inherits:false;initial-value:#ffffff00}
 :root{color-scheme:light;--bg:#e7eaf7;--ink:#171625;--soft:#525770;--card:#f7f8fe;--line:#bfc5dc;--faint:#17162514;--wl:.925;--wc:.05;
- --haven:#ac2666;--scribe:#6d28d9;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
+ --haven:#ac2666;--scribe:#7c12d0;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
  --head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
  --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}
@@ -68,7 +68,7 @@ section{padding-block:clamp(72px,10vw,150px)}
 .cue svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}@media(prefers-reduced-motion:no-preference){.cue svg{animation:nudge 2.4s ease-in-out infinite}@keyframes nudge{0%,60%,100%{translate:0 -2px}80%{translate:0 4px}}}
 /* the side track: one stop for each section, and the ball is you. It replaces the scrollbar, so it can be dragged too */
 #track{display:none}body{overflow-x:clip}.sheet-in{overflow-x:clip}.tracked{scrollbar-width:none}.tracked::-webkit-scrollbar{display:none}
-.tracked #track{display:block;position:fixed;z-index:6;right:0;top:50%;translate:0 -50%;width:34px;height:min(46vh,380px);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;transition:opacity .3s}
+.tracked #track{display:block;position:fixed;z-index:6;right:0;top:50svh;translate:0 -50%;width:34px;height:min(46svh,380px);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;transition:opacity .3s}
 #track .line{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:radial-gradient(circle,#8b88a6 1.5px,#0000 2px) 0 0/4px 10px repeat-y}
 #track a{position:absolute;left:0;width:100%;height:28px;margin-top:-14px}#track a::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;translate:-50% -50%;border-radius:50%;background:#8b88a6;transition:scale .2s}#track a:hover::before{scale:1.4}
 #track a span{position:absolute;right:calc(100% - 2px);top:50%;translate:0 -50%;padding:7px 13px;border-radius:99px;background:#171625;color:#fff;box-shadow:0 0 0 1.5px #ffffff30;font:600 14px/1.2 var(--body);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}#track:not(.drag) a:hover span,#track.drag a.on span{opacity:1}
@@ -76,7 +76,7 @@ section{padding-block:clamp(72px,10vw,150px)}
 #track b{position:absolute;top:calc(100% + 16px);left:50%;translate:-50% 0;writing-mode:vertical-rl;font:700 14px/1 var(--head);transition:opacity .3s}#track:not(.top) b{opacity:0}
 @media(prefers-reduced-motion:no-preference){#track.top .you::before{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:lead 2.4s ease-in infinite}@keyframes lead{0%,30%{transform:none;opacity:.9}90%,100%{transform:translateY(46px);opacity:0}}}
 @media(max-width:1440px){.tracked #track{width:20px}}
-@media(max-width:760px){.tracked #track{pointer-events:none;height:36vh}#track:not(.top,.moving){opacity:0}#track .you{width:12px;height:12px;margin:-6px}#track a::before{width:7px;height:7px}#track b{display:none}}
+@media(max-width:760px){.tracked #track{pointer-events:none;height:36svh}#track:not(.top,.moving){opacity:0}#track .you{width:12px;height:12px;margin:-6px}#track a::before{width:7px;height:7px}#track b{display:none}}
 #tip{position:absolute;z-index:3;left:0;top:0;pointer-events:none;white-space:nowrap;padding:9px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font:600 15px/1.3 var(--body);opacity:0;transition:opacity .15s}#tip.on{opacity:1}
 #bars{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s}[data-stage="1"] #bars{opacity:1;visibility:visible;transition-delay:.35s}
 #bars li{position:absolute;left:0;top:0;font:700 17px/1.3 var(--head);white-space:nowrap}#bars b{margin-left:10px;color:var(--soft);font:600 16px var(--body)}
@@ -304,8 +304,8 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     </div></div>
   <div class="grid" id="grid">
     <a class="tile lead-tile" href="#haven" data-tags="personal,C#,Blazor,PostgreSQL,Playwright" style="--c1:var(--haven);--w:8;--t:#f3bcd6"><div class="pic"><img class="a" src="img/haven-admin.webp" width="1180" height="1073" alt=""><img class="b" src="img/haven-book.webp" width="640" height="1386" alt=""></div><h3>Haven Claws</h3><p>A live booking app for a nail studio, built in 46 days. Yes, I can explain Gel-X now.</p></a>
-    <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--scribe);--t:#6d28d9;--ar:3/2"><div class="pic"><div class="art"><canvas id="sync" aria-hidden="true"></canvas><span id="sync-say">No signal. Saved on the phone.</span></div></div><h3>Scribe</h3><p>A healthcare app that saves patient visits with no signal.</p></a>
-    <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--nexus);--t:#0a2540;--ar:3/2"><div class="pic"><div class="art"><canvas id="tests" aria-hidden="true"></canvas><span><b id="tests-n">3,389</b> tests, one dot each</span></div></div><h3>Nexus</h3><p>HR, finance, inventory and sales in one business system.</p></a>
+    <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--scribe);--t:#7a10cc;--ar:3/2"><div class="pic"><div class="art"><canvas id="sync" aria-hidden="true"></canvas><span id="sync-say">No signal. Saved on the phone.</span></div></div><h3>Scribe</h3><p>Clock-ins, consent forms and visit notes for clinicians, with or without a signal.</p></a>
+    <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--nexus);--t:#0a2540;--ar:3/2"><div class="pic"><div class="art"><canvas id="modules" aria-hidden="true"></canvas><span id="modules-say">Payroll posts to the books.</span></div></div><h3>Nexus</h3><p>HR, assets, finance, KYC, inventory and accounting in one business system.</p></a>
     <a class="tile" href="#office" data-tags="personal,C#,Blazor,JavaScript" style="--c1:var(--office);--w:5;--ar:5/4"><div class="pic"><canvas data-room="about" data-view="146,160,174,126"></canvas><img src="img/room-boss.png" width="324" height="234" alt=""></div><h3>Keobi's Office and my-brain</h3><p>A pixel office that shows what my AI agents are doing. I'm the one with the crown.</p></a>
     <a class="tile" href="#elsewhere" data-tags="personal" style="--c1:var(--elsewhere);--w:7;--ar:7/3.92"><div class="pic"><img src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt=""></div><h3>The Elsewhere</h3><p>A channel of strange short stories, built like a software project.</p></a>
     <a class="tile" href="#cis" data-tags="personal,C#,Blazor,SQL Server" style="--c1:var(--cis);--t:#dfe7fb;--w:4"><div class="pic"><svg class="sign" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" d="M92 92c-4 38-10 82-16 122M150 88c-24 30-50 48-72 58 26 10 48 36 74 62 14 12 22-6 30-22 6-12 12-20 14-10 2 14-4 30 6 28 12-4 16-34 24-34 6 2-2 14 6 14 10 0 14-16 22-14 6 4-4 26 6 26 16-2 24-60 28-96 0 40-8 92 2 94 12 2 20-32 14-38-8-6-14 4-12 14 6 16 34 2 44-22-6 26-4 40 6 36 12-6 20-20 26-36-2 40-10 78-26 84-16 4-14-20 10-34"/><path d="M60 246h280" style="stroke:#14213d;stroke-width:2"/></svg></div><h3>Bank CIS form</h3><p>A long paper form, minus the paper. Your pen can retire.</p></a>
@@ -322,8 +322,8 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 
 <section class="wrap" id="work">
   <div class="exp-intro"><h2>Experience</h2><p class="lead">I'm a Junior Software Developer at <a href="https://erpcodex.com/" target="_blank" rel="noopener">Codex Business Solutions<span class="sr"> (opens in a new tab)</span></a>. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation.</p></div>
-  <a class="job" id="scribe" style="--p:var(--scribe)" href="scribe/index.html"><p class="when">September 2026 to now</p><h3>Scribe</h3><p class="what">A mobile web app for recording patient visits, even with no connection. I work on visit forms, clock-in with GPS and signatures, and the sync.</p><span class="pill">Try the demo</span></a>
-  <a class="job" id="nexus" style="--p:var(--nexus)" href="nexus/index.html"><p class="when">February to September 2026</p><h3>Nexus</h3><p class="what">The company's flagship business system. I built features across HR, finance, inventory and sales, and a suite of 3,389 automated tests.</p><span class="pill">Try the demo</span></a>
+  <a class="job" id="scribe" style="--p:var(--scribe)" href="scribe/index.html"><p class="when">September 2026 to now</p><h3>Scribe</h3><p class="what">A mobile web app where clinicians clock in, document care and get consent forms signed, even with no connection. I work on visit forms, clock-in with GPS and signatures, and the sync.</p><span class="pill">Try the demo</span></a>
+  <a class="job" id="nexus" style="--p:var(--nexus)" href="nexus/index.html"><p class="when">February to September 2026</p><h3>Nexus</h3><p class="what">The company's flagship business system: HR, asset management, financial management, KYC, inventory and accounting on one database. I built features in all six, and a suite of 3,389 automated tests.</p><span class="pill">Try the demo</span></a>
   <p class="stack-line">The code belongs to the company and its clients, so there are no screenshots or client names here.</p>
 </section>
 
@@ -668,8 +668,8 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 
 <script src="brain.js?v=f861955f"></script>
 <nav id="track" aria-hidden="true"><i class="line"></i><i class="you"></i><b>Scroll</b></nav>
-<script src="dots.js?v=c6574fd0"></script>
-<script src="office.js?v=5e312060"></script>
+<script src="dots.js?v=fc21e854"></script>
+<script src="office.js?v=9489e37d"></script>
 <script>
 {
   const $ = id => document.getElementById(id), root = document.documentElement;
@@ -771,8 +771,11 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 
   // The menu marks where you are
   const links = [...document.querySelectorAll('.menu a')];
-  const where = () => { let now = null; for (const l of links) if ($(l.hash.slice(1)).getBoundingClientRect().top < innerHeight * .45) now = l; for (const l of links) { l.classList.toggle('on', l === now); l === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); } };
-  addEventListener('scroll', where, { passive: true }); where();
+  // Positions are measured once, and again only when the page changes size. Measuring on every scroll step made phones stutter
+  let starts = [], marked = 0, queued = 0;
+  const where = () => { queued = 0; let now = null; links.forEach((l, i) => { if (starts[i] - scrollY < innerHeight * .45) now = l; }); if (now === marked) return; marked = now; for (const l of links) { l.classList.toggle('on', l === now); l === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); } };
+  const locate = () => { starts = links.map(l => $(l.hash.slice(1)).getBoundingClientRect().top + scrollY); where(); };
+  addEventListener('scroll', () => { queued ||= requestAnimationFrame(where); }, { passive: true }); new ResizeObserver(locate).observe(document.body); locate();
 
   // The Projects section borrows the colour of the project under the mouse, or the one in the middle of a phone screen
   const area = $('projects'), mouse = matchMedia('(hover: hover) and (pointer: fine)').matches, tag = $('cursor');
@@ -789,7 +792,8 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     for (const off of ['pointerleave', 'click']) $('grid').addEventListener(off, () => tag.classList.remove('on'));
   } else {
     const middle = () => { let best = null, d = innerHeight * .45; for (const t of tiles) { if (t.hidden) continue; const b = t.getBoundingClientRect(), q = Math.abs((b.top + b.bottom) / 2 - innerHeight / 2); if (q < d) { d = q; best = t; } } light(best); };
-    addEventListener('scroll', middle, { passive: true });
+    // The colour changes when the scroll comes to rest. Repainting this tall section in the middle of a swipe was the biggest cause of the stutter
+    let rest = 0; addEventListener('scroll', () => { clearTimeout(rest); rest = setTimeout(middle, 140); }, { passive: true });
   }
   $('grid').addEventListener('focusin', e => light(e.target.closest('.tile')));
   addEventListener('themechange', () => { const t = lit; lit = null; light(t); });
@@ -800,8 +804,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 
   // Small scenes on the tiles: each one shows what its project does
   syncDots($('sync'), $('sync-say'));
-  const rerun = testDots($('tests'), { on: '#fff', rest: '#ffd98a', label: $('tests-n') });
-  if (mouse) $('tests').closest('.tile').addEventListener('pointerenter', rerun);
+  moduleDots($('modules'), $('modules-say'));
   new IntersectionObserver((list, o) => { for (const e of list) if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }, { threshold: .5 }).observe(document.querySelector('.sign'));
 
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText('kirbygonatice@gmail.com'); $('copy').textContent = 'Copied. Now the hard part: writing it'; } catch { $('copy').textContent = "Couldn't copy, please select it"; } setTimeout(() => { $('copy').textContent = 'Copy email'; }, 2500); };
@@ -881,7 +884,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
   show();
 }
 </script>
-<script src="track.js?v=eab5a419"></script>
-<script src="buddy.js?v=6558d1b7"></script>
+<script src="track.js?v=eed91f05"></script>
+<script src="buddy.js?v=4404d19e"></script>
 </body>
 </html>

@@ -22,6 +22,7 @@ class Dots {
     this.cv = canvas; this.g = canvas.getContext('2d'); this.colors = colors; this.n = colors.length;
     for (const k of ['x', 'y', 'vx', 'vy', 'tx', 'ty', 'nx', 'ny', 'r', 'nr', 'wait', 'dim']) this[k] = new Float32Array(this.n);
     this.dim.fill(1); this.only = null; this.pointer = null; this.push = 0; this.raf = 0; this.visible = true; this.last = 0; this.owed = 0; this.under = this.over = null;
+    const looks = new Map(); colors.forEach((c, i) => { const k = c.join(); looks.has(k) ? looks.get(k).push(i) : looks.set(k, [i]); }); this.looks = [...looks.values()]; this.dirty = true; this.odd = false;
     new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) { this.wake(); this.seen?.(); } }).observe(canvas);
     addEventListener('visibilitychange', () => this.wake());
   }
@@ -57,19 +58,32 @@ class Dots {
     const g = this.g; g.setTransform(this.k, 0, 0, this.k, 0, 0); g.clearRect(0, 0, this.w, this.h);
     if (this.under) { this.under(g); g.globalAlpha = 1; }
     const t = this.dark ? 1 : 0;
-    for (let i = 0; i < this.n; i++) {
-      if (this.r[i] < .15) continue;
-      g.globalAlpha = this.dim[i]; g.fillStyle = this.colors[i][t];
-      g.beginPath(); g.arc(this.x[i], this.y[i], this.r[i], 0, 6.284); g.fill();
+    // One fill for each color. Only dots that are fading get their own
+    for (const list of this.looks) {
+      g.fillStyle = this.colors[list[0]][t]; g.globalAlpha = 1; g.beginPath();
+      for (const i of list) { const r = this.r[i]; if (r < .15 || this.dim[i] < .985) continue; g.moveTo(this.x[i] + r, this.y[i]); g.arc(this.x[i], this.y[i], r, 0, 6.284); }
+      g.fill();
+      for (const i of list) { if (this.r[i] < .15 || this.dim[i] >= .985) continue; g.globalAlpha = this.dim[i]; g.beginPath(); g.arc(this.x[i], this.y[i], this.r[i], 0, 6.284); g.fill(); }
     }
     g.globalAlpha = 1; if (this.over) this.over(g);
   }
-  wake() { if (!this.raf && this.visible && !document.hidden) { this.last = 0; this.raf = requestAnimationFrame(t => this.frame(t)); } }
+  // When every dot is at rest, the picture is kept and only the moving light (live) is drawn on top, 30 times a second
+  paint(moving) {
+    if (!this.live) return this.draw();
+    if (moving || this.dirty || this.fading) { this.dirty = moving; this.draw(); this.kept = null; }
+    else {
+      if (this.odd = !this.odd) return;
+      if (!this.kept) { this.kept = document.createElement('canvas'); this.kept.width = this.cv.width; this.kept.height = this.cv.height; this.draw(); this.kept.getContext('2d').drawImage(this.cv, 0, 0); }
+      else { this.g.setTransform(1, 0, 0, 1, 0, 0); this.g.globalAlpha = 1; this.g.clearRect(0, 0, this.cv.width, this.cv.height); this.g.drawImage(this.kept, 0, 0); this.g.setTransform(this.k, 0, 0, this.k, 0, 0); }
+    }
+    this.live(this.g); this.g.globalAlpha = 1;
+  }
+  wake() { this.dirty = true; if (!this.raf && this.visible && !document.hidden) { this.last = 0; this.raf = requestAnimationFrame(t => this.frame(t)); } }
   frame(now) {
     this.raf = 0; if (!this.visible) return;
     this.owed = Math.min(80, this.owed + (this.last ? now - this.last : 17)); this.last = now;
     let moving = true; while (this.owed >= 16.6) { moving = this.step(); this.owed -= 16.6; }
-    this.draw(); this.each?.();
+    this.paint(moving); this.each?.();
     if (moving || this.busy) this.raf = requestAnimationFrame(t => this.frame(t));
   }
 }
@@ -163,16 +177,16 @@ function story() {
   }
 
   // ---------- which picture is showing ----------
-  const make = [nameSpots, toolSpots, projectSpots]; let stage = -1, born = false;
+  const make = [nameSpots, toolSpots, projectSpots]; let plans = [], stage = -1, born = false;
   const buttons = [...document.querySelectorAll('button[data-stage]')];
-  const reach = () => box.offsetHeight - innerHeight;
-  const stageNow = () => { const p = -box.getBoundingClientRect().top / reach(); return p < .24 ? 0 : p < .7 ? 1 : 2; };
+  let far = 1; const reach = () => far; // measured in layout(), not while scrolling
+  const stageNow = () => { const p = scrollY / reach(); return p < .24 ? 0 : p < .7 ? 1 : 2; };
   function show(next, fresh) {
     if (next === stage && !fresh) return;
     const was = stage; stage = next; box.dataset.stage = next; dots.only = null; hideTip();
     for (const b of buttons) b.setAttribute('aria-pressed', +b.dataset.stage === next);
     holder.inert = next !== 2; dots.push = next === 0 ? (phone.matches ? 55 : 110) : 0;
-    const spots = make[next]();
+    const spots = plans[next] ||= make[next]();
     if (!born) { // first visit: the commits land in the order they were made
       born = true; dots.x.set(spots.map(s => s[0])); dots.y.fill(-30); dots.tx.set(dots.x); dots.ty.fill(-30);
       dots.go(spots, i => 6 + i / N * 95 + Math.random() * 14);
@@ -189,13 +203,15 @@ function story() {
   }
 
   let w0 = 0, h0 = 0;
-  const layout = () => { dots.dark = isDark(); dots.size(); w0 = dots.w; h0 = dots.h; const s = stage < 0 ? stageNow() : stage; show(s, true); };
+  // The three arrangements are worked out ahead, while nothing else happens, and not in the middle of a swipe
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
+  const layout = () => { dots.dark = isDark(); dots.size(); far = Math.max(1, box.offsetHeight - part('.pin').offsetHeight); plans = []; const mine = plans; [0, 1, 2].forEach(i => idle(() => { if (mine === plans) plans[i] ||= make[i](); })); w0 = dots.w; h0 = dots.h; const s = stage < 0 ? stageNow() : stage; show(s, true); };
   new ResizeObserver(() => { const b = cv.getBoundingClientRect(); if (Math.abs(b.width - w0) < 1 && Math.abs(b.height - h0) < 1) return; w0 = b.width; h0 = b.height; if (born) layout(); }).observe(cv);
   dots.seen = () => { if (born) show(stageNow()); }; // after a jump straight to the top, no scroll event follows
-  let y1 = scrollY;
+  let y1 = scrollY, kick = 0, ask = 0;
   addEventListener('scroll', () => {
     const dy = Math.max(-60, Math.min(60, scrollY - y1)); y1 = scrollY; if (!born || !dots.visible) return;
-    show(stageNow()); if (!calmDots.matches) { for (let i = 0; i < N; i++) dots.vy[i] -= dy * (.02 + (i * 7919 % 97) / 97 * .05); dots.wake(); }
+    kick += dy; if (!ask) ask = requestAnimationFrame(() => { ask = 0; const by = Math.max(-60, Math.min(60, kick)); kick = 0; show(stageNow()); if (!calmDots.matches) { for (let i = 0; i < N; i++) dots.vy[i] -= by * (.02 + (i * 7919 % 97) / 97 * .05); dots.wake(); } });
   }, { passive: true });
   for (const b of buttons) b.addEventListener('click', () => scrollTo({ top: box.offsetTop + reach() * [0, .47, 1][b.dataset.stage], behavior: calmDots.matches ? 'auto' : 'smooth' }));
 
@@ -244,7 +260,7 @@ function story() {
 
 // ---------- Nexus: one dot for each automated test, checked one after another ----------
 function testDots(cv, { on, rest, unit = 2772, all = 3389, label } = {}) {
-  const g = cv.getContext('2d'); let p = calmDots.matches ? 1 : 0, raf = 0, seen = false;
+  const g = cv.getContext('2d'); let p = calmDots.matches ? 1 : 0, raf = 0, seen = false, odd = false;
   const draw = () => {
     const b = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); if (!b.width) return;
     if (cv.width !== Math.round(b.width * k)) { cv.width = Math.round(b.width * k); cv.height = Math.round(b.height * k); }
@@ -259,17 +275,39 @@ function testDots(cv, { on, rest, unit = 2772, all = 3389, label } = {}) {
     }
     if (label) label.textContent = Math.round(done).toLocaleString('en-US');
   };
-  const run = () => { cancelAnimationFrame(raf); if (calmDots.matches) return draw(); const t0 = performance.now(); const f = t => { p = Math.min(1, Math.max(0, (t - t0) / 2600)); p = p < 1 ? 1 - (1 - p) ** 2 : 1; draw(); if (p < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+  const run = () => { cancelAnimationFrame(raf); if (calmDots.matches) return draw(); const t0 = performance.now(); const f = t => { p = Math.min(1, Math.max(0, (t - t0) / 2600)); p = p < 1 ? 1 - (1 - p) ** 2 : 1; if ((odd = !odd) || p === 1) draw(); if (p < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
   new IntersectionObserver(e => { if (e[0].isIntersecting && !seen) { seen = true; run(); } }, { threshold: .4 }).observe(cv);
   new ResizeObserver(draw).observe(cv); draw(); return run;
+}
+
+// ---------- Nexus tile: six modules around one database, and what they hand to each other ----------
+function moduleDots(cv, say) {
+  const g = cv.getContext('2d'), M = [['HR', 0, 0], ['Assets', 1, 0], ['Finance', 2, 0], ['Accounting', 0, 1], ['KYC', 1, 1], ['Inventory', 2, 1]], TRIPS = [[0, 3, 'Payroll posts to the books.'], [2, 5, 'An order becomes a delivery.'], [0, 1, 'Leaving? Return the laptop first.'], [4, 2, 'One customer profile, used in sales.'], [5, 2, 'Sales pick from the real stock.']];
+  let W = 0, H = 0, t = 0, last = 0, raf = 0, visible = false; const LONG = 3.4;
+  const draw = () => {
+    if (!W) return; const k = Math.min(2, devicePixelRatio || 1); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
+    const size = Math.max(12, Math.min(16, W / 25)), pw = Math.min(W / 3 - 8, size * 7), ph = size * 2.3, at = i => [pw / 2 + 2 + M[i][1] * (W - pw - 4) / 2, M[i][2] ? H - ph / 2 - 2 : ph / 2 + 2], c = [W / 2, H / 2], trip = Math.floor(t / LONG) % TRIPS.length, [from, to, text] = TRIPS[trip], p = calmDots.matches ? .5 : Math.min(1, Math.max(0, (t % LONG - .3) / 2)), q = p * p * (3 - 2 * p);
+    g.lineWidth = 2; for (let i = 0; i < 6; i++) { const [x, y] = at(i), on = i === from || i === to; g.strokeStyle = on ? '#24d786' : '#2c5a63'; g.beginPath(); g.moveTo(x, y); g.lineTo(x, c[1]); g.lineTo(...c); g.stroke(); }
+    const [ax, ay] = at(from), [bx, by] = at(to), road = [[ax, ay], [ax, c[1]], c, [bx, c[1]], [bx, by]], len = road.slice(1).map((r, i) => Math.hypot(r[0] - road[i][0], r[1] - road[i][1])); let d = q * len.reduce((a, b) => a + b, 0), s = 0; while (s < 3 && d > len[s]) d -= len[s++];
+    const u = len[s] ? Math.min(1, d / len[s]) : 1, x = road[s][0] + (road[s + 1][0] - road[s][0]) * u, y = road[s][1] + (road[s + 1][1] - road[s][1]) * u;
+    const box = (x, y, w, h, fill, line) => { g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, 9); g.fillStyle = fill; g.fill(); if (line) { g.strokeStyle = line; g.stroke(); } };
+    g.textAlign = 'center'; g.textBaseline = 'middle'; box(...c, size * 7, size * 3, '#041120', '#24d786'); g.fillStyle = '#fff'; g.font = `800 ${size * 1.35}px Montserrat, sans-serif`; g.fillText('Nexus', c[0], c[1] + 1);
+    g.font = `700 ${size}px "Open Sans", sans-serif`; M.forEach(([name], i) => { const [x, y] = at(i), on = (i === from && p < 1) || (i === to && p >= .97); box(x, y, pw, ph, on ? '#12d27d' : '#fff'); g.fillStyle = '#0a2540'; g.fillText(name, x, y + 1); });
+    if (p > 0 && p < 1) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 6, 0, 6.284); g.fill(); g.strokeStyle = '#041120'; g.stroke(); }
+    if (say.textContent !== text) say.textContent = text;
+  };
+  const f = now => { raf = 0; if (!visible) return; t += last ? Math.min(.05, (now - last) / 1000) : 0; last = now; draw(); if (!calmDots.matches) raf = requestAnimationFrame(f); };
+  new ResizeObserver(() => { const b = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * k); cv.height = Math.round(H * k); draw(); }).observe(cv);
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; last = 0; if (visible && !raf) raf = requestAnimationFrame(f); }).observe(cv);
 }
 
 // ---------- Scribe: visits wait on the phone, then leave in order when the signal is back ----------
 function syncDots(cv, say) {
   const g = cv.getContext('2d'), n = 7; let t = 0, raf = 0, last = 0, visible = false;
   const ease = p => p < 0 ? 0 : p > 1 ? 1 : p * p * (3 - 2 * p);
+  let W = 0, H = 0; const measure = () => { const b = cv.getBoundingClientRect(); W = b.width; H = b.height; draw(); };
   const draw = () => {
-    const b = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), W = b.width, H = b.height; if (!W) return;
+    const k = Math.min(2, devicePixelRatio || 1); if (!W) return;
     if (cv.width !== Math.round(W * k)) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); }
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
     const pw = Math.min(W * .2, H * .46), ph = Math.min(H * .86, pw * 1.75), px = W * .1, sx = W * .9 - pw * 1.1, y = (H - ph) / 2, r = Math.min(ph / (n * 2.9), 9);
@@ -286,8 +324,8 @@ function syncDots(cv, say) {
     g.globalAlpha = 1; const text = t > 4.2 && t < 9.7 ? 'Signal is back. Sent in order.' : 'No signal. Saved on the phone.'; if (say.textContent !== text) say.textContent = text;
   };
   const f = now => { raf = 0; if (!visible) return; t += last ? Math.min(.05, (now - last) / 1000) : 0; last = now; if (t > 10.4) t = 0; draw(); raf = requestAnimationFrame(f); };
-  new ResizeObserver(draw).observe(cv);
-  if (calmDots.matches) { t = 3.9; return draw(); }
+  new ResizeObserver(measure).observe(cv);
+  if (calmDots.matches) { t = 3.9; return measure(); }
   new IntersectionObserver(e => { visible = e[0].isIntersecting; last = 0; if (visible && !raf) raf = requestAnimationFrame(f); }).observe(cv);
 }
 
@@ -309,7 +347,9 @@ function brainMap() {
   const probe = document.createElement('canvas').getContext('2d');
   const HOME = { work:[290,150], haven:[96,120], fixes:[220,90], standards:[150,80], skills:[178,176], ai:[262,70], projects:[96,190], me:[272,250] };
 
-  function brainSpots() {
+  // Working out the brain takes a moment, so it is done once, before you get there
+  let ready = null; const brainSpots = () => { const key = dots.w + 'x' + dots.h; if (ready?.key !== key) ready = { key, spots: shapeBrain() }; return ready.spots; };
+  function shapeBrain() {
     const W = dots.w, H = dots.h, side = phone.matches ? 14 : 300, box = { x: side, y: 16, w: W - side - (phone.matches ? 14 : 40), h: H - 32 };
     const s = Math.min(box.w / 366, box.h / 296), ox = box.x + (box.w - 366 * s) / 2 - 18 * s, oy = box.y + (box.h - 296 * s) / 2 - 20 * s; area = { s, ox, oy };
     const cells = gap => { const out = []; let odd = 0; for (let y = 16; y < 316; y += gap * .866, odd ^= 1) for (let x = 10 + odd * gap / 2; x < 390; x += gap) if (probe.isPointInPath(OUT, x, y)) out.push([x, y]); return out; };
@@ -347,19 +387,22 @@ function brainMap() {
   }
 
   // ---------- lines, the outline and the light that follows links ----------
-  let picked = -1, group = -1, outline = 0, walk = [], step = 0, rest = 60;
+  let picked = -1, group = -1, outline = 0, walk = [], step = 0, rest = 60, beatAt = 0;
   const root = notes.reduce((best, _, i) => deg[i] > deg[best] ? i : best, 0);
   const near = i => picked < 0 ? (group < 0 || notes[i][0] === group) : i === picked || next[picked].includes(i);
   dots.under = g => {
-    outline += ((mode === 'brain' ? 1 : 0) - outline) * .08;
+    const to = mode === 'brain' ? 1 : 0; outline += (to - outline) * .08; dots.fading = Math.abs(to - outline) > .01; if (!dots.fading) outline = to;
     if (area && outline > .02) { g.save(); g.translate(area.ox, area.oy); g.scale(area.s, area.s); g.lineCap = g.lineJoin = 'round'; g.globalAlpha = outline; g.fillStyle = '#ffffff0a'; g.fill(OUT); g.strokeStyle = '#ffffff38'; g.lineWidth = 2; g.stroke(OUT); g.strokeStyle = '#ffffff1f'; g.lineWidth = 3; g.stroke(FOLDS); g.restore(); }
     const line = (list, color, alpha, width) => { g.globalAlpha = alpha; g.strokeStyle = color; g.lineWidth = width; g.beginPath(); for (const [a, b] of list) { if (dots.r[a] < .2 || dots.r[b] < .2) continue; g.moveTo(dots.x[a], dots.y[a]); g.lineTo(dots.x[b], dots.y[b]); } g.stroke(); };
     const quiet = picked >= 0 || group >= 0; line(links, '#cfd3ff', quiet ? .05 : .15, 1);
     if (quiet) line(links.filter(([a, b]) => picked >= 0 ? a === picked || b === picked : notes[a][0] === group || notes[b][0] === group), picked >= 0 ? groups[notes[picked][0]].color : groups[group].color, picked >= 0 ? .9 : .4, picked >= 0 ? 1.8 : 1.2);
-    // an agent reading: start at the busiest note, follow a few links, start again
-    if (calmDots.matches || quiet) return;
-    if (!walk.length) { if (rest-- > 0) return; walk = [root]; for (let k = 0; k < 5; k++) { const from = walk[walk.length - 1], list = next[from].filter(j => !walk.includes(j) && next[j].length); if (!list.length) break; walk.push(list[Math.floor(Math.random() * list.length)]); } step = 0; }
-    step += .022; const k = Math.floor(step), p = step - k, a = walk[k], b = walk[k + 1];
+  };
+  // an agent reading: start at the busiest note, follow a few links, start again
+  dots.live = g => {
+    if (calmDots.matches || picked >= 0 || group >= 0) return;
+    const now = performance.now(), beat = Math.min(4, (now - (beatAt || now)) / 16.7); beatAt = now;
+    if (!walk.length) { if ((rest -= beat) > 0) return; walk = [root]; for (let k = 0; k < 5; k++) { const from = walk[walk.length - 1], list = next[from].filter(j => !walk.includes(j) && next[j].length); if (!list.length) break; walk.push(list[Math.floor(Math.random() * list.length)]); } step = 0; }
+    step += .022 * beat; const k = Math.floor(step), p = step - k, a = walk[k], b = walk[k + 1];
     if (b === undefined) { walk = []; rest = 50; return; }
     for (let q = 0; q <= k; q++) { g.globalAlpha = Math.max(0, .75 - (step - q) * .16); g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.beginPath(); const u = walk[q], w = walk[q + 1], e = q === k ? p : 1; g.moveTo(dots.x[u], dots.y[u]); g.lineTo(dots.x[u] + (dots.x[w] - dots.x[u]) * e, dots.y[u] + (dots.y[w] - dots.y[u]) * e); g.stroke(); }
     g.globalAlpha = 1; g.fillStyle = '#fff'; g.shadowColor = '#fff'; g.shadowBlur = 14; g.beginPath(); g.arc(dots.x[a] + (dots.x[b] - dots.x[a]) * p, dots.y[a] + (dots.y[b] - dots.y[a]) * p, 3.6, 0, 6.284); g.fill(); g.shadowBlur = 0;
@@ -387,6 +430,7 @@ function brainMap() {
   const birth = () => { born = true; const far = new Array(N).fill(9), line = [root]; far[root] = 0; for (let q = 0; q < line.length; q++) for (const j of next[line[q]]) if (far[j] === 9) { far[j] = far[line[q]] + 1; line.push(j); }
     const spots = brainSpots(); for (let i = 0; i < N; i++) { dots.x[i] = dots.tx[i] = spots[root][0]; dots.y[i] = dots.ty[i] = spots[root][1]; dots.r[i] = 0; } dots.busy = !calmDots.matches; for (const m of modes) m.setAttribute('aria-pressed', m.dataset.brainMode === mode); dots.go(spots, i => 8 + Math.min(far[i], 6) * 20 + Math.random() * 22); };
   new ResizeObserver(() => { const b = cv.getBoundingClientRect(); if (!b.width || (Math.abs(b.width - w0) < 1 && Math.abs(b.height - h0) < 1)) return; w0 = b.width; h0 = b.height; dots.size(); if (born) arrange(true); }).observe(cv);
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { if (!born) { dots.size(); if (dots.w) brainSpots(); } });
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); dots.size(); birth(); } }, { threshold: .25 }).observe(cv);
 }
 
