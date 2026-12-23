@@ -34,7 +34,11 @@
     up: ['To the cloud! The real one!', 'Finally, a promotion!', 'I can see my commits from here!'],
     left: ['Git revert! Git revert!', 'Ctrl+Z! Ctrl+Z!', 'We\'re going back? I just got here!'],
     right: ['Fast-forward merge!', 'Shipping it!', 'No speed limit in this browser!']
-  }, SOFT = ['Soft landing. No rollback needed.', 'Now I have to fold this thing.'], RISE = ['Balloons. The stairs are still in the backlog.', 'Going up! Hold my crown.', 'Back to work. The scenic way.'];
+  }, SOFT = ['Soft landing. No rollback needed.', 'Now I have to fold this thing.'], RISE = { // his ways back up, in turns
+    boots: ['Thrusters on! Tested once, by accident.', 'Boots online. Battery at 3%.', 'Please stand clear of the CEO.'],
+    swing: ['I saw this in a movie. Twice.', 'Rope, don\'t fail me now!', 'Who needs an elevator?'],
+    balloons: ['Balloons. The stairs are still in the backlog.', 'Going up! Hold my crown.', 'Back to work. The scenic way.']
+  };
   const pickFrom = (list, k) => list[k % list.length];
 
   // ---------- style: shared by the home page, Scribe and Nexus ----------
@@ -45,6 +49,7 @@
 #buddy{position:absolute;left:0;top:0;width:100%;height:100%;padding:0;margin:0;border:0;background:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #buddy.held{cursor:grabbing}#buddy.loose{position:fixed;z-index:9;right:auto;bottom:auto}#buddy:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
 #buddy canvas{position:absolute;left:50%;bottom:calc(-22*var(--u));width:calc(60*var(--u));height:calc(78*var(--u));margin-left:calc(-30*var(--u));image-rendering:pixelated;pointer-events:none;transform-origin:50% 34%}
+#buddy-rope{position:fixed;left:0;top:0;z-index:8;height:4px;margin-top:-2px;transform-origin:0 50%;pointer-events:none;background:repeating-linear-gradient(100deg,#c99a5b 0 5px,#8a5a36 5px 8px);box-shadow:0 0 0 1px #15121d}#buddy-rope[hidden]{display:none}#buddy-rope::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#c9ced8;border:3px solid #15121d}
 #buddy-say{position:absolute;z-index:8;width:max-content;max-width:min(300px,calc(100vw - 40px));padding:12px 16px;border-radius:16px;border:2px solid #171625;background:#fff;color:#171625;font:600 15px/1.45 var(--body,'Open Sans',sans-serif);letter-spacing:0;text-align:left}
 #buddy-say.loose{position:fixed!important}#buddy-say[hidden]{display:none}#buddy-say button{display:block;min-height:40px;margin:8px 0 0;padding:0 16px;border:0;border-radius:99px;background:#171625;color:#fff;font:inherit;cursor:pointer}#buddy-say button:hover{background:#4a4660}`;
   document.head.append(style);
@@ -61,7 +66,7 @@
   const puff = (n, x, y, c, up = 1) => { if (!calm.matches) for (let i = 0; i < n; i++) bits.push([x + (Math.random() - .5) * 10, y, (Math.random() - .5) * 26, -Math.random() * 12 * up, .45 + Math.random() * .3, c]); };
 
   function paint(s) {
-    const { t, arms = 'down', eyes = 'open', mouth = 'smile', legs = 'stand', prop, crown = 0, long = 0, mode, stars, light, flip, open = 0, cape = 0, wind = 0, balloons = 0 } = s, fast = Math.floor(t * 14) % 2, mid = Math.floor(t * 7) % 2;
+    const { t, arms = 'down', eyes = 'open', mouth = 'smile', legs = 'stand', prop, crown = 0, long = 0, mode, stars, light, flip, open = 0, cape = 0, wind = 0, balloons = 0, boots = 0 } = s, fast = Math.floor(t * 14) % 2, mid = Math.floor(t * 7) % 2;
     g.clearRect(0, 0, W, H);
     // behind him
     if (mode === 'jetpack') { r(-1, 9, 5, 10, '#c9ced8'); r(12, 9, 5, 10, '#aab1bf'); r(-1, 11, 5, 2, '#e0405a'); r(12, 11, 5, 2, '#e0405a'); r(0, 19, 3, 2, '#5b6272'); r(13, 19, 3, 2, '#5b6272'); }
@@ -74,13 +79,15 @@
     r(5, 17 - Math.max(0, a), 3, 5 + Math.max(0, a), PANTS); r(8, 17 - Math.max(0, -a), 3, 5 + Math.max(0, -a), PANTS);
     for (let y = 0; y < L; y++) { const w = Math.round(wob * Math.sin(y / Math.max(1, L) * 3.1)); r(5 + w, 22 + y, 3, 1, y % 4 < 2 ? PANTS : PANTS2); r(8 - w, 22 + y, 3, 1, y % 4 < 2 ? PANTS2 : PANTS); }
     r(7, 17, 1, 5, PANTS2); r(10, 17, 1, 5, PANTS2); r(4 - (a > 0 ? 1 : 0), 22 + L - Math.max(0, a), 4, 2, SHOE); r(8 + (a < 0 ? 1 : 0), 22 + L - Math.max(0, -a), 4, 2, SHOE);
+    if (boots) { r(4, 20 - Math.max(0, a), 4, 4, '#dfe4ee'); r(8, 20 - Math.max(0, -a), 4, 4, '#b8c0cf'); r(4, 21, 8, 1, '#e0405a'); }
     // body
     r(4, 10, 8, 7, SUIT); r(10, 10, 2, 7, SUIT2); r(4, 10, 8, 1, '#262632'); r(6, 10, 4, 1, '#fff'); r(7, 11, 2, 1, '#fff'); r(7, 11, 2, 4, '#d0303a'); r(7, 15, 2, 1, '#92222a'); r(4, 16, 8, 1, '#191c2c');
     // arms: each hand's place is kept for the props
     const down = x => { r(x, 11, 2, 5, x < 8 ? SUIT : SUIT2); r(x, 16, 2, 1, SKIN); }, up = (x, k = 0) => { r(x, 4 - k, 2, 7 + k, x < 8 ? SUIT : SUIT2); r(x, 3 - k, 2, 1, SKIN); }, side = (x, y = 11) => { r(x < 8 ? -2 : 12, y, 6, 2, x < 8 ? SUIT : SUIT2); r(x < 8 ? -3 : 18, y, 1, 2, SKIN); };
     if (arms === 'up') { up(2); up(12); } else if (arms === 'flail') { if (mid) { up(2, 1); side(12, 9); } else { side(2, 9); up(12, 1); } } else if (arms === 'side') { side(2, 10 + fast); side(12, 10 + (1 - fast)); }
-    else if (arms === 'reach') { down(2); up(12, 8); } else if (arms === 'fly') { up(2, 2); up(12, 2); } else if (arms === 'hug') { r(3, 12, 10, 2, SUIT2); r(4, 12, 2, 2, SKIN); r(10, 12, 2, 2, SKIN); }
+    else if (arms === 'reach') { down(2); up(12, 8); } else if (arms === 'fly') { up(2, 2); up(12, 2); } else if (arms === 'jet') { r(1, 11, 3, 2, SUIT); r(-1, 12, 3, 2, SUIT); r(12, 11, 3, 2, SUIT2); r(14, 12, 3, 2, SUIT2); } else if (arms === 'hug') { r(3, 12, 10, 2, SUIT2); r(4, 12, 2, 2, SKIN); r(10, 12, 2, 2, SKIN); }
     else if (arms === 'wave') { down(2); up(12, mid); } else if (arms === 'hold') { down(2); up(12); } else { down(2); down(12); }
+    if (boots) { r(-2, 14, 3, 3, '#dfe4ee'); r(15, 14, 3, 3, '#b8c0cf'); }
     // head
     r(7, 9, 2, 1, SKIN2); r(4, 1, 8, 9, SKIN); r(3, 2, 10, 7, SKIN); r(11, 2, 2, 7, SKIN2); r(4, 9, 8, 1, SKIN2);
     const E = '#2a1f2a';
@@ -116,6 +123,8 @@
     if (balloons > .5) for (const [x, y, b] of [[-2, -13, 3], [18, -14, 13], [8, -20, 12]]) for (let q = y; q < 2; q++) f(x + (b - x) * (q - y) / (2 - y), q, 1, 1, light ? '#d9d6ea' : '#15121d');
     // the wind shows which way he is going: it always blows past him from the front
     if (wind > .1) for (let i = 0; i < 6; i++) { const q = ((t * 110 + i * 23) % 60) / 60, y = open > .3 ? 38 - q * 40 : -12 + q * 52; out.globalAlpha = wind * Math.sin(q * 3.14) * .8; f([-13, 25, -7, 20, -17, 29][i], y, 1, 6, light ? '#d9d6ea' : '#6b6783'); } out.globalAlpha = 1;
+    // thrusters: two in the boots, two in the gloves. The harder he climbs, the longer they burn
+    if (boots) for (const [x, y, w, k] of [[4, 24, 3, 1], [9, 24, 3, 1], [-2, 17, 3, .55], [15, 17, 3, .55]]) { const h = Math.max(2, Math.round((3 + boots * 11 + Math.random() * 4) * k)); f(x, y, w, h, '#2f8fff'); f(x, y, w, Math.ceil(h * .65), '#7fe3ff'); f(x + 1, y, 1, Math.ceil(h * .5), '#fff'); }
     if (stars) for (let i = 0; i < 3; i++) { const q = t * 5 + i * 2.09, x = 8 + Math.cos(q) * 10, y = -7 + Math.sin(q) * 3; f(x - 1, y, 3, 1, '#ffd047'); f(x, y - 1, 1, 3, '#ffd047'); }
     if (mode === 'panic') { f(-1 - mid, 2 + fast, 1, 2, '#58b7f2'); f(16 + mid, 1 + fast, 1, 2, '#58b7f2'); }
     if (s.sleep) { f(15, -4 - mid * 2, 3, 1, '#8c9dff'); f(16, -3 - mid * 2, 1, 1, '#8c9dff'); f(15, -2 - mid * 2, 3, 1, '#8c9dff'); }
@@ -135,7 +144,7 @@
   if (!spots.length) return;
 
   const say = Object.assign(document.createElement('div'), { id: 'buddy-say', hidden: true }); say.setAttribute('role', 'status');
-  let here = null, mode = 'idle', t = 0, last = 0, raf = 0, x = 0, y = 0, vx = 0, vy = 0, turn = 0, turnV = 0, crown = 0, crownV = 0, long = 0, longV = 0, squash = 0, hop = 1, stars = 0, wait = 0, still = 0, act = 'panic', fuel = 1, taps = {}, hold = null, bag = [], hush = 0, light = false, flip = false, way = null, slow = 0, open = 0, cape = 0, wind = 0, chute = false, ground = null, balloons = 0, said = {}, quietTill = 0;
+  let here = null, mode = 'idle', t = 0, last = 0, raf = 0, x = 0, y = 0, vx = 0, vy = 0, turn = 0, turnV = 0, crown = 0, crownV = 0, long = 0, longV = 0, squash = 0, hop = 1, stars = 0, wait = 0, still = 0, act = 'panic', fuel = 1, taps = {}, hold = null, bag = [], hush = 0, light = false, flip = false, way = null, slow = 0, open = 0, cape = 0, wind = 0, chute = false, ground = null, balloons = 0, via = 'boots', ways = [], up = 0, burn = 0, hops = null, hook = null, said = {}, quietTill = 0;
   const unit = () => (here ? parseFloat(getComputedStyle(here.spot).getPropertyValue('--u')) : 3) || 3;
   const home = () => here.spot.getBoundingClientRect();
   const loose = on => { buddy.classList.toggle('loose', on); say.classList.toggle('loose', on); if (!on) { buddy.style.cssText = ''; } };
@@ -155,7 +164,10 @@
   const quiet = () => { say.hidden = true; clearTimeout(hush); };
   function placeSay() {
     if (say.hidden) return;
-    if (say.classList.contains('loose')) { const b = buddy.getBoundingClientRect(), w = say.offsetWidth, h = say.offsetHeight, above = b.top - h - unit() * (9 + (open > .05 || mode === 'rise' ? 20 : 0)); say.style.cssText = `left:${Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2))}px;top:${above > 8 ? above : Math.min(innerHeight - h - 8, b.bottom + unit() * 6)}px`; return; }
+    if (say.classList.contains('loose')) { const b = buddy.getBoundingClientRect(), w = say.offsetWidth, h = say.offsetHeight;
+      // While he swings, the rope is above him, so the text goes below, or beside him when the menu is in the way
+      if (mode === 'rise' && via === 'swing') { const m = $('.menu')?.getBoundingClientRect(), end = (m && m.top > innerHeight / 2 ? m.top : innerHeight) - h - 8, low = b.bottom + unit() * 6, side = low > end, left = !side ? b.left + b.width / 2 - w / 2 : b.left > innerWidth / 2 ? b.left - w - 12 : b.right + 12; say.style.cssText = `left:${Math.max(8, Math.min(innerWidth - w - 8, left))}px;top:${Math.min(low, end)}px`; return; }
+      const above = b.top - h - unit() * (9 + (open > .05 || (mode === 'rise' && via === 'balloons') ? 20 : 0)); say.style.cssText = `left:${Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2))}px;top:${above > 8 ? above : Math.min(innerHeight - h - 8, b.bottom + unit() * 6)}px`; return; }
     if (inFlow()) { say.style.cssText = 'position:static;margin:14px 0 18px'; return; }
     // Beside him if there is room, or else above the heading. Never on top of text
     const B = here.box.getBoundingClientRect(), s = home(), free = B.right - s.right - 14, w = Math.min(300, say.scrollWidth + 4);
@@ -204,13 +216,38 @@
   // The bottom of the screen, or the top of the menu where the menu is down there
   const lowest = () => { const m = $('.menu')?.getBoundingClientRect(), h = home().height; return (m && m.top > innerHeight / 2 ? m.top - 3 : innerHeight - 24) - h; };
   const floorY = () => { if (ground !== null) return ground; const s = home(); return s.bottom > innerHeight - 6 || s.bottom < 60 ? lowest() : s.top; };
+  // The swing: he throws a rope, swings up to one side, throws the next one, and the last swing ends on his spot.
+  // Every stop is kept as a distance from his spot, so scrolling in between doesn't make him miss it
+  const rope = Object.assign(document.createElement('i'), { id: 'buddy-rope', hidden: true });
+  function swing(d, s) {
+    const u = unit(), wide = buddy.offsetWidth;
+    if (!hops) {
+      const X = x - s.left, Y = y - s.top, n = Y < 130 ? 1 : Y < 400 ? 2 : 3, reach = Math.min(150, innerWidth * .24), first = x + wide / 2 < innerWidth / 2 ? 1 : -1;
+      hops = { at: [[X, Y]], i: 0, p: 0, done: false };
+      for (let i = 1; i < n; i++) hops.at.push([Math.max(8, Math.min(innerWidth - wide - 8, s.left + X * (1 - i / n) + reach * (i % 2 ? first : -first))) - s.left, Y * (1 - i / n)]);
+      hops.at.push([0, 0]);
+    }
+    const a = hops.at[hops.i], b = hops.at[hops.i + 1], long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    hops.p = Math.min(1, hops.p + d / Math.max(.75, Math.min(1.15, long / 260))); const p = hops.p, go = Math.max(0, (p - .14) / .86), e = go * go * (3 - 2 * go);
+    x = s.left + a[0] + (b[0] - a[0]) * e; y = s.top + a[1] + (b[1] - a[1]) * e + Math.sin(go * Math.PI) * Math.min(46, long * .2);
+    // the hook sits above the middle of the swing, and he hangs in line with the rope
+    const hx = s.left + (a[0] + b[0]) / 2 + wide / 2, hy = s.top + Math.min(a[1], b[1]) - 46 * u, px = x + wide / 2, py = y + 1.5 * u, want = Math.max(-62, Math.min(62, Math.atan2(hx - px, py - hy) * 57.3));
+    turn += (want * Math.min(1, p / .2) * (hops.i === hops.at.length - 2 ? Math.min(1, (1 - p) / .2) : 1) - turn) * Math.min(1, d * 12);
+    hook = [hx, hy, Math.min(1, p / .14)]; vx = vy = 0;
+    if (p >= 1) { if (hops.i < hops.at.length - 2) { hops.i++; hops.p = 0; } else hops.done = true; }
+  }
+  function drawRope() {
+    const on = mode === 'rise' && via === 'swing' && hook && hops; rope.hidden = !on; if (!on) return; if (rope.parentNode !== here.spot) here.spot.append(rope);
+    const u = unit(), q = turn / 57.3, hx = x + buddy.offsetWidth / 2 + Math.cos(q) * 5 * u, hy = y + 1.5 * u + Math.sin(q) * 5 * u, dx = hook[0] - hx, dy = hook[1] - hy;
+    rope.style.width = Math.hypot(dx, dy) * hook[2] + 'px'; rope.style.transform = `translate(${hx - base[0]}px,${hy - base[1]}px) rotate(${Math.atan2(dy, dx)}rad)`;
+  }
   function step(d) {
     t += d; const u = unit(); for (let i = bits.length; i--;) { const b = bits[i]; b[0] += b[2] * d; b[1] += b[3] * d; if ((b[4] -= d) <= 0) bits.splice(i, 1); }
     squash += (0 - squash) * Math.min(1, d * 9); stars = Math.max(0, stars - (mode === 'drag' ? 0 : d));
     // the crown has its own gravity, so it always arrives late
     if (mode === 'fly' || crown < 0) { const fallV = mode === 'fly' ? vy / u : 0; crownV += (mode === 'fly' ? 150 : 320) * d; crown += (crownV - fallV) * d; if (crown < -16) { crown = -16; crownV = fallV; } if (crown >= 0) { crown = 0; crownV = mode === 'fly' ? fallV : Math.abs(crownV) > 60 ? -crownV * .35 : 0; if (crownV < 0) crown = -.5; } }
     const ease = (now, to, k) => Math.abs(to - now) < .01 ? to : now + (to - now) * Math.min(1, d * k), flying = mode === 'drag' && way && way !== 'down';
-    open = ease(open, (mode === 'drag' && way === 'down') || chute ? 1 : 0, 11); balloons = ease(balloons, mode === 'rise' ? 1 : 0, 9); cape = ease(cape, flying && act !== 'jetpack' && act !== 'wings' && act !== 'stretch' ? 1 : 0, 9); wind = calm.matches ? 0 : ease(wind, mode === 'drag' && way ? Math.min(1, Math.hypot(vx, vy) / 500) : chute ? .5 : 0, 8);
+    open = ease(open, (mode === 'drag' && way === 'down') || chute ? 1 : 0, 11); balloons = ease(balloons, mode === 'rise' && via === 'balloons' ? 1 : 0, 9); cape = ease(cape, flying && act !== 'jetpack' && act !== 'wings' && act !== 'stretch' ? 1 : 0, 9); wind = calm.matches ? 0 : ease(wind, mode === 'drag' && way ? Math.min(1, Math.hypot(vx, vy) / 500) : chute ? .5 : 0, 8);
     const wantLong = way !== 'down' && mode === 'drag' && act === 'stretch' ? Math.min(20, 4 + Math.hypot(vx, vy) / 60) : 0; longV += ((wantLong - long) * 190 - longV * 11) * d; long = Math.max(0, long + longV * d);
     if (mode === 'drag') {
       const b = buddy.getBoundingClientRect(), nx = hold.x - b.width / 2, ny = Math.min(innerHeight - b.height * .6, hold.y - u * 5), ox = x, oy = y, ease = Math.min(1, d * 22); x += (nx - x) * ease; y += (ny - y) * ease;
@@ -232,12 +269,18 @@
       if (x < 4 || x > innerWidth - wide - 4) { x = Math.max(4, Math.min(innerWidth - wide - 4, x)); vx *= -.6; }
       if (y < 4 && vy < 0) { y = 4; vy *= -.3; }
       if (y >= down && vy >= 0) { y = down; const hard = vy; squash = Math.min(.45, hard / 2200); puff(Math.min(10, 3 + hard / 110 | 0), 8, 23, '#b9bdc9'); if (hard > 520 && act !== 'wings') { vy = -hard * .32; vx *= .6; crownV = -40; } else { if (hard > 300 || stars) stars = Math.max(stars, 1.5); vx = vy = 0; turn = turnV = 0; mode = 'dizzy'; wait = stars ? 1.5 : .7; talk(pickFrom(chute ? SOFT : DRAG[act][1], Math.floor(Math.random() * 9)), null, 4200); chute = false; } }
-    } else if (mode === 'dizzy') { y = floorY(); wait -= d; if (wait <= 0) { stars = 0; vx = vy = 0; if (y - home().top > 24) { mode = 'rise'; talk(pickFrom(RISE, said.rise = (said.rise ?? -1) + 1), null, 60000); } else { mode = 'walk'; ground = null; } } }
+    } else if (mode === 'dizzy') { y = floorY(); wait -= d; if (wait <= 0) { stars = 0; vx = vy = 0; if (y - home().top > 24) { mode = 'rise'; if (!ways.length) ways = ['balloons', 'swing', 'boots']; via = ways.pop(); up = 0; burn = .15; hops = null; talk(pickFrom(RISE[via], said[via] = (said[via] ?? -1) + 1), null, 60000); } else { mode = 'walk'; ground = null; } } }
     else if (mode === 'rise') {
       const s = home(), dx = s.left - x, dy = s.top - y, top = Math.max(170, Math.min(420, Math.abs(dy) * 1.1));
-      if (balloons > .8) { vy += (Math.max(-top, dy * 4) - vy) * Math.min(1, d * 4); vx += (Math.max(-260, Math.min(260, dx * 2.2)) - vx) * Math.min(1, d * 4); }
-      x += vx * d; y += vy * d; turnV += ((vx * .07 + Math.sin(t * 3) * 5 - turn) * 60 - turnV * 8) * d; turn += turnV * d;
-      if (s.bottom < -40 || s.top > innerHeight + 40 || (Math.abs(dx) < 3 && Math.abs(dy) < 3)) { ground = null; turn = turnV = vx = vy = 0; loose(false); mode = 'idle'; still = 0; squash = .16; quiet(); puff(8, 8, -18, '#e0405a'); follow(); }
+      up += d;
+      if (via === 'swing') swing(d, s);
+      else if (via === 'boots') { // he shakes while they warm up, then goes
+        const go = up > .55, fast = Math.max(320, Math.min(760, Math.abs(dy) * 1.9));
+        if (go) { vy += (Math.max(-fast, dy * 5) - vy) * Math.min(1, d * 5); vx += (Math.max(-420, Math.min(420, dx * 3.2)) - vx) * Math.min(1, d * 5); } else { vx = Math.sin(t * 70) * 40; vy = -14; }
+        burn += ((go ? Math.min(1, .3 + Math.hypot(vx, vy) / 500) : .3) - burn) * Math.min(1, d * 10); if (Math.random() < d * (go ? 30 : 18)) puff(1, 8, 32, '#c4cad8', -1.6);
+      } else if (balloons > .8) { vy += (Math.max(-top, dy * 4) - vy) * Math.min(1, d * 4); vx += (Math.max(-260, Math.min(260, dx * 2.2)) - vx) * Math.min(1, d * 4); }
+      if (via !== 'swing') { x += vx * d; y += vy * d; turnV += ((via === 'boots' ? (up > .55 ? Math.max(-40, Math.min(40, vx * .12)) : 0) - turn : vx * .07 + Math.sin(t * 3) * 5 - turn) * 60 - turnV * 8) * d; turn += turnV * d; }
+      if (s.bottom < -40 || s.top > innerHeight + 40 || (via === 'swing' ? hops.done : up > .6 && Math.abs(dx) < 3 && Math.abs(dy) < 3)) { ground = null; turn = turnV = vx = vy = 0; loose(false); mode = 'idle'; still = 0; squash = .16; quiet(); if (via === 'balloons') puff(8, 8, -18, '#e0405a'); else puff(6, 8, 23, '#b9bdc9'); follow(); }
     }
     else if (mode === 'walk') {
       const s = home(), far = s.left - x, pace = Math.max(150, Math.abs(far) * 1.6) * d; y += (floorY() - y) * Math.min(1, d * 12); flip = far < 0;
@@ -246,14 +289,15 @@
     else still += d;
   }
   function show() {
-    const s = { t, crown, long, light, flip, mode: null, stars: stars > 0, fuel, open, cape, wind, balloons };
+    const s = { t, crown, long, light, flip, mode: null, stars: stars > 0, fuel, open, cape, wind, balloons, boots: mode === 'rise' && via === 'boots' ? burn : 0 };
     if (mode === 'drag' || mode === 'fly') { s.mode = act; s.legs = 'kick'; s.mouth = 'yell'; s.eyes = stars ? 'x' : act === 'tickle' ? 'laugh' : act === 'jetpack' && fuel === 1 ? 'open' : 'wide'; s.arms = { panic: 'flail', jetpack: 'fly', wings: 'side', tickle: 'hug', stretch: 'up' }[act]; if (act === 'jetpack' && fuel === 1) s.mouth = 'smile'; if (mode === 'fly' && act === 'tickle') s.mode = null;
       if (way === 'down' || chute) { s.mode = null; s.arms = 'up'; s.eyes = stars ? 'x' : 'wide'; s.mouth = chute ? 'smile' : 'oh'; s.legs = chute ? 'stand' : 'kick'; } else if (way && !stars) { if (act !== 'jetpack' && act !== 'wings') s.mode = null; s.arms = 'reach'; s.eyes = 'open'; s.mouth = way === 'left' ? 'yell' : 'smile'; } }
-    else if (mode === 'dizzy') { s.eyes = stars ? 'x' : 'open'; s.mouth = 'oh'; } else if (mode === 'walk') { s.legs = 'walk'; } else if (mode === 'rise') { s.arms = 'up'; s.legs = balloons > .8 ? 'kick' : 'stand'; }
+    else if (mode === 'dizzy') { s.eyes = stars ? 'x' : 'open'; s.mouth = 'oh'; } else if (mode === 'walk') { s.legs = 'walk'; } else if (mode === 'rise') { s.arms = via === 'balloons' ? 'up' : via === 'swing' ? 'reach' : 'jet'; s.legs = via === 'swing' || balloons > .8 ? 'kick' : 'stand'; if (via === 'swing') s.mouth = 'yell'; }
     else { s.prop = here.prop; s.arms = here.prop === 'shades' ? 'down' : here.prop === 'nails' ? 'up' : here.prop ? 'hold' : mode === 'hop' ? 'up' : !say.hidden && still < 1.6 ? 'wave' : 'down'; s.sleep = still > 25 && !here.prop; s.eyes = s.sleep || (t % 3.4 > 3.25) ? 'shut' : here.prop === 'nails' ? 'laugh' : 'open'; }
     paint(s);
     const wild = act === 'tickle' && mode === 'drag' && !way ? Math.sin(t * 60) * 3 : 0, u = unit(), lift = mode === 'hop' ? (hop < .55 && here.fresh ? (1 - hop / .55) * 33 : -Math.sin(Math.max(0, here.fresh ? (hop - .55) / .45 : (hop - .45) / .55) * Math.PI) * 7) * u : 0;
     if (buddy.classList.contains('loose')) buddy.style.transform = `translate(${x - base[0]}px,${y - base[1]}px)`;
+    drawRope();
     cv.style.transform = `translateY(${lift}px) rotate(${turn + wild}deg)` + (squash > .01 ? ` translateY(${squash * 14 * u}px) scale(${1 + squash * .7},${1 - squash})` : '');
     buddy.style.clipPath = mode === 'hop' && here.fresh ? 'inset(-300px -300px 0)' : ''; if (say.classList.contains('loose')) placeSay();
   }
@@ -279,5 +323,5 @@
   new MutationObserver(() => { if (here) { light = dark(); show(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   document.addEventListener('click', e => { if (!say.hidden && !e.target.closest('#buddy,#buddy-say')) quiet(); });
   spots[0].spot.append(buddy); here = null; follow();
-  window.pixelMe = { get mode() { return mode; }, get act() { return act; }, get way() { return way; }, get chute() { return chute; }, get here() { return here?.id; }, next(a) { bag.push(a); } }; // for testing: pixelMe.next('jetpack')
+  window.pixelMe = { get mode() { return mode; }, get act() { return act; }, get way() { return way; }, get chute() { return chute; }, get here() { return here?.id; }, next(a) { bag.push(a); }, rise(a) { ways.push(a); } }; // for testing: pixelMe.next('jetpack'), and pixelMe.rise('swing') for the way back up
 })();
