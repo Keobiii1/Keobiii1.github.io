@@ -16,12 +16,12 @@
 <style>
 @property --tint{syntax:"<color>";inherits:false;initial-value:#ffffff00}
 :root{color-scheme:light;--bg:#e7eaf7;--ink:#171625;--soft:#525770;--card:#f7f8fe;--line:#bfc5dc;--faint:#17162514;--wl:.925;--wc:.05;
- --haven:#ac2666;--scribe:#7c12d0;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
+ --haven:#ac2666;--scribe:#7c12d0;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;--volleyball:#5c6300;--compressor:#2d3291;
  --head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}
+ --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6;--volleyball:#dde35a;--compressor:#b1b5ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}}
+ --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6;--volleyball:#dde35a;--compressor:#b1b5ff}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 /* The faint dots are the commits I haven't made yet */
 body,#projects,.sheet{background-image:radial-gradient(circle,var(--faint) 2.2px,transparent 2.7px);background-size:34px 34px}
@@ -129,6 +129,23 @@ html:not(.js) .story{height:auto}html:not(.js) .pin{position:static;height:auto;
 .slots button:disabled{cursor:default;text-decoration:line-through;background:#f8e6eb;color:#8d6d78}.slots button[aria-pressed=true]:disabled{background:var(--rose);color:#fff;text-decoration:none}
 .pay{margin-top:auto;padding:12px 18px 18px;border-top:1.5px solid #f4c6d3;background:#fff}.pay p{margin:0 0 10px;font-size:14px;line-height:1.4;min-height:2.8em;color:#7a5562}.pay p.bad{color:#b3261e;font-weight:700}.pay p.ok{color:#0f6b36;font-weight:700}
 .send{width:100%;border:0;background:var(--rose);color:#fff}.send:hover:enabled{background:#743247}.send:disabled{cursor:default;background:#f3dbe2;color:#8d6d78}
+/* volleyball demo */
+.fair{scroll-margin-top:96px;margin:clamp(48px,6vw,80px) 0 0;padding:0}.fair h3{font-size:clamp(26px,3vw,40px);margin:0 0 14px}.fair .row{margin:22px 0}.fair .btn{margin:0}.fair .tiny{margin:22px 0 0;font-size:15px;color:var(--soft)}
+#teams-say{min-height:3.3em;font-weight:700}
+#teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px)}
+.team h4{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;border-radius:16px 16px 0 0;background:var(--court);color:#fff}.team h4 b{font:800 22px/1 var(--head);font-variant-numeric:tabular-nums}
+.team ul{list-style:none;margin:0;padding:4px 16px 8px;border-radius:0 0 16px 16px;background:var(--card)}
+.team li{display:grid;grid-template-columns:5em 44px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;font-size:16px;line-height:1.3}.team li+li{border-top:1px solid var(--line)}
+.team .lv{display:flex;gap:4px}.team .lv i{width:10px;height:10px;border-radius:50%;background:var(--p)}.team .pos{color:var(--soft);font-size:15px}
+.team em{padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--bg);font:700 14px/1.4 var(--body)}.team em.pal{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}
+.team .you b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--p)}
+/* compressor: drag the line to compare */
+.peek{scroll-margin-top:96px;margin:clamp(44px,5vw,72px) 0;padding:0}.peek h3{font-size:clamp(26px,3vw,40px);margin:0 0 14px}.peek .tiny{margin:14px 0 0;font-size:15px;color:var(--soft)}
+.peek-box{--cut:50%;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 0 0 1.5px var(--line);background:#e6eaf7}.peek-box picture{display:block}.peek-box img{width:100%}.peek-box .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+.peek-box::after{content:"";position:absolute;top:0;bottom:0;left:var(--cut);width:4px;margin-left:-2px;background:#2d3291;pointer-events:none}
+.peek-box b{position:absolute;bottom:12px;left:12px;padding:4px 12px;border-radius:99px;background:#191c3a;color:#fff;font:700 15px/1.5 var(--body);pointer-events:none}.peek-box b+b{left:auto;right:12px;background:#f5b62e;color:#191c3a}
+.peek-box input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.peek-box:has(input:focus-visible){outline:3px solid var(--p);outline-offset:3px}
+.screens{margin-bottom:48px}
 /* experience */
 .exp-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;margin-bottom:56px;align-items:end}.exp-intro p{margin:0}
 .job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr) auto;gap:12px 32px;align-items:center;padding:34px 0;border-top:2px solid var(--ink);text-decoration:none}
@@ -224,7 +241,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 #viewer{border:0;border-radius:16px;padding:0;background:#151823;max-width:min(96vw,1280px);max-height:94svh;overflow:auto;overscroll-behavior:contain}#viewer::backdrop{background:#0d0f17e6}#viewer img{width:auto;max-width:none}#viewer .fit{max-width:100%}
 #viewer form{position:sticky;top:10px;left:0;z-index:1;display:flex;justify-content:flex-end;height:0;padding-right:10px}
 @media(max-width:1000px){
- .tile{--w:6!important;--ar:4/3!important}.tile[href='#site']{--w:12!important;--ar:2/1!important}.lead-tile{--w:12!important}.lead-tile .pic{aspect-ratio:4/3;min-height:0}.wide{--w:12!important}.grid.few .tile{grid-column:span 6}
+ .tile{--w:6!important;--ar:4/3!important}.tile:is([href='#site'],[href='#volleyball']){--w:12!important;--ar:2/1!important}.lead-tile{--w:12!important}.lead-tile .pic{aspect-ratio:4/3;min-height:0}.wide{--w:12!important}.grid.few .tile{grid-column:span 6}
  .clash{grid-template-columns:1fr 1fr;gap:18px 14px}.clash-say{display:contents}.clash-say>*,.clash .clash-say>p{grid-column:1/-1;margin-block:0}.client{order:1}#clash-say{order:2}#clash-reset{order:3;justify-self:start}
  .tries li,.tries li:nth-child(even){grid-template-columns:minmax(0,1fr)}.tries li:nth-child(even) .shot{order:0}
  .walk-in,.about,.exp-intro,.ai-head,.ai-cols{grid-template-columns:minmax(0,1fr)}
@@ -239,6 +256,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
  .tile[data-tags^=school],.grid.few .tile[data-tags^=school]{grid-column:span 6!important}.tile[data-tags^=school] .pic{aspect-ratio:1;border-radius:18px}.tile[data-tags^=school] h3{font-size:17px;margin-top:12px}.tile[data-tags^=school] p{font-size:15px}
  .two,.facts,.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:240px}
  .clash{gap:16px 10px}.phone{border-width:6px;border-radius:28px}.bars3{padding:16px 12px 12px}.phone b,.phone .day{padding-inline:12px}.phone b{font-size:18px}.slots{padding:0 12px 16px}.pay{padding:10px 12px 12px}.pay p{min-height:4.2em}
+ #teams{margin-inline:-8px}.team h4{flex-wrap:wrap;gap:0 8px;padding:10px;font-size:15px}.team h4 b{font-size:18px}.team ul{padding:2px 10px 6px}.team li{grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;min-height:76px;align-content:center;font-size:15px}.team .pos{grid-column:1/-1;font-size:14px}.team .lv{gap:3px}.team .lv i{width:8px;height:8px}.team em{grid-column:1/-1;justify-self:start;padding:0 7px;font-size:14px}
  .nx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .brain{margin-inline:-20px;border-radius:0}#brain-map{height:min(74vw,420px);min-height:300px;margin-top:18px}#brain-groups{position:static;translate:none;width:auto;display:flex;flex-wrap:wrap;gap:4px;padding:6px 14px 14px}#brain-groups button{padding:0 13px 0 11px;gap:8px;background:#ffffff12}.uses div{grid-template-columns:minmax(0,1fr)}
  .walk-in{margin-inline:-20px}.walk-in>div:first-child{padding-inline:20px}.stage,.still{border-radius:0}#world{aspect-ratio:auto;height:min(56svh,460px)}.card{grid-template-columns:minmax(0,1fr);min-height:176px;align-content:start}.card .btn{justify-self:start}
@@ -286,7 +304,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     <img class="me" src="img/kirby.webp" width="1000" height="1150" alt="Portrait of Kirby in a gray suit and maroon tie.">
     <div class="who"><h1>I'm Kirby Gonatice, a junior software developer in Quezon City, Philippines.</h1><p>I build booking apps, business systems and one machine that eats plastic bottles. I also fix bugs, including the ones I made.</p></div>
     <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
-    <p class="key"><b id="count" data-total>732</b>Each dot is a commit I made, in its project's color. AI agents helped write many of the newer ones.</p>
+    <p class="key"><b id="count" data-total>760</b>Each dot is a commit I made, in its project's color. AI agents helped write many of the newer ones.</p>
   </div>
   <div class="scene s1 wrap"><h2>What I build with</h2><p>Sorted by each project's main language. My day job is C# too, but that code belongs to the company, so it isn't counted.</p></div>
   <ul id="bars" aria-label="Commits by language"></ul>
@@ -306,6 +324,8 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     <a class="tile lead-tile" href="#haven" data-tags="personal,C#,Blazor,PostgreSQL,Playwright" style="--c1:var(--haven);--w:8;--t:#f3bcd6"><div class="pic"><img class="a" src="img/haven-admin.webp" width="1180" height="1073" alt=""><img class="b" src="img/haven-book.webp" width="640" height="1386" alt=""></div><h3>Haven Claws</h3><p>A live booking app for a nail studio, built in 46 days. Yes, I can explain Gel-X now.</p></a>
     <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--scribe);--t:#7a10cc;--ar:3/2"><div class="pic"><div class="art"><canvas id="sync" aria-hidden="true"></canvas><span id="sync-say">No signal. Saved on the phone.</span></div></div><h3>Scribe</h3><p>Clock-ins, consent forms and visit notes for clinicians, with or without a signal.</p></a>
     <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--nexus);--t:#0a2540;--ar:3/2"><div class="pic"><div class="art"><canvas id="modules" aria-hidden="true"></canvas><span id="modules-say">Payroll posts to the books.</span></div></div><h3>Nexus</h3><p>HR, assets, finance, KYC, inventory and accounting in one business system.</p></a>
+    <a class="tile" href="#volleyball" data-tags="personal,JavaScript" style="--c1:var(--volleyball);--w:7;--ar:7/3.92;--t:#14171c"><div class="pic"><div class="art"><canvas id="courts" aria-hidden="true"></canvas><span id="courts-say">By luck: somebody is going to have a long night.</span></div></div><h3>Volleyball team maker</h3><p>One tap, three fair teams. Nobody gets picked last.</p></a>
+    <a class="tile" href="#compressor" data-tags="personal,JavaScript" style="--c1:var(--compressor);--w:5;--ar:5/4;--t:#191c3a"><div class="pic"><div class="art"><canvas id="squeeze" aria-hidden="true"></canvas><span id="squeeze-say">27 MB. Discord takes 20.</span></div></div><h3>Recording Compressor</h3><p>Makes a screen recording small enough for Discord, without leaving your browser.</p></a>
     <a class="tile" href="#office" data-tags="personal,C#,Blazor,JavaScript" style="--c1:var(--office);--w:5;--ar:5/4"><div class="pic"><canvas data-room="about" data-view="146,160,174,126"></canvas><img src="img/room-boss.png" width="324" height="234" alt=""></div><h3>Keobi's Office and my-brain</h3><p>A pixel office that shows what my AI agents are doing. I'm the one with the crown.</p></a>
     <a class="tile" href="#elsewhere" data-tags="personal" style="--c1:var(--elsewhere);--w:7;--ar:7/3.92"><div class="pic"><img src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt=""></div><h3>The Elsewhere</h3><p>A channel of strange short stories, built like a software project.</p></a>
     <a class="tile" href="#cis" data-tags="personal,C#,Blazor,SQL Server" style="--c1:var(--cis);--t:#dfe7fb;--w:4"><div class="pic"><svg class="sign" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" d="M92 92c-4 38-10 82-16 122M150 88c-24 30-50 48-72 58 26 10 48 36 74 62 14 12 22-6 30-22 6-12 12-20 14-10 2 14-4 30 6 28 12-4 16-34 24-34 6 2-2 14 6 14 10 0 14-16 22-14 6 4-4 26 6 26 16-2 24-60 28-96 0 40-8 92 2 94 12 2 20-32 14-38-8-6-14 4-12 14 6 16 34 2 44-22-6 26-4 40 6 36 12-6 20-20 26-36-2 40-10 78-26 84-16 4-14-20 10-34"/><path d="M60 246h280" style="stroke:#14213d;stroke-width:2"/></svg></div><h3>Bank CIS form</h3><p>A long paper form, minus the paper. Your pen can retire.</p></a>
@@ -399,7 +419,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 </section></footer>
 
 <dialog class="sheet" id="haven" style="--p:var(--haven)" aria-labelledby="t-haven">
-  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#cis">Next<span class="nx">: Bank CIS form</span></a></div>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#volleyball">Next<span class="nx">: Volleyball team maker</span></a></div>
   <article class="sheet-in"><header><h2 id="t-haven">Haven Claws</h2><p class="role">Personal project, live since November 29, 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>430 commits since October 2026.</p></div></header>
   <p class="lead">A booking app for a nail studio in Baguio and Villasis. Clients pick a set, a date and a time, then pay the deposit by QR. The owner approves bookings and runs her day from an iPad.</p>
   <a class="btn" href="https://havenclaws.com" target="_blank" rel="noopener">Visit havenclaws.com<span class="sr"> (opens in a new tab)</span></a>
@@ -440,6 +460,72 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     <h4>What I took from it</h4><p>When a service has a fixed limit, the app needs its own smaller one.</p></div>
   </details>
   <p class="stack-line">.NET 10, ASP.NET Core, Blazor WebAssembly PWA, PostgreSQL on Supabase, EF Core, Render, GitHub Actions. The code is private.</p>
+  </article>
+</dialog>
+<dialog class="sheet" id="volleyball" style="--p:var(--volleyball)" aria-labelledby="t-volleyball">
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#compressor">Next<span class="nx">: Recording Compressor</span></a></div>
+  <article class="sheet-in"><header><h2 id="t-volleyball">Volleyball team maker</h2><p class="role">Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>20 commits on December 23, 2026.</p></div></header>
+  <div class="two" style="align-items:center">
+    <div>
+      <p class="lead">A sign-up page and team maker for a weekly volleyball club. Players tap the time they'll arrive, and the organizer gets fair teams with one button.</p>
+      <p>There are no accounts. You pick your name once and your phone remembers it. After that, only that phone or an admin can change your time.</p>
+      <p>It runs for free. The pages are on GitHub Pages, and the list lives in a private Google Sheet with a small script that answers them.</p>
+      <p class="stack-line">HTML, CSS, JavaScript, Google Apps Script, Google Sheets. The club's page is only for its players, so there's no link here.</p>
+    </div>
+    <figure style="margin:0"><div class="phones"><img src="img/volleyball-join.webp" width="500" height="1010" loading="lazy" alt="Sign-up screen asking Are you in, Ana? with buttons for 5PM, 6PM and 7PM."><img src="img/volleyball-in.webp" width="500" height="1010" loading="lazy" alt="The same screen after tapping 6PM. It says You're in, Ana! and offers to bring a friend."><img src="img/volleyball-team.webp" width="500" height="1010" loading="lazy" alt="Later, the screen shows You're on Team 2 with six players, their positions and the game lineup."></div><figcaption>Tap a time, you're in, meet your team. The players are made up.</figcaption></figure>
+  </div>
+  <section class="fair" id="try-teams" aria-labelledby="t-teams">
+    <h3 id="t-teams">Try to make fair teams</h3>
+    <p>Eighteen made-up players signed up, and you're one of them. Dina and Hana came together. Three people will be late. Try your luck first, then the app.</p>
+    <div class="row"><button class="btn" type="button" id="teams-luck">Shuffle by luck</button><button class="btn" type="button" id="teams-fair">Make fair teams</button></div>
+    <p id="teams-say" role="status"></p>
+    <div id="teams"></div>
+    <p class="tiny">More dots means a better player: three for advanced, two for intermediate, one for beginner. This runs the same team maker code as the real app. Sorry about your one dot.</p>
+  </section>
+  <details class="case" id="case-volleyball"><summary>Case study: from a pasted list to one tap</summary><div class="file">
+    <h4>The problem</h4><p>The club signed up in a shared Google Sheet. Every week, someone had to turn that list of names, positions, levels and arrival times into fair teams.</p>
+    <h4>The first version</h4><p>The organizer copied the sheet and pasted it into my page, and the page made the teams. It worked, but the list was saved in one browser, so only one device had it.</p>
+    <h4>What I changed</h4><p>That same night, the players got their own page. They tap their time, several admins share one list, and the Google Sheet became the database. Changes are saved one at a time, so two people tapping together don't erase each other.</p>
+    <h4>How it makes teams</h4><p>It starts with a rough split, then tries up to 18,000 small moves and swaps. A change stays only if the teams don't get less fair. Total level counts the most. It also spreads out the setters, the middles, the strongest players and the late ones. Friends move as one.</p>
+    <h4>The hard part</h4><p>People type names differently. When a new name looks like one the club already has, the page asks "Is this you?" before adding anyone. Two swapped letters count as one slip, so Jhon still finds John.</p>
+    <h4>What went wrong</h4><p>The admin button for changing a player's time did nothing. Inside that click, I had a variable called "at", and it hid a function that was also called "at". The rest of the page worked, so it was easy to miss.</p>
+    <h4>What I took from it</h4><p>Short names are quick to type and quick to collide.</p></div>
+  </details>
+  </article>
+</dialog>
+<dialog class="sheet" id="compressor" style="--p:var(--compressor)" aria-labelledby="t-compressor">
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#cis">Next<span class="nx">: Bank CIS form</span></a></div>
+  <article class="sheet-in"><header><h2 id="t-compressor">Recording Compressor</h2><p class="role">Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>8 commits on December 23 and 24, 2026.</p></div></header>
+  <p class="lead">A web page that gets a screen recording under 20 MB, so it can go on Discord for free. It all happens in your browser. Nothing is uploaded until you press Send.</p>
+  <a class="btn" href="https://keobiii1.github.io/recording-compressor/" target="_blank" rel="noopener">Open the compressor<span class="sr"> (opens in a new tab)</span></a>
+  <a class="btn" href="https://github.com/Keobiii1/recording-compressor" target="_blank" rel="noopener">See the code<span class="sr"> (opens in a new tab)</span></a>
+  <section class="peek" id="try-text" aria-labelledby="t-peek">
+    <h3 id="t-peek">Can you still read it?</h3>
+    <p>Drag the line. The left side is the original recording, 27 MB. The right side is what came out, 4 MB.</p>
+    <div class="peek-box" id="peek">
+      <picture><source media="(max-width:640px)" srcset="img/compressor-before-phone.webp" width="480" height="400"><img src="img/compressor-before.webp" width="1160" height="384" loading="lazy" alt="Part of the Experience section of this site in the original recording, with small text."></picture>
+      <picture class="after"><source media="(max-width:640px)" srcset="img/compressor-after-phone.webp" width="480" height="400"><img src="img/compressor-after.webp" width="1160" height="384" loading="lazy" alt="The same part after compressing. The text is still sharp, but the faint background dots are mostly gone."></picture>
+      <b>27 MB</b><b>4 MB</b><input type="range" min="0" max="100" value="50" aria-label="How much of the original to show">
+    </div>
+    <p class="tiny">One frame from a test recording of this website, 3 minutes and 46 seconds long. The text made it. My faint background dots didn't.</p>
+  </section>
+  <div class="two screens">
+    <figure><img class="photo" src="img/compressor-working.webp" width="1280" height="800" loading="lazy" alt="Halfway through compressing. The finished pieces of the timeline are bright and the rest are dark, beside a filled-in test note."><figcaption>Halfway. Each piece of the timeline lights up as it gets done.</figcaption></figure>
+    <figure><img class="photo" src="img/compressor-done.webp" width="1280" height="800" loading="lazy" alt="The finished recording, with the line 27 MB is now 4.0 MB under the timeline and buttons to download it or copy the note."><figcaption>Done. Play it, download it, or send it with the note.</figcaption></figure>
+  </div>
+  <div class="two">
+    <div><h3>Made for test recordings</h3><p>Cut off the start or the end, line up several recordings, and write what you tested while it works. The video and the note can go to a Discord channel together with one click. A 12-minute recording takes about a minute on a normal laptop.</p></div>
+    <div><h3>Text first, movie second</h3><p>I set it up for reading, not for watching. It keeps 10 frames a second, or 5 for long recordings, and uses a newer video format called AV1. I skipped graphics-card encoders because they blur small text at this size.</p></div>
+  </div>
+  <details class="case" id="case-compressor"><summary>Case study: the fast parts that were slow</summary><div class="file">
+    <h4>The problem</h4><p>Discord's free limit is 20 MB, and a few minutes of screen recording can go past it. I also didn't want a video to leave the computer just to get smaller.</p>
+    <h4>What I built</h4><p>The page cuts the recording into pieces of up to a minute, compresses several at the same time and joins them back into one file. If that is still over 20 MB, it comes out in parts.</p>
+    <h4>The first version</h4><p>All the work ran on the page itself. Sixteen minutes after I saved that one, each piece had its own background worker, and it got faster.</p>
+    <h4>What surprised me</h4><p>The graphics card was the slow way to read the video, because every frame had to be copied back before it could be compressed. And my own progress bar was in the way. Redrawing it for every frame slowed the compressing down, so now it redraws four times a second at most.</p>
+    <h4>The bug that wasn't</h4><p>Laptops slow down a lot on battery, and that looks exactly like a slow page. So the page checks, and tells you to plug it in.</p>
+    <h4>What I took from it</h4><p>Sometimes the slow part is the part that tells you how slow it is.</p></div>
+  </details>
+  <p class="stack-line">JavaScript, WebCodecs, AV1, Web Workers, Mediabunny. No framework, MIT license. Needs an up-to-date Chrome or Edge.</p>
   </article>
 </dialog>
 <dialog class="sheet" id="cis" style="--p:var(--cis)" aria-labelledby="t-cis">
@@ -668,7 +754,9 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 
 <script src="brain.js?v=f861955f"></script>
 <nav id="track" aria-hidden="true"><i class="line"></i><i class="you"></i><b>Scroll</b></nav>
-<script src="dots.js?v=fc21e854"></script>
+<script src="dots.js?v=bbacb214"></script>
+<script src="teams.js?v=678bd4b2"></script>
+<script src="squeeze.js?v=62e4bdbf"></script>
 <script src="office.js?v=9489e37d"></script>
 <script>
 {
@@ -885,6 +973,6 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 }
 </script>
 <script src="track.js?v=eed91f05"></script>
-<script src="buddy.js?v=38907a81"></script>
+<script src="buddy.js?v=f47fb3cf"></script>
 </body>
 </html>

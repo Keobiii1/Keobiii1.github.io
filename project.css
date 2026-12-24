@@ -1,11 +1,11 @@
 @property --tint{syntax:"<color>";inherits:true;initial-value:#ffffff00}
 :root{color-scheme:light;--bg:#e7eaf7;--ink:#171625;--soft:#525770;--card:#f7f8fe;--line:#bfc5dc;--faint:#17162514;--wl:.925;--wc:.05;
- --haven:#ac2666;--scribe:#7c12d0;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;
+ --haven:#ac2666;--scribe:#7c12d0;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;--volleyball:#5c6300;--compressor:#2d3291;
  --head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}
+ --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6;--volleyball:#dde35a;--compressor:#b1b5ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6}}
+ --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6;--volleyball:#dde35a;--compressor:#b1b5ff}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 /* The faint dots are the commits I haven't made yet */
 body,#projects,.sheet{background-image:radial-gradient(circle,var(--faint) 2.2px,transparent 2.7px);background-size:34px 34px}

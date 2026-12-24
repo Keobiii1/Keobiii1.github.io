@@ -6,7 +6,7 @@
 
   // ---------- where he stands and what he says there ----------
   const HOME = [
-    { at: '.key b', id: 'story', only: '(min-width:1200px) and (min-height:700px)', tip: 'Poke the dots in my name. They always come back.', more: ['732 commits. I felt every one of them.'] },
+    { at: '.key b', id: 'story', only: '(min-width:1200px) and (min-height:700px)', tip: 'Poke the dots in my name. They always come back.', more: ['760 commits. I felt every one of them.'] },
     { at: '.work-head h2', id: 'projects', name: 'Projects', tip: 'Every card opens its own page. The big pink one is live, so start there.', more: ['My first website is at the bottom. Be kind.', 'I counted the cards. Twice. I\'m a professional.'] },
     { at: '.exp-intro h2', id: 'work', name: 'Experience', tip: 'My day job. Open Scribe or Nexus and press the buttons. Nothing breaks. Probably.', more: ['3,389 tests. I know some of them by name.'] },
     { at: '.ai-head h2', id: 'ai', name: 'AI', tip: 'My AI team. The dots in the brain are my real notes, so tap a few.', more: ['They type, I approve. I have the crown for a reason.', 'None of them ask for overtime pay.'] },
@@ -15,7 +15,7 @@
     { at: '.contact h2', id: 'contact', name: 'Contact', tip: 'If you\'re hiring, this is my favorite part of the page.', more: ['I\'d shake your hand, but mine is two pixels wide.'], prop: 'sign' }
   ];
   const PROJECT = {
-    haven: ['nails', 'Gel-X, almond shape. It\'s called research.'], cis: ['pen', 'Sign here, please. And here. And here.'], office: ['mug', 'I look better at this size.'],
+    haven: ['nails', 'Gel-X, almond shape. It\'s called research.'], volleyball: ['ball', 'My position? Left side. Of the bench.'], compressor: ['clipplay', 'I tested it on myself first. I used to be taller.'], cis: ['pen', 'Sign here, please. And here. And here.'], office: ['mug', 'I look better at this size.'],
     elsewhere: ['lamp', 'Don\'t open the door. Okay, open the door.'], bottle2print: ['bottle', 'It eats bottles. I checked, it doesn\'t eat people.'], notibin: ['trash', 'It tells you when it\'s full. My inbox should try that.'],
     jof: ['scissors', 'Fresh cut. You just can\'t see it under the crown.'], tictactoe: ['xo', 'Try Expert. I\'ll wait.'], lab: ['clip', 'Four labs, one calendar. We survived.'],
     websites: ['shades', 'Yes, I wrote "Keobi the Great". Yes, I\'d do it again.'], site: ['wrench', 'You\'re standing in it.'], scribe: ['phone', 'No signal? No problem. That\'s the whole point.'], nexus: ['check', '3,389 little green lights. Very relaxing.']
@@ -100,6 +100,8 @@
     const c = Math.round(crown); r(4, -3 + c, 8, 3, '#ffcc33'); r(4, -5 + c, 2, 2, '#ffcc33'); r(7, -5 + c, 2, 2, '#ffcc33'); r(10, -5 + c, 2, 2, '#ffcc33'); r(7, -2 + c, 2, 1, '#e0405a'); r(4, -3 + c, 8, 1, '#ffe68a');
     // things he holds
     if (prop === 'nails') { r(1, 1, 2, 2, '#ff2f8a'); r(3, 0, 1, 3, '#ff2f8a'); r(12, 0, 1, 3, '#ff2f8a'); r(13, 1, 2, 2, '#ff2f8a'); }
+    if (prop === 'ball') { r(14, -5, 5, 7, '#fff'); r(13, -4, 7, 5, '#fff'); r(14, -4, 2, 5, '#2f5fd0'); r(16, -2, 4, 2, '#ffd445'); r(13, -2, 1, 1, '#2f5fd0'); }
+    if (prop === 'clipplay') { r(13, -5, 8, 7, '#2d3291'); r(14, -4, 6, 5, '#f5b62e'); r(16, -4, 1, 5, '#191c3a'); r(17, -3, 1, 3, '#191c3a'); r(18, -2, 1, 1, '#191c3a'); }
     if (prop === 'pen') { r(14, -4, 2, 7, '#2f5fd0'); r(14, 3, 2, 1, '#ffcc33'); r(14, 4, 1, 2, '#e6e6f0'); }
     if (prop === 'mug') { r(12, 0, 5, 5, '#f4f1e6'); r(17, 1, 1, 3, '#f4f1e6'); r(12, 0, 5, 1, '#6b3e1f'); }
     if (prop === 'lamp') { r(13, -2, 3, 1, '#7a5a40'); r(12, -1, 5, 5, mid ? '#ffd75a' : '#ffb84a'); r(12, 4, 5, 1, '#7a5a40'); }

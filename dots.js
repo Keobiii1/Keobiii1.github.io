@@ -1,5 +1,6 @@
 // Every dot on the home page is one real commit. Counted on December 22, 2026 from my own repos and the
 // public school ones: no merges, no bot commits, no automatic vault syncs, and only my own commits in team repos.
+// Volleyball (20 commits, two repos) and the compressor (8) were added on December 24, 2026.
 // To update: change the numbers below. The page counts everything else from them.
 const COMMITS = {
   websites:  { main: 'web', name: 'My first websites', short: 'First websites', color: ['#d0602b', '#ff935c'], months: { '2023-12': 6, '2024-01': 14 } },
@@ -9,6 +10,8 @@ const COMMITS = {
   haven:     { main: 'csharp', name: 'Haven Claws', color: ['#db3f86', '#ff6fae'], months: { '2026-10': 295, '2026-11': 111, '2026-12': 24 } },
   office:    { main: 'notes', app: 6, name: "Keobi's Office and my-brain", short: 'Office and brain', color: ['#4a5fe0', '#8c9dff'], months: { '2026-10': 85, '2026-11': 24, '2026-12': 18 } },
   elsewhere: { main: 'python', name: 'The Elsewhere', color: ['#a66200', '#ffb84a'], months: { '2026-11': 1, '2026-12': 1 } },
+  volleyball: { main: 'web', name: 'Volleyball team maker', short: 'Volleyball', color: ['#99a000', '#dde35a'], months: { '2026-12': 20 } },
+  compressor: { main: 'web', name: 'Recording Compressor', short: 'Compressor', color: ['#2d3291', '#b1b5ff'], months: { '2026-12': 8 } },
   site:      { main: 'web', name: 'This website', color: ['#3c4250', '#d7dbe6'], months: { '2026-12': 17 } }
 };
 // The order and names of the bars in the second scene. `app` above: that many of the project's commits are C#.
