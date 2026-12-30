@@ -16,12 +16,12 @@
 <style>
 @property --tint{syntax:"<color>";inherits:false;initial-value:#ffffff00}
 :root{color-scheme:light;--bg:#e7eaf7;--ink:#171625;--soft:#525770;--card:#f7f8fe;--line:#bfc5dc;--faint:#17162514;--wl:.925;--wc:.05;
- --haven:#ac2666;--scribe:#7c12d0;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;--volleyball:#5c6300;--compressor:#2d3291;
+ --lolakad:#1450d8;--clips:#2f6b1f;--haven:#ac2666;--scribe:#7c12d0;--nexus:#0a7044;--office:#3a4fc4;--elsewhere:#8f5400;--cis:#0a7088;--bottle2print:#8c2f3b;--jof:#7a5b00;--tictactoe:#0f69a6;--notibin:#b02d20;--lab:#34479b;--websites:#a03f14;--site:#3c4250;--volleyball:#5c6300;--compressor:#2d3291;
  --head:Montserrat,"Open Sans",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6;--volleyball:#dde35a;--compressor:#b1b5ff}
+ --lolakad:#8ab0ff;--clips:#9be07f;--haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6;--volleyball:#dde35a;--compressor:#b1b5ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171523;--ink:#f3f2f8;--soft:#b3b0c5;--card:#232034;--line:#403c55;--faint:#f3f2f816;--wl:.235;--wc:.045;
- --haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6;--volleyball:#dde35a;--compressor:#b1b5ff}}
+ --lolakad:#8ab0ff;--clips:#9be07f;--haven:#ff86bb;--scribe:#c4a1ff;--nexus:#24d786;--office:#a3b0ff;--elsewhere:#ffc163;--cis:#5cd4ea;--bottle2print:#f0929d;--jof:#ffd35c;--tictactoe:#76c4f5;--notibin:#ff9185;--lab:#a3b3ff;--websites:#ffa477;--site:#d7dbe6;--volleyball:#dde35a;--compressor:#b1b5ff}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 /* The faint dots are the commits I haven't made yet */
 body,#projects,.sheet{background-image:radial-gradient(circle,var(--faint) 2.2px,transparent 2.7px);background-size:34px 34px}
@@ -223,15 +223,13 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 .shots{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:24px;margin:40px 0;align-items:start}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0 0 48px;padding:32px 0;border-block:2px solid var(--ink)}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.facts dd{margin:0 0 8px;font:800 clamp(38px,5vw,64px)/1 var(--head);letter-spacing:-.05em}.facts dt{line-height:1.45}
-.case{scroll-margin-top:90px;margin-top:14px;background:var(--card);border-radius:20px;interpolate-size:allow-keywords;container-type:inline-size;overflow:clip}
-.sheet .case:first-of-type{margin-top:36px}
-.case summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;list-style:none;font:700 19px/1.35 var(--head);letter-spacing:-.01em}
-.case summary::-webkit-details-marker{display:none}
-.case summary::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat;transition:background-size .2s}
-.case[open] summary::after{background-size:100% 3px,3px 0}.case summary:hover{color:var(--p)}
-.case::details-content{height:0;overflow:clip;transition:height .3s ease-out,content-visibility .3s allow-discrete}.case[open]::details-content{height:auto}
-.file{padding:0 24px 18px}.file h4{margin:14px 0 2px}.file p{margin-bottom:8px}
-@container(min-width:640px){.file{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:0 28px}.file p{margin:14px 0 8px}}
+.st{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 11px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:700 14px/1.3 var(--body);white-space:nowrap}
+.st::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--soft)}.st:is(.live,.use)::before{background:light-dark(#12874d,#3ddc8a)}.st.dev::before{background:none;border:3px solid light-dark(#b36a00,#ffc163)}
+.tile .st{align-self:flex-start;margin-top:14px}.tile .st+h3{margin-top:8px}
+.sheet .role{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.job .st{margin-top:10px}
+/* why a project exists, and what I made for it */
+.why{scroll-margin-top:90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(28px,5vw,72px);margin:clamp(36px,4vw,52px) 0;padding:0}
+.why>div{border-top:3px solid var(--p);padding-top:16px}.why h3{font-size:clamp(23px,2.2vw,30px);margin-bottom:10px}.why p:last-child{margin-bottom:0}
 .paper{background:#fff;color:#14213d;border-radius:18px;padding:24px;font-size:15px}.paper h3{border-bottom:2px solid;padding-bottom:10px;margin:0}.paper dl{display:grid;grid-template-columns:1fr 1fr;margin:0}.paper dl div{border-bottom:1px solid #c9cfdb;padding:8px 0}.paper dt{font-size:14px;color:#4c5a78}.paper dd{margin:0;font-weight:600}
 #pad{display:block;width:100%;height:170px;background:#eef3ff;border-radius:12px;touch-action:none;cursor:crosshair;margin:6px 0 14px}
 .banner{width:100%;height:clamp(170px,30vw,340px);object-fit:cover;border-radius:22px;margin-bottom:44px}.film{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -253,8 +251,8 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
  html{scroll-padding-top:20px}
  .menu{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}.menu a{padding:0 11px}.menu a:is([href="#walk"],[href="#about"]){display:none}
  .tile,.grid.few .tile{grid-column:1/-1!important}.tile .pic{aspect-ratio:4/3}
- .tile[data-tags^=school],.grid.few .tile[data-tags^=school]{grid-column:span 6!important}.tile[data-tags^=school] .pic{aspect-ratio:1;border-radius:18px}.tile[data-tags^=school] h3{font-size:17px;margin-top:12px}.tile[data-tags^=school] p{font-size:15px}
- .two,.facts,.shots{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:240px}
+ .tile[data-tags^=school],.grid.few .tile[data-tags^=school]{grid-column:span 6!important}.tile[data-tags^=school] .pic{aspect-ratio:1;border-radius:18px}.tile[data-tags^=school] h3{font-size:17px}.tile[data-tags^=school] .st{margin-top:10px;padding:4px 10px 4px 8px;gap:6px}.tile[data-tags^=school] p{font-size:15px}
+ .two,.facts,.shots,.why{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:240px}
  .clash{gap:16px 10px}.phone{border-width:6px;border-radius:28px}.bars3{padding:16px 12px 12px}.phone b,.phone .day{padding-inline:12px}.phone b{font-size:18px}.slots{padding:0 12px 16px}.pay{padding:10px 12px 12px}.pay p{min-height:4.2em}
  #teams{margin-inline:-8px}.team h4{flex-wrap:wrap;gap:0 8px;padding:10px;font-size:15px}.team h4 b{font-size:18px}.team ul{padding:2px 10px 6px}.team li{grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;min-height:76px;align-content:center;font-size:15px}.team .pos{grid-column:1/-1;font-size:14px}.team .lv{gap:3px}.team .lv i{width:8px;height:8px}.team em{grid-column:1/-1;justify-self:start;padding:0 7px;font-size:14px}
  .nx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -304,7 +302,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     <img class="me" src="img/kirby.webp" width="1000" height="1150" alt="Portrait of Kirby in a gray suit and maroon tie.">
     <div class="who"><h1>I'm Kirby Gonatice, a junior software developer in Quezon City, Philippines.</h1><p>I build booking apps, business systems and one machine that eats plastic bottles. I also fix bugs, including the ones I made.</p></div>
     <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
-    <p class="key"><b id="count" data-total>760</b>Each dot is a commit I made, in its project's color. AI agents helped write many of the newer ones.</p>
+    <p class="key"><b id="count" data-total>788</b>Each dot is a commit I made, in its project's color. AI agents helped write many of the newer ones.</p>
   </div>
   <div class="scene s1 wrap"><h2>What I build with</h2><p>Sorted by each project's main language. My day job is C# too, but that code belongs to the company, so it isn't counted.</p></div>
   <ul id="bars" aria-label="Commits by language"></ul>
@@ -321,29 +319,31 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
       <button class="chip" type="button" data-f="" aria-pressed="true">All</button><button class="chip" type="button" data-f="work" aria-pressed="false">Work</button><button class="chip" type="button" data-f="personal" aria-pressed="false">Personal</button><button class="chip" type="button" data-f="school" aria-pressed="false">School</button><button class="chip" type="button" id="made" aria-pressed="true" hidden></button>
     </div></div>
   <div class="grid" id="grid">
-    <a class="tile lead-tile" href="#haven" data-tags="personal,C#,Blazor,PostgreSQL,Playwright" style="--c1:var(--haven);--w:8;--t:#f3bcd6"><div class="pic"><img class="a" src="img/haven-admin.webp" width="1180" height="1073" alt=""><img class="b" src="img/haven-book.webp" width="640" height="1386" alt=""></div><h3>Haven Claws</h3><p>A live booking app for a nail studio, built in 46 days. Yes, I can explain Gel-X now.</p></a>
-    <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--scribe);--t:#7a10cc;--ar:3/2"><div class="pic"><div class="art"><canvas id="sync" aria-hidden="true"></canvas><span id="sync-say">No signal. Saved on the phone.</span></div></div><h3>Scribe</h3><p>Clock-ins, consent forms and visit notes for clinicians, with or without a signal.</p></a>
-    <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--nexus);--t:#0a2540;--ar:3/2"><div class="pic"><div class="art"><canvas id="modules" aria-hidden="true"></canvas><span id="modules-say">Payroll posts to the books.</span></div></div><h3>Nexus</h3><p>HR, assets, finance, KYC, inventory and accounting in one business system.</p></a>
-    <a class="tile" href="#volleyball" data-tags="personal,JavaScript" style="--c1:var(--volleyball);--w:7;--ar:7/3.92;--t:#14171c"><div class="pic"><div class="art"><canvas id="courts" aria-hidden="true"></canvas><span id="courts-say">By luck: somebody is going to have a long night.</span></div></div><h3>Volleyball team maker</h3><p>One tap, three fair teams. Nobody gets picked last.</p></a>
-    <a class="tile" href="#compressor" data-tags="personal,JavaScript" style="--c1:var(--compressor);--w:5;--ar:5/4;--t:#191c3a"><div class="pic"><div class="art"><canvas id="squeeze" aria-hidden="true"></canvas><span id="squeeze-say">27 MB. Discord takes 20.</span></div></div><h3>Recording Compressor</h3><p>Makes a screen recording small enough for Discord, without leaving your browser.</p></a>
-    <a class="tile" href="#office" data-tags="personal,C#,Blazor,JavaScript" style="--c1:var(--office);--w:5;--ar:5/4"><div class="pic"><canvas data-room="about" data-view="146,160,174,126"></canvas><img src="img/room-boss.png" width="324" height="234" alt=""></div><h3>Keobi's Office and my-brain</h3><p>A pixel office that shows what my AI agents are doing. I'm the one with the crown.</p></a>
-    <a class="tile" href="#elsewhere" data-tags="personal" style="--c1:var(--elsewhere);--w:7;--ar:7/3.92"><div class="pic"><img src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt=""></div><h3>The Elsewhere</h3><p>A channel of strange short stories, built like a software project.</p></a>
-    <a class="tile" href="#cis" data-tags="personal,C#,Blazor,SQL Server" style="--c1:var(--cis);--t:#dfe7fb;--w:4"><div class="pic"><svg class="sign" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" d="M92 92c-4 38-10 82-16 122M150 88c-24 30-50 48-72 58 26 10 48 36 74 62 14 12 22-6 30-22 6-12 12-20 14-10 2 14-4 30 6 28 12-4 16-34 24-34 6 2-2 14 6 14 10 0 14-16 22-14 6 4-4 26 6 26 16-2 24-60 28-96 0 40-8 92 2 94 12 2 20-32 14-38-8-6-14 4-12 14 6 16 34 2 44-22-6 26-4 40 6 36 12-6 20-20 26-36-2 40-10 78-26 84-16 4-14-20 10-34"/><path d="M60 246h280" style="stroke:#14213d;stroke-width:2"/></svg></div><h3>Bank CIS form</h3><p>A long paper form, minus the paper. Your pen can retire.</p></a>
-    <a class="tile" href="#bottle2print" data-tags="school,PHP,Arduino" style="--c1:var(--bottle2print);--w:3;--ar:.978"><div class="pic"><img src="img/bottle2print.webp" width="714" height="835" loading="lazy" alt=""></div><h3>Bottle2Print</h3><p>Feed it a plastic bottle, get printed pages.</p></a>
-    <a class="tile" href="#jof" data-tags="school,PHP,JavaScript" style="--c1:var(--jof);--w:5;--ar:1.688"><div class="pic"><img src="img/jof-booking.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>Jack of Fades</h3><p>Barbershop bookings, so nobody fights over a chair.</p></a>
-    <a class="tile" href="#tictactoe" data-tags="school,JavaScript" style="--c1:var(--tictactoe);--w:5;--ar:1.688"><div class="pic"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt=""></div><h3>Under the Sea TicTacToe</h3><p>Play it here, if you can beat Expert.</p></a>
-    <a class="tile" href="#notibin" data-tags="school" style="--c1:var(--notibin);--w:3;--ar:.978"><div class="pic"><img src="img/notibin.webp" width="560" height="420" loading="lazy" alt=""></div><h3>NotiBin</h3><p>A trash bin that tells you when it's had enough.</p></a>
-    <a class="tile" href="#lab" data-tags="school,Java" style="--c1:var(--lab);--w:4;--t:#27408b"><div class="pic"><div class="three"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt=""></div></div><h3>Lab reservation app</h3><p>Four computer labs, one schedule, fewer arguments.</p></a>
-    <a class="tile" href="#websites" data-tags="school,PHP,JavaScript" style="--c1:var(--websites);--w:5;--ar:1.688"><div class="pic"><img src="img/web-home.webp" width="1280" height="800" loading="lazy" alt=""></div><h3>My first websites</h3><p>Yes, one says "Keobi the Great". I stand by it.</p></a>
-    <a class="tile" href="#site" data-tags="personal,JavaScript" style="--c1:var(--site);--w:7;--ar:2.398;--t:#3c4250"><div class="pic"><div class="nopes"><span><img src="img/site-office.webp" width="1280" height="800" loading="lazy" alt=""><b>Nope.</b></span><span><img src="img/site-red.webp" width="1280" height="800" loading="lazy" alt=""><b>Also nope.</b></span></div></div><h3>This website</h3><p>Four designs in one day. The old ones still work.</p></a>
+    <a class="tile lead-tile" href="#haven" data-tags="personal,C#,Blazor,PostgreSQL,Playwright" style="--c1:var(--haven);--w:8;--t:#f3bcd6"><div class="pic"><img class="a" src="img/haven-admin.webp" width="1180" height="1073" alt=""><img class="b" src="img/haven-book.webp" width="640" height="1386" alt=""></div><span class="st live">Live</span><h3>Haven Claws</h3><p>A live booking app for a nail studio, built in 46 days. Yes, I can explain Gel-X now.</p></a>
+    <a class="tile" href="scribe/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--scribe);--t:#7a10cc;--ar:3/2"><div class="pic"><div class="art"><canvas id="sync" aria-hidden="true"></canvas><span id="sync-say">No signal. Saved on the phone.</span></div></div><span class="st dev">In development</span><h3>Scribe</h3><p>Clock-ins, consent forms and visit notes for clinicians, with or without a signal.</p></a>
+    <a class="tile" href="nexus/index.html" data-tags="work,C#,Blazor,SQL Server" style="--c1:var(--nexus);--t:#0a2540;--ar:3/2"><div class="pic"><div class="art"><canvas id="modules" aria-hidden="true"></canvas><span id="modules-say">Payroll posts to the books.</span></div></div><span class="st live">Live</span><h3>Nexus</h3><p>HR, assets, finance, KYC, inventory and accounting in one business system.</p></a>
+    <a class="tile" href="#volleyball" data-tags="personal,JavaScript" style="--c1:var(--volleyball);--w:7;--ar:7/3.92;--t:#14171c"><div class="pic"><div class="art"><canvas id="courts" aria-hidden="true"></canvas><span id="courts-say">By luck: somebody is going to have a long night.</span></div></div><span class="st live">Live</span><h3>Volleyball team maker</h3><p>One tap, three fair teams. Nobody gets picked last.</p></a>
+    <a class="tile" href="#compressor" data-tags="personal,JavaScript" style="--c1:var(--compressor);--w:5;--ar:5/4;--t:#191c3a"><div class="pic"><div class="art"><canvas id="squeeze" aria-hidden="true"></canvas><span id="squeeze-say">27 MB. Discord takes 20.</span></div></div><span class="st live">Live</span><h3>Recording Compressor</h3><p>Makes a screen recording small enough for Discord, without leaving your browser.</p></a>
+    <a class="tile" href="#clips" data-tags="personal,Python" style="--c1:var(--clips);--w:5;--ar:5/4;--t:#16241a"><div class="pic"><div class="art"><canvas id="clipcut" aria-hidden="true"></canvas><span id="clipcut-say">Gemini watches the whole video.</span></div></div><span class="st dev">In development</span><h3>Clip pipeline</h3><p>Finds one good moment in a long video. Then it asks for permission.</p></a>
+    <a class="tile" href="#lolakad" data-tags="personal,C#,Blazor,Playwright" style="--c1:var(--lolakad);--w:7;--ar:7/3.92;--t:#fff"><div class="pic"><img src="img/lolakad-check.webp" width="1280" height="960" loading="lazy" alt="" style="object-position:50% 0"></div><span class="st dev">In development</span><h3>Lolakad</h3><p>Legal papers from a photo of an ID. A human still has to check it, on purpose.</p></a>
+    <a class="tile" href="#elsewhere" data-tags="personal,Python" style="--c1:var(--elsewhere);--w:7;--ar:7/3.92"><div class="pic"><img src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt=""></div><span class="st live">Live</span><h3>The Elsewhere</h3><p>A channel of strange short stories. Two episodes are out, and the hotel still has rooms.</p></a>
+    <a class="tile" href="#office" data-tags="personal,C#,Blazor,JavaScript" style="--c1:var(--office);--w:5;--ar:5/4"><div class="pic"><canvas data-room="about" data-view="146,160,174,126"></canvas><img src="img/room-boss.png" width="324" height="234" alt=""></div><span class="st use">In use</span><h3>Keobi's Office and my-brain</h3><p>A pixel office that shows what my AI agents are doing. I'm the one with the crown.</p></a>
+    <a class="tile" href="#cis" data-tags="personal,C#,Blazor,SQL Server" style="--c1:var(--cis);--t:#dfe7fb;--w:4"><div class="pic"><svg class="sign" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" d="M92 92c-4 38-10 82-16 122M150 88c-24 30-50 48-72 58 26 10 48 36 74 62 14 12 22-6 30-22 6-12 12-20 14-10 2 14-4 30 6 28 12-4 16-34 24-34 6 2-2 14 6 14 10 0 14-16 22-14 6 4-4 26 6 26 16-2 24-60 28-96 0 40-8 92 2 94 12 2 20-32 14-38-8-6-14 4-12 14 6 16 34 2 44-22-6 26-4 40 6 36 12-6 20-20 26-36-2 40-10 78-26 84-16 4-14-20 10-34"/><path d="M60 246h280" style="stroke:#14213d;stroke-width:2"/></svg></div><span class="st done">Finished</span><h3>Bank CIS form</h3><p>A long paper form, minus the paper. Your pen can retire.</p></a>
+    <a class="tile" href="#bottle2print" data-tags="school,PHP,Arduino" style="--c1:var(--bottle2print);--w:3;--ar:.978"><div class="pic"><img src="img/bottle2print.webp" width="714" height="835" loading="lazy" alt=""></div><span class="st school">School project</span><h3>Bottle2Print</h3><p>Feed it a plastic bottle, get printed pages.</p></a>
+    <a class="tile" href="#jof" data-tags="school,PHP,JavaScript" style="--c1:var(--jof);--w:5;--ar:1.688"><div class="pic"><img src="img/jof-booking.webp" width="1280" height="800" loading="lazy" alt=""></div><span class="st school">School project</span><h3>Jack of Fades</h3><p>Barbershop bookings, so nobody fights over a chair.</p></a>
+    <a class="tile" href="#tictactoe" data-tags="school,JavaScript" style="--c1:var(--tictactoe);--w:5;--ar:1.688"><div class="pic"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt=""></div><span class="st school">School project</span><h3>Under the Sea TicTacToe</h3><p>Play it here, if you can beat Expert.</p></a>
+    <a class="tile" href="#notibin" data-tags="school" style="--c1:var(--notibin);--w:3;--ar:.978"><div class="pic"><img src="img/notibin.webp" width="560" height="420" loading="lazy" alt=""></div><span class="st school">School project</span><h3>NotiBin</h3><p>A trash bin that tells you when it's had enough.</p></a>
+    <a class="tile" href="#lab" data-tags="school,Java" style="--c1:var(--lab);--w:4;--t:#27408b"><div class="pic"><div class="three"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt=""><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt=""></div></div><span class="st school">School project</span><h3>Lab reservation app</h3><p>Four computer labs, one schedule, fewer arguments.</p></a>
+    <a class="tile" href="#websites" data-tags="school,PHP,JavaScript" style="--c1:var(--websites);--w:5;--ar:1.688"><div class="pic"><img src="img/web-home.webp" width="1280" height="800" loading="lazy" alt=""></div><span class="st school">School project</span><h3>My first websites</h3><p>Yes, one says "Keobi the Great". I stand by it.</p></a>
+    <a class="tile" href="#site" data-tags="personal,JavaScript" style="--c1:var(--site);--w:7;--ar:2.398;--t:#3c4250"><div class="pic"><div class="nopes"><span><img src="img/site-office.webp" width="1280" height="800" loading="lazy" alt=""><b>Nope.</b></span><span><img src="img/site-red.webp" width="1280" height="800" loading="lazy" alt=""><b>Also nope.</b></span></div></div><span class="st live">Live</span><h3>This website</h3><p>Four designs in one day. The old ones still work.</p></a>
   </div>
 </section>
 
 
 <section class="wrap" id="work">
   <div class="exp-intro"><h2>Experience</h2><p class="lead">I'm a Junior Software Developer at <a href="https://erpcodex.com/" target="_blank" rel="noopener">Codex Business Solutions<span class="sr"> (opens in a new tab)</span></a>. I started as an intern in November 2025, joined as a junior developer in April 2026 and became a regular employee after my probation.</p></div>
-  <a class="job" id="scribe" style="--p:var(--scribe)" href="scribe/index.html"><p class="when">September 2026 to now</p><h3>Scribe</h3><p class="what">A mobile web app where clinicians clock in, document care and get consent forms signed, even with no connection. I work on visit forms, clock-in with GPS and signatures, and the sync.</p><span class="pill">Try the demo</span></a>
-  <a class="job" id="nexus" style="--p:var(--nexus)" href="nexus/index.html"><p class="when">February to September 2026</p><h3>Nexus</h3><p class="what">The company's flagship business system: HR, asset management, financial management, KYC, inventory and accounting on one database. I built features in all six, and a suite of 3,389 automated tests.</p><span class="pill">Try the demo</span></a>
+  <a class="job" id="scribe" style="--p:var(--scribe)" href="scribe/index.html"><p class="when">September 2026 to now<br><span class="st dev">In development</span></p><h3>Scribe</h3><p class="what">A mobile web app where clinicians clock in, document care and get consent forms signed, even with no connection. I work on visit forms, clock-in with GPS and signatures, and the sync.</p><span class="pill">Try the demo</span></a>
+  <a class="job" id="nexus" style="--p:var(--nexus)" href="nexus/index.html"><p class="when">February to September 2026<br><span class="st live">Live</span></p><h3>Nexus</h3><p class="what">The company's flagship business system: HR, asset management, financial management, KYC, inventory and accounting on one database. I built features in all six, and a suite of 3,389 automated tests.</p><span class="pill">Try the demo</span></a>
   <p class="stack-line">The code belongs to the company and its clients, so there are no screenshots or client names here.</p>
 </section>
 
@@ -420,9 +420,13 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 
 <dialog class="sheet" id="haven" style="--p:var(--haven)" aria-labelledby="t-haven">
   <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#volleyball">Next<span class="nx">: Volleyball team maker</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-haven">Haven Claws</h2><p class="role">Personal project, live since November 29, 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>430 commits since October 2026.</p></div></header>
+  <article class="sheet-in"><header><h2 id="t-haven">Haven Claws</h2><p class="role"><span class="st live">Live</span>Personal project, since November 29, 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>430 commits since October 2026.</p></div></header>
   <p class="lead">A booking app for a nail studio in Baguio and Villasis. Clients pick a set, a date and a time, then pay the deposit by QR. The owner approves bookings and runs her day from an iPad.</p>
   <a class="btn" href="https://havenclaws.com" target="_blank" rel="noopener">Visit havenclaws.com<span class="sr"> (opens in a new tab)</span></a>
+  <section class="why" id="case-haven">
+    <div><h3>The need</h3><p>A nail studio that works in two places needs its bookings, deposits and no-shows handled the same way every time.</p><p>And two clients can open the same free hour and both press Send. Only one of them can have it.</p></div>
+    <div id="case-haven-outage"><h3>What I built</h3><p>A booking app for clients and a calendar for the owner. A booking is held while the client pays the deposit, and the owner approves it.</p><p>Every time slot has a version number that changes on each save. If the slot changed after your page loaded it, the server refuses and asks you to pick again. The database checks once more while saving, for two requests that arrive together.</p><p>It also watches itself. When something fails in production, it emails me the page that failed.</p></div>
+  </section>
   <div class="shots">
     <figure><img src="img/haven-admin.webp" width="1180" height="1073" alt="Admin calendar for December 2026 with bookings colored by location."><figcaption>The owner's calendar, one color per location. Names are test data.</figcaption></figure>
     <figure><img src="img/haven-book.webp" width="640" height="1386" loading="lazy" alt="Phone screen for picking a date and time."><figcaption>Picking a time on a phone.</figcaption></figure>
@@ -447,24 +451,12 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     <div><h3>The hard part was the rules</h3><p>Deposits, timed holds, late fees, reschedules, price quotes and no-shows all change what a client may do next. Those decisions live in plain functions with their own tests, so the screens can't disagree with each other.</p></div>
     <div><h3>The test runner uses no AI</h3><p>I wrote a small tool that reads click-through flows from Markdown files and plays them with Playwright. The same steps run the same way every time, and a failure comes back as a short report.</p></div>
   </div>
-  <details class="case" id="case-haven"><summary>Case study: two clients, one time slot</summary><div class="file">
-    <h4>The problem</h4><p>Two people can open the same free time and both press Send. Without a guard, both would believe they had it.</p>
-    <h4>What I built</h4><p>Every time slot has a version number that the database changes on each save. The booking page sends back the version it loaded. If the slot has changed since then, the server refuses the booking and asks the client to pick again. The database also checks at the moment of saving, for two requests that arrive together.</p>
-    <h4>What went wrong</h4><p>My page first guessed the reason for a refusal from the words in the error message. A tester who already had an unpaid booking was told "That time was just taken" about a time that was free. Now the server marks "this time is gone" with its own status code, and the page never reads the wording.</p>
-    <h4>What I took from it</h4><p>A person can only fix a problem if the app names the right one. Error messages are for people, and status codes are for code.</p></div>
-  </details>
-<details class="case" id="case-haven-outage"><summary>Case study: when production ran out of connections</summary><div class="file">
-    <h4>The problem</h4><p>About two weeks after launch, my alert emails started reporting server errors. Some requests could not reach the database at all.</p>
-    <h4>What I found</h4><p>The hosted database allowed 15 connections in total. My API had never been given a limit, so its library could try to open up to 100. During a deploy, two copies of the API also run at once and share the same 15.</p>
-    <h4>The fix</h4><p>I capped each copy at 6 connections and wrote the reason into the setup guide. The alerts had a bug too: they always said the failing page was "unmatched". I fixed that and added a test, so the next alert says where to look.</p>
-    <h4>What I took from it</h4><p>When a service has a fixed limit, the app needs its own smaller one.</p></div>
-  </details>
   <p class="stack-line">.NET 10, ASP.NET Core, Blazor WebAssembly PWA, PostgreSQL on Supabase, EF Core, Render, GitHub Actions. The code is private.</p>
   </article>
 </dialog>
 <dialog class="sheet" id="volleyball" style="--p:var(--volleyball)" aria-labelledby="t-volleyball">
   <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#compressor">Next<span class="nx">: Recording Compressor</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-volleyball">Volleyball team maker</h2><p class="role">Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>20 commits on December 23, 2026.</p></div></header>
+  <article class="sheet-in"><header><h2 id="t-volleyball">Volleyball team maker</h2><p class="role"><span class="st live">Live</span>Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>20 commits on December 23, 2026.</p></div></header>
   <div class="two" style="align-items:center">
     <div>
       <p class="lead">A sign-up page and team maker for a weekly volleyball club. Players tap the time they'll arrive, and the organizer gets fair teams with one button.</p>
@@ -474,6 +466,10 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     </div>
     <figure style="margin:0"><div class="phones"><img src="img/volleyball-join.webp" width="500" height="1010" loading="lazy" alt="Sign-up screen asking Are you in, Ana? with buttons for 5PM, 6PM and 7PM."><img src="img/volleyball-in.webp" width="500" height="1010" loading="lazy" alt="The same screen after tapping 6PM. It says You're in, Ana! and offers to bring a friend."><img src="img/volleyball-team.webp" width="500" height="1010" loading="lazy" alt="Later, the screen shows You're on Team 2 with six players, their positions and the game lineup."></div><figcaption>Tap a time, you're in, meet your team. The players are made up.</figcaption></figure>
   </div>
+  <section class="why" id="case-volleyball">
+    <div><h3>The need</h3><p>The club signed up in a shared Google Sheet. Every week, someone had to turn that list of names, positions, levels and arrival times into fair teams.</p></div>
+    <div><h3>What I built</h3><p>A page where players tap the time they'll arrive, and a page where the admins make the teams. Changes are saved one at a time, so two people tapping together don't erase each other.</p><p>The team maker starts with a rough split, then tries up to 18,000 small moves and swaps. A change stays only if the teams don't get less fair. It spreads out the setters, the middles, the strongest players and the late ones. Friends move as one.</p><p>People type names differently, so when a new name looks like one the club already has, the page asks "Is this you?" first.</p></div>
+  </section>
   <section class="fair" id="try-teams" aria-labelledby="t-teams">
     <h3 id="t-teams">Try to make fair teams</h3>
     <p>Eighteen made-up players signed up, and you're one of them. Dina and Hana came together. Three people will be late. Try your luck first, then the app.</p>
@@ -482,23 +478,18 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     <div id="teams"></div>
     <p class="tiny">More dots means a better player: three for advanced, two for intermediate, one for beginner. This runs the same team maker code as the real app. Sorry about your one dot.</p>
   </section>
-  <details class="case" id="case-volleyball"><summary>Case study: from a pasted list to one tap</summary><div class="file">
-    <h4>The problem</h4><p>The club signed up in a shared Google Sheet. Every week, someone had to turn that list of names, positions, levels and arrival times into fair teams.</p>
-    <h4>The first version</h4><p>The organizer copied the sheet and pasted it into my page, and the page made the teams. It worked, but the list was saved in one browser, so only one device had it.</p>
-    <h4>What I changed</h4><p>That same night, the players got their own page. They tap their time, several admins share one list, and the Google Sheet became the database. Changes are saved one at a time, so two people tapping together don't erase each other.</p>
-    <h4>How it makes teams</h4><p>It starts with a rough split, then tries up to 18,000 small moves and swaps. A change stays only if the teams don't get less fair. Total level counts the most. It also spreads out the setters, the middles, the strongest players and the late ones. Friends move as one.</p>
-    <h4>The hard part</h4><p>People type names differently. When a new name looks like one the club already has, the page asks "Is this you?" before adding anyone. Two swapped letters count as one slip, so Jhon still finds John.</p>
-    <h4>What went wrong</h4><p>The admin button for changing a player's time did nothing. Inside that click, I had a variable called "at", and it hid a function that was also called "at". The rest of the page worked, so it was easy to miss.</p>
-    <h4>What I took from it</h4><p>Short names are quick to type and quick to collide.</p></div>
-  </details>
   </article>
 </dialog>
 <dialog class="sheet" id="compressor" style="--p:var(--compressor)" aria-labelledby="t-compressor">
-  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#cis">Next<span class="nx">: Bank CIS form</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-compressor">Recording Compressor</h2><p class="role">Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>8 commits on December 23 and 24, 2026.</p></div></header>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#lolakad">Next<span class="nx">: Lolakad</span></a></div>
+  <article class="sheet-in"><header><h2 id="t-compressor">Recording Compressor</h2><p class="role"><span class="st live">Live</span>Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>8 commits on December 23 and 24, 2026.</p></div></header>
   <p class="lead">A web page that gets a screen recording under 20 MB, so it can go on Discord for free. It all happens in your browser. Nothing is uploaded until you press Send.</p>
   <a class="btn" href="https://keobiii1.github.io/recording-compressor/" target="_blank" rel="noopener">Open the compressor<span class="sr"> (opens in a new tab)</span></a>
   <a class="btn" href="https://github.com/Keobiii1/recording-compressor" target="_blank" rel="noopener">See the code<span class="sr"> (opens in a new tab)</span></a>
+  <section class="why" id="case-compressor">
+    <div><h3>The need</h3><p>Discord's free limit is 20 MB, and a few minutes of screen recording can go past it. I also didn't want a video to leave the computer just to get smaller.</p></div>
+    <div><h3>What I built</h3><p>A page that cuts the recording into pieces of up to a minute, compresses several at the same time and joins them back into one file. If that is still over 20 MB, it comes out in parts.</p><p>Each piece has its own background worker, so the page doesn't freeze. Laptops slow down a lot on battery, so the page checks for that and tells you to plug it in.</p></div>
+  </section>
   <section class="peek" id="try-text" aria-labelledby="t-peek">
     <h3 id="t-peek">Can you still read it?</h3>
     <p>Drag the line. The left side is the original recording, 27 MB. The right side is what came out, 4 MB.</p>
@@ -517,76 +508,98 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     <div><h3>Made for test recordings</h3><p>Cut off the start or the end, line up several recordings, and write what you tested while it works. The video and the note can go to a Discord channel together with one click. A 12-minute recording takes about a minute on a normal laptop.</p></div>
     <div><h3>Text first, movie second</h3><p>I set it up for reading, not for watching. It keeps 10 frames a second, or 5 for long recordings, and uses a newer video format called AV1. I skipped graphics-card encoders because they blur small text at this size.</p></div>
   </div>
-  <details class="case" id="case-compressor"><summary>Case study: the fast parts that were slow</summary><div class="file">
-    <h4>The problem</h4><p>Discord's free limit is 20 MB, and a few minutes of screen recording can go past it. I also didn't want a video to leave the computer just to get smaller.</p>
-    <h4>What I built</h4><p>The page cuts the recording into pieces of up to a minute, compresses several at the same time and joins them back into one file. If that is still over 20 MB, it comes out in parts.</p>
-    <h4>The first version</h4><p>All the work ran on the page itself. Sixteen minutes after I saved that one, each piece had its own background worker, and it got faster.</p>
-    <h4>What surprised me</h4><p>The graphics card was the slow way to read the video, because every frame had to be copied back before it could be compressed. And my own progress bar was in the way. Redrawing it for every frame slowed the compressing down, so now it redraws four times a second at most.</p>
-    <h4>The bug that wasn't</h4><p>Laptops slow down a lot on battery, and that looks exactly like a slow page. So the page checks, and tells you to plug it in.</p>
-    <h4>What I took from it</h4><p>Sometimes the slow part is the part that tells you how slow it is.</p></div>
-  </details>
   <p class="stack-line">JavaScript, WebCodecs, AV1, Web Workers, Mediabunny. No framework, MIT license. Needs an up-to-date Chrome or Edge.</p>
   </article>
 </dialog>
+<dialog class="sheet" id="lolakad" style="--p:var(--lolakad)" aria-labelledby="t-lolakad">
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#clips">Next<span class="nx">: Clip pipeline</span></a></div>
+  <article class="sheet-in"><header><h2 id="t-lolakad">Lolakad</h2><p class="role"><span class="st dev">In development</span>Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>5 commits on December 30, 2026.</p></div></header>
+  <p class="lead">An app that prepares legal papers from photos of an ID and a land title, even with no internet. The name is lola (grandmother) plus lakad (an errand).</p>
+  <section class="why" id="need-lolakad">
+    <div><h3>The need</h3><p>In the Philippines, sending someone else to process your papers starts with more papers: a Special Power of Attorney, an authorization letter or an affidavit.</p><p>The names and numbers get copied by hand from IDs and land titles, and one wrong digit can mean doing it again.</p></div>
+    <div><h3>What I built</h3><p>An app with 14 kinds of documents and five steps: choose, add the ID, check, list the tasks, finish. It reads the ID and the title from photos and fills in the form.</p><p>It never trusts its own reading. Every detail stays yellow until a person ticks it, and a document can't be saved until everything is checked. Then it comes out as Word or PDF.</p><p>Names and photos are encrypted and stay on the device. The photos are read inside the browser, so nothing is sent anywhere.</p></div>
+  </section>
+  <div class="two screens">
+    <figure><img class="photo" src="img/lolakad-check.webp" width="1280" height="960" loading="lazy" alt="The Check step. A sample driver's license and land title on the left, and a Special Power of Attorney on the right with the details marked in yellow."><figcaption>Yellow means nobody has checked it yet. The person, the ID and the title are made up.</figcaption></figure>
+    <figure><img class="photo" src="img/lolakad-finish.webp" width="1280" height="960" loading="lazy" alt="The Finish step. Three ticked checks, a Checked by field and buttons to save as Word or PDF, beside the finished document."><figcaption>Everything is ticked, so the save buttons work.</figcaption></figure>
+  </div>
+  <h3>Still to do</h3><p>A lawyer or notary has to approve the wording before anyone uses it for real. After that, I'll put it online so phones can install it, and add sync between devices.</p>
+  <p class="stack-line">.NET 10, Blazor WebAssembly PWA, Tesseract, pdfmake, IndexedDB, Web Crypto, xUnit, Playwright. The code is private.</p>
+  </article>
+</dialog>
+<dialog class="sheet" id="clips" style="--p:var(--clips)" aria-labelledby="t-clips">
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#elsewhere">Next<span class="nx">: The Elsewhere</span></a></div>
+  <article class="sheet-in"><header><h2 id="t-clips">Clip pipeline</h2><p class="role"><span class="st dev">In development</span>Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>1 commit on December 28, 2026. It was a long one.</p></div></header>
+  <p class="lead">A small robot editor. It turns long campaign footage into one short vertical clip a day, and asks me before anything goes out.</p>
+  <section class="why" id="need-clips">
+    <div><h3>The need</h3><p>Brands pay for short clips cut from their long videos. Each campaign has its own rules about length, words and what must be on screen, and a clip that breaks one doesn't count.</p><p>Finding one good moment by hand means watching everything first.</p></div>
+    <div><h3>What I built</h3><p>Gemini watches the footage and suggests up to five moments. Plain code then checks each one against the campaign's rules: length, banned words, and parts I already used. No AI there, so a bad idea can't talk its way through.</p><p>The best one left is cut into a vertical clip with a title and an ad label, and sent to my phone on Telegram with two buttons.</p><p>It runs on GitHub on a schedule, so my laptop can sleep. It has no access to my social accounts.</p></div>
+  </section>
+  <ol class="steps">
+    <li>In the evening, Gemini watches a small copy of the footage.</li>
+    <li>The rules drop anything that doesn't qualify.</li>
+    <li>ffmpeg cuts the best moment and adds the title.</li>
+    <li>Telegram asks me: Approve or Skip.</li>
+    <li>In the morning, the approved clip comes back, ready to post.</li>
+  </ol>
+  <h3 style="margin-top:48px">Still to do</h3><p>The tool is built, but it hasn't had a campaign to run on yet. If I don't answer, nothing gets posted. That part works great.</p>
+  <p class="stack-line">Python, Gemini API, ffmpeg, GitHub Actions, Telegram Bot API. The code is private.</p>
+  </article>
+</dialog>
 <dialog class="sheet" id="cis" style="--p:var(--cis)" aria-labelledby="t-cis">
-  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#office">Next<span class="nx">: Keobi's Office and my-brain</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-cis">Bank CIS form</h2><p class="role">Showcase project</p><div class="commits"><canvas aria-hidden="true"></canvas><p>47 commits in March and April 2026.</p></div></header>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#bottle2print">Next<span class="nx">: Bottle2Print</span></a></div>
+  <article class="sheet-in"><header><h2 id="t-cis">Bank CIS form</h2><p class="role"><span class="st done">Finished</span>Showcase project</p><div class="commits"><canvas aria-hidden="true"></canvas><p>47 commits in March and April 2026.</p></div></header>
+  <p class="lead">A showcase app that turns a bank's paper Customer Information Sheet into guided online registration, for people and for businesses.</p>
+  <section class="why" id="case-cis">
+    <div><h3>The need</h3><p>The bank form is long, and it asks for photos of several IDs. A refresh halfway through should not mean starting again.</p></div>
+    <div><h3>What I built</h3><p>Registration in seven steps, with each draft kept in the browser. Photos of IDs would fill the browser's storage, so drafts keep the typed answers and leave the photos out.</p><p>One registration writes to more than ten tables, and either all of it saves or none of it does. Staff can search customers by number and print a record laid out like the original paper form.</p><p>I wrote 47 of the 52 commits, with help from a teammate on setup and the database migration.</p></div>
+  </section>
   <div class="two" style="align-items:center">
     <div>
-      <p class="lead">A showcase app that turns a bank's paper Customer Information Sheet into guided online registration, for people and for businesses.</p>
-      <p>Photos of IDs would overflow the browser's storage, so drafts save the typed answers and leave the images out. One registration writes to more than ten tables, and either all of it saves or none of it does.</p>
-      <p>Staff can search customers by number and print a record laid out like the original paper form.</p>
+      <h3>The part you can try</h3>
+      <p>The paper form ends with a signature, so the app has a pad for it. This is a small replica.</p>
       <p class="stack-line">.NET 10, ASP.NET Core Web API, Blazor WebAssembly PWA, EF Core 10, SQL Server, FluentValidation.</p>
     </div>
     <div class="paper">
       <h3>Customer Information Sheet</h3>
       <dl><div><dt>Customer number</dt><dd>IND0000001</dd></div><div><dt>Type</dt><dd>Individual</dd></div><div><dt>Name</dt><dd>You, the visitor</dd></div><div><dt>Purpose</dt><dd>Looking around</dd></div></dl>
-      <p style="margin:14px 0 0" id="padlabel">Your turn: sign below. This is a small replica of the app's signature pad, and nothing you draw is saved.</p>
+      <p style="margin:14px 0 0" id="padlabel">Your turn: sign below. Nothing you draw is saved.</p>
       <canvas id="pad" role="img" aria-labelledby="padlabel"></canvas>
       <button class="btn" id="clear" type="button">Clear signature</button>
     </div>
   </div>
-  <details class="case" id="case-cis"><summary>Case study: a paper form that saves itself</summary><div class="file">
-    <h4>The problem</h4><p>The bank form is long, and it asks for photos of several IDs. A refresh halfway through should not mean starting again.</p>
-    <h4>What I built</h4><p>Registration is split into seven steps, and each draft is kept in the browser. Photos can be several megabytes each, enough to fill the browser's storage and make saving fail. Drafts keep the typed answers only, and the photos stay in memory until the form is sent.</p>
-    <h4>Saving it safely</h4><p>One person's registration touches more than ten tables. They all save inside one transaction, so a failure leaves nothing half-written.</p>
-    <h4>What I would do next</h4><p>Let the database hand out customer numbers, so two registrations at the same second can never get the same one. Then add automated tests, which this project does not have yet.</p>
-    <h4>My part</h4><p>I wrote most of it: 47 of the 52 commits, with help from a teammate on setup and the database migration.</p></div>
-  </details>
   </article>
 </dialog>
 <dialog class="sheet" id="office" style="--p:var(--office)" aria-labelledby="t-office">
-  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#elsewhere">Next<span class="nx">: The Elsewhere</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-office">Keobi's Office and my-brain</h2><p class="role">Personal project</p><div class="commits"><canvas aria-hidden="true"></canvas><p>127 commits since October 2026: 6 in the office and 121 in the notebook.</p></div></header>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#cis">Next<span class="nx">: Bank CIS form</span></a></div>
+  <article class="sheet-in"><header><h2 id="t-office">Keobi's Office and my-brain</h2><p class="role"><span class="st use">In use</span>Personal project</p><div class="commits"><canvas aria-hidden="true"></canvas><p>135 commits since October 2026: 8 in the office and 127 in the notebook.</p></div></header>
   <div class="solo">
     
     <div>
     <p class="lead">I code with several AI agents. This office lets me see what each one is doing, and a shared notebook teaches them all how I work.</p></div>
   </div>
+  <section class="why" id="case-office">
+    <div><h3>The need</h3><p>With several AI agents open at once, I could not tell which one was working and which one was waiting for me. And each of them started with no idea how I like things done.</p></div>
+    <div><h3>What I built</h3><p>An office that draws every agent as a character at a desk, and a notebook they all read before they start.</p><p>The first version could also chat and run scripts. I still did my real work in the editor, so I took all of that out. Now it only reads the logs the tools already write.</p></div>
+  </section>
   <div class="two jobs">
     <div><h3>The office</h3><p>A local web app reads the session logs of Claude Code, Codex, Antigravity and Gemini CLI. Each session becomes a character at a desk, with a speech bubble for its current step. It holds up a question mark when it needs me.</p><p>The whole scene is drawn in code on a canvas. It only watches: it never starts an agent or writes to a repo.</p></div>
-    <div><h3>The brain</h3><p>An Obsidian vault holds my coding standards, project decisions, reusable skills and a library of 29 bug-fix notes. Every agent reads the same rules, so I can switch tools without starting over.</p><p>I plan the work, agents help write it, and I test it by hand before it merges.</p></div>
+    <div><h3>The brain</h3><p>An Obsidian vault holds my coding standards, project decisions, reusable skills and a library of 33 bug-fix notes. Every agent reads the same rules, so I can switch tools without starting over.</p><p>I plan the work, agents help write it, and I test it by hand before it merges.</p></div>
   </div>
-  <details class="case" id="case-office"><summary>Case study: the version I threw away</summary><div class="file">
-    <h4>The problem</h4><p>With several AI agents open at once, I could not tell which one was working and which one was waiting for me.</p>
-    <h4>The first version</h4><p>It could chat with agents, run scripts and store its history in a database. After about a week I saw that I still did my real work in the editor, and the app was one more place to manage.</p>
-    <h4>What I changed</h4><p>I removed the chat, the scripts and the database. The tools already write session logs, so the office only reads those logs and draws what it finds. Everything is rebuilt from them each time it starts.</p>
-    <h4>The hard part</h4><p>Those log formats are not documented and can change with any update. Each tool has its own reader, every field is treated as optional, and a line it cannot read is skipped. If a tool changes its format, there is one place to fix, with tests around it.</p>
-    <h4>What I took from it</h4><p>Removing features made it the tool I needed.</p></div>
-  </details>
   <p class="stack-line">ASP.NET Core, Blazor, HTML canvas, SQLite, xUnit, PowerShell, Obsidian, Markdown.</p>
   </article>
 </dialog>
 <dialog class="sheet" id="elsewhere" style="--p:var(--elsewhere)" aria-labelledby="t-elsewhere">
-  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#bottle2print">Next<span class="nx">: Bottle2Print</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-elsewhere">The Elsewhere</h2><p class="role">Personal project, YouTube</p></header>
+  <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#office">Next<span class="nx">: Keobi's Office and my-brain</span></a></div>
+  <article class="sheet-in"><header><h2 id="t-elsewhere">The Elsewhere</h2><p class="role"><span class="st live">Live</span>Personal project, YouTube</p></header>
   <img class="banner" src="img/elsewhere-banner.webp" width="2000" height="469" loading="lazy" alt="The Elsewhere channel banner: a row of dark doors with golden light coming through.">
   <div class="two" style="align-items:center">
     <div>
       
       <p class="lead">A YouTube channel of short, strange stories in one shared universe: an infinite hotel, a monster apartment, an endless train and three more series.</p>
-      <p>The images are made with AI. I run it like a software project, with a story bible, character sheets, a script template and a build script that assembles each episode and checks it for visual glitches.</p>
-      <p>Episode 1, "Room 4,117", is a draft right now. Nothing has been released yet.</p>
+      <p>The first two episodes of The Infinite Hotel are out: "Room 4,117" and "Do Not Disturb". Episode 3 is next.</p>
+      <a class="btn" href="https://youtube.com/shorts/Zi-WQQUxkYQ" target="_blank" rel="noopener">Watch Episode 1<span class="sr"> (opens in a new tab)</span></a>
+      <a class="btn" href="https://youtube.com/shorts/kj_mQHkajiA" target="_blank" rel="noopener">Watch Episode 2<span class="sr"> (opens in a new tab)</span></a>
       <a class="btn" href="https://www.youtube.com/@ElsewhereDoors" target="_blank" rel="noopener">Open the channel<span class="sr"> (opens in a new tab)</span></a>
     </div>
     <div class="film">
@@ -594,17 +607,15 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
       <img src="img/elsewhere-09.webp" width="640" height="1138" loading="lazy" alt="Episode frame: a gloved hand offering a key tagged 4117.">
     </div>
   </div>
-  <details class="case" id="case-elsewhere"><summary>Case study: making episodes like software</summary><div class="file">
-    <h4>The problem</h4><p>AI images drift. A character's face can change between scenes, and it is easy to notice only after the whole video has been rendered.</p>
-    <h4>What I built</h4><p>Every character has reference images and notes. Before any voice or video is made, a storyboard shows one frame for each scene, and I fix single frames until it is right. A build script then times each scene to the voice and adds captions, music and sound.</p>
-    <h4>Checking it</h4><p>After a render, a script measures the video for sudden jumps in the picture. It flagged several in the Episode 1 draft, mostly in the first four seconds.</p>
-    <h4>Where it is now</h4><p>Those jumps are the next thing to fix before anything is released.</p></div>
-  </details>
+  <section class="why" id="case-elsewhere">
+    <div><h3>The need</h3><p>The pictures are made with AI, and AI pictures drift. A character's face or a doorknob can change between shots, and it is easy to notice only after the whole video is done.</p></div>
+    <div><h3>What I built</h3><p>A way of making episodes that works like a software project: a story bible, reference pictures for every character, a script template and a checklist of what must stay the same in every shot.</p><p>First I make a storyboard with one frame for each scene. No voice or video gets made until I approve it. Then a build script times the scenes to the voice, adds captions, music and sound, and checks the video for sudden jumps.</p></div>
+  </section>
   </article>
 </dialog>
 <dialog class="sheet" id="bottle2print" style="--p:var(--bottle2print)" aria-labelledby="t-bottle2print">
   <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#notibin">Next<span class="nx">: NotiBin</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-bottle2print">Bottle2Print</h2><p class="role">Developer and project manager, 2025</p></header>
+  <article class="sheet-in"><header><h2 id="t-bottle2print">Bottle2Print</h2><p class="role"><span class="st school">School project</span>Developer and project manager, 2025</p></header>
   <div class="build two" style="align-items:center">
     <div>
     
@@ -613,6 +624,10 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     </div>
     <figure style="margin:0"><img class="photo" src="img/bottle2print.webp" width="714" height="835" loading="lazy" alt="The finished Bottle2Print machine: a large maroon metal box with a round bottle slot, a touch screen, a card reader and a paper tray."><figcaption>The finished machine, with its bottle slot, screen, card reader and paper tray.</figcaption></figure>
   </div>
+  <section class="why" id="case-bottle2print">
+    <div><h3>The need</h3><p>Empty plastic bottles should be worth something, like printed pages. For that to be fair, the points have to match what really went into the machine.</p></div>
+    <div><h3>What I built</h3><p>The Arduino handles the parts you touch: the card reader, the sensors and the servo. The ESP32 sends each bottle to the server over Wi-Fi. The PHP app keeps the accounts, the points and the print jobs, so only one place knows your balance.</p><p>You scan a QR code on the machine and upload a PDF from your phone, so nobody has to plug in a flash drive.</p></div>
+  </section>
     <ol class="steps">
       <li>Tap your ID card to log in.</li>
       <li>Drop in empty plastic bottles. Anything else gets flagged.</li>
@@ -620,17 +635,11 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
       <li>Scan the QR code and send a PDF from your phone.</li>
       <li>Print it, and the points pay for the pages.</li>
     </ol>
-  <details class="case" id="case-bottle2print"><summary>Case study: three parts that have to agree</summary><div class="file">
-    <h4>The problem</h4><p>One visit uses a card reader, bottle sensors, a phone upload and a printer. The points have to match what really went into the machine.</p>
-    <h4>How we split it</h4><p>The Arduino handles the parts you touch: the card reader, the sensors and the servo. The ESP32 sends each bottle to the server over Wi-Fi, along with a regular "still here" signal. The PHP app keeps the accounts, the points and the print jobs, so there is one place that knows your balance.</p>
-    <h4>Printing from a phone</h4><p>You scan a QR code on the machine and upload a PDF, so nobody has to plug in a flash drive.</p>
-    <h4>What I would do next</h4><p>Test the server side without the machine by sending it recorded sensor events.</p></div>
-  </details>
   </article>
 </dialog>
 <dialog class="sheet" id="notibin" style="--p:var(--notibin)" aria-labelledby="t-notibin">
   <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#jof">Next<span class="nx">: Jack of Fades barbershop portal</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-notibin">NotiBin</h2><p class="role">Developer and project manager, 2024</p></header>
+  <article class="sheet-in"><header><h2 id="t-notibin">NotiBin</h2><p class="role"><span class="st school">School project</span>Developer and project manager, 2024</p></header>
   <div class="build two" style="align-items:center">
     <figure style="margin:0"><img class="photo" src="img/notibin.webp" width="560" height="420" loading="lazy" alt="NotiBin, a red bin with a recycling symbol, two small screens and a green light on its lid, beside its project poster."><figcaption>NotiBin on show at IT Month 2024. Photo by Abigail Amparo, cropped.</figcaption></figure>
     <div>
@@ -644,7 +653,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 </dialog>
 <dialog class="sheet" id="jof" style="--p:var(--jof)" aria-labelledby="t-jof">
   <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#tictactoe">Next<span class="nx">: Under the Sea TicTacToe</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-jof">Jack of Fades barbershop portal</h2><p class="role">Developer and project manager, 2024 to 2025</p><div class="commits"><canvas aria-hidden="true"></canvas><p>87 of the team's 296 commits, in January and February 2025.</p></div></header>
+  <article class="sheet-in" id="case-jof"><header><h2 id="t-jof">Jack of Fades barbershop portal</h2><p class="role"><span class="st school">School project</span>Developer and project manager, 2024 to 2025</p><div class="commits"><canvas aria-hidden="true"></canvas><p>87 of the team's 296 commits, in January and February 2025.</p></div></header>
   <div class="build two" style="align-items:center">
     <div>
       
@@ -652,12 +661,6 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
       <p>A booking site with separate areas for customers, barbers and the owner. Customers pick a barber and a time slot and send a GCash payment. The owner handles walk-ins, services and earnings, with monthly reports.</p>
       <p>Three of us built it over about ten weeks. I wrote 87 of the 296 commits, mostly on booking, time slots, payments and walk-ins.</p>
       <p class="stack-line">PHP, MySQL, JavaScript, PHPMailer.</p>
-      <details class="case" id="case-jof"><summary>Case study: one time slot, several barbers</summary><div class="file">
-    <h4>The problem</h4><p>A shop with several barbers can take several customers at the same time. Closing a time after the first booking would lose business, and never closing it would overbook the shop.</p>
-    <h4>How it works</h4><p>For each time, the site counts the bookings that are not cancelled and compares them with the number of barbers marked as available. The time closes only when every barber is taken, and it opens again when someone cancels.</p>
-    <h4>What took the longest</h4><p>Customers and walk-ins share the same times, and one visit can include several people. A good share of my commits went into keeping both sides in step.</p>
-    <h4>What I would do next</h4><p>Have the database refuse an extra booking as well, the way I later did in Haven Claws.</p></div>
-  </details>
     </div>
     <figure style="margin:0"><img class="photo" src="img/jof-booking.webp" width="1280" height="800" loading="lazy" alt="Jack of Fades booking form with date, time slot, service, haircut, add-on, barber and payment options."><img class="photo" style="margin-top:14px" src="img/jof-admin.webp" width="1040" height="580" loading="lazy" alt="Admin table of pending customers with Approve and Cancel buttons."><figcaption>The customer's booking form and the owner's approval list. Names are sample data.</figcaption></figure>
   </div>
@@ -665,7 +668,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 </dialog>
 <dialog class="sheet" id="tictactoe" style="--p:var(--tictactoe)" aria-labelledby="t-tictactoe">
   <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#lab">Next<span class="nx">: Lab reservation app</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-tictactoe">Under the Sea TicTacToe</h2><p class="role">Developer, team of four, 2024</p></header>
+  <article class="sheet-in" id="case-tictactoe"><header><h2 id="t-tictactoe">Under the Sea TicTacToe</h2><p class="role"><span class="st school">School project</span>Developer, team of four, 2024</p></header>
   <div class="build two" style="align-items:center">
     <a class="game" href="#play"><img src="img/tictactoe.webp" width="1000" height="598" loading="lazy" alt="Title screen of Under the Sea Tic Tac Toe, with a smiling shark, a squid and coral."></a>
     <div>
@@ -674,18 +677,13 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
       <p>A 5 by 6 board where any full line wins, even the two-square corners. Play a friend or a computer with three difficulty levels. First to five rounds takes it.</p>
       <a class="btn" href="#play">Play it now</a>
       <a class="btn" style="--b:#0f4346;--c:#fff6e2" href="https://github.com/Keobiii1/TicTacToe" target="_blank" rel="noopener">See the code<span class="sr"> (opens in a new tab)</span></a>
-      <details class="case" id="case-tictactoe"><summary>Case study: teaching the computer to block</summary><div class="file">
-    <h4>The problem</h4><p>On this board, two squares in a corner are enough to win. A computer that plays at random loses almost at once.</p>
-    <h4>How Expert thinks</h4><p>It checks in order. Can I win now? Can you win next turn? If so, it takes that square. Then it moves to guard the corners, and only after that does it pick at random.</p>
-    <h4>What I would do next</h4><p>The three levels are three copies of nearly the same file. I would keep one game with three small sets of rules.</p></div>
-  </details>
     </div>
   </div>
   </article>
 </dialog>
 <dialog class="sheet" id="lab" style="--p:var(--lab)" aria-labelledby="t-lab">
   <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#websites">Next<span class="nx">: My first websites</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-lab">Lab reservation app</h2><p class="role">Back-end developer, 2023</p></header>
+  <article class="sheet-in" id="case-lab"><header><h2 id="t-lab">Lab reservation app</h2><p class="role"><span class="st school">School project</span>Back-end developer, 2023</p></header>
   <div class="build two" style="align-items:center">
     <div>
       
@@ -693,11 +691,6 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
       <p>An Android app for booking the school's four computer labs. A section picks a lab, time, date and purpose, and an admin accepts or declines the request.</p>
       <p>Approved bookings appear on a shared calendar that updates live, so everyone sees when a lab is taken.</p>
       <p class="stack-line">Java, Android, Firebase Authentication, Cloud Firestore.</p>
-      <details class="case" id="case-lab"><summary>Case study: a schedule everyone sees at once</summary><div class="file">
-    <h4>The problem</h4><p>Several sections share four computer labs, and each one needs to know which are taken.</p>
-    <h4>How it works</h4><p>A request starts as "To Be Reviewed", and an admin approves or declines it. The calendar listens to the database and shows approved requests only, so it changes on every phone without a refresh.</p>
-    <h4>What I would do next</h4><p>The app leaves clashes to the admin. I would have it warn when a lab is already booked for that time.</p></div>
-  </details>
     </div>
     <figure style="margin:0"><div class="phones"><img src="img/lab-home.webp" width="500" height="1000" loading="lazy" alt="Student home screen with buttons to reserve a lab, view the schedule and see requests."><img src="img/lab-reserve.webp" width="500" height="1000" loading="lazy" alt="Reservation form with section, lab, time, date and purpose."><img src="img/lab-approve.webp" width="500" height="1000" loading="lazy" alt="Admin screen with Accept and Decline buttons."></div><figcaption>Screens redrawn from the app's layout files, with sample data.</figcaption></figure>
   </div>
@@ -705,7 +698,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 </dialog>
 <dialog class="sheet" id="websites" style="--p:var(--websites)" aria-labelledby="t-websites">
   <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#site">Next<span class="nx">: This website</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-websites">My first websites</h2><p class="role">Developer, 2023 to 2024</p><div class="commits"><canvas aria-hidden="true"></canvas><p>20 commits in December 2023 and January 2024.</p></div></header>
+  <article class="sheet-in"><header><h2 id="t-websites">My first websites</h2><p class="role"><span class="st school">School project</span>Developer, 2023 to 2024</p><div class="commits"><canvas aria-hidden="true"></canvas><p>20 commits in December 2023 and January 2024.</p></div></header>
   <div class="build">
     
     
@@ -721,7 +714,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 </dialog>
 <dialog class="sheet" id="site" style="--p:var(--site)" aria-labelledby="t-site">
   <div class="sheet-bar"><button type="button" class="pill" data-close><svg class="back-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5"/></svg><span>Close</span></button><a class="pill" href="#haven">Next<span class="nx">: Haven Claws</span></a></div>
-  <article class="sheet-in"><header><h2 id="t-site">This website</h2><p class="role">Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>17 commits when I last counted, on December 22, 2026.</p></div></header>
+  <article class="sheet-in"><header><h2 id="t-site">This website</h2><p class="role"><span class="st live">Live</span>Personal project, December 2026</p><div class="commits"><canvas aria-hidden="true"></canvas><p>28 commits when I last counted, on December 31, 2026.</p></div></header>
   <div class="build">
     <p>Four designs in one day. The first was saved at 5:15 AM on December 22, 2026, and the one you're looking at was standing by 2:45 PM. The first three still work, so open them and judge for yourself.</p>
     <p>That's what AI changed for me. I can see a whole idea working before I decide if it's any good. It makes the tries faster. Saying no is still my job.</p>
@@ -752,12 +745,13 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 <dialog id="viewer" aria-label="Larger picture"><form method="dialog"><button class="btn">Close</button></form><img alt=""></dialog>
 <div class="cursor" id="cursor" aria-hidden="true">Open</div>
 
-<script src="brain.js?v=f861955f"></script>
+<script src="brain.js?v=07ef4c31"></script>
 <nav id="track" aria-hidden="true"><i class="line"></i><i class="you"></i><b>Scroll</b></nav>
-<script src="dots.js?v=bbacb214"></script>
+<script src="dots.js?v=7fa6aaca"></script>
 <script src="teams.js?v=678bd4b2"></script>
 <script src="squeeze.js?v=62e4bdbf"></script>
-<script src="office.js?v=9489e37d"></script>
+<script src="clips.js?v=1f192327"></script>
+<script src="office.js?v=dc5e0c38"></script>
 <script>
 {
   const $ = id => document.getElementById(id), root = document.documentElement;
@@ -787,7 +781,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
     made.hidden = known; made.textContent = `Made with ${tag}`;
   });
   $('filters').onclick = e => { const c = e.target.closest('.chip'); if (c) filter(c.dataset.f || ''); };
-  for (const tool of ['C#', 'Blazor', 'SQL Server', 'PostgreSQL', 'Playwright', 'JavaScript', 'PHP', 'Java', 'Arduino']) {
+  for (const tool of ['C#', 'Blazor', 'SQL Server', 'PostgreSQL', 'Playwright', 'Python', 'JavaScript', 'PHP', 'Java', 'Arduino']) {
     const b = Object.assign(document.createElement('button'), { type: 'button', className: 'chip', textContent: tool });
     b.onclick = () => { filter(tool); $('projects').scrollIntoView(); };
     $('tools').append(b);
@@ -811,7 +805,7 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
       if (next) { next.showModal(); next.scrollTop = keep === true ? +next.dataset.y || 0 : 0; dispatchEvent(new Event('resize')); if (keep !== true) window.projectDots?.(next); if (next.id === 'play') startGame(); }
     }
     const part = /^#(case-|try-)/.test(hash) && $(hash.slice(1));
-    if (part) { if ('open' in part) part.open = true; part.scrollIntoView(); }
+    if (part) { part.scrollIntoView(); }
     if (hash === '#school') { filter('school'); $('projects').scrollIntoView(); }
   };
   const travel = (way, spot, change) => {
@@ -973,6 +967,6 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 }
 </script>
 <script src="track.js?v=eed91f05"></script>
-<script src="buddy.js?v=f47fb3cf"></script>
+<script src="buddy.js?v=e0dd771f"></script>
 </body>
 </html>

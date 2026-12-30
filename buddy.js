@@ -6,7 +6,7 @@
 
   // ---------- where he stands and what he says there ----------
   const HOME = [
-    { at: '.key b', id: 'story', only: '(min-width:1200px) and (min-height:700px)', tip: 'Poke the dots in my name. They always come back.', more: ['760 commits. I felt every one of them.'] },
+    { at: '.key b', id: 'story', only: '(min-width:1200px) and (min-height:700px)', tip: 'Poke the dots in my name. They always come back.', more: ['788 commits. I felt every one of them.'] },
     { at: '.work-head h2', id: 'projects', name: 'Projects', tip: 'Every card opens its own page. The big pink one is live, so start there.', more: ['My first website is at the bottom. Be kind.', 'I counted the cards. Twice. I\'m a professional.'] },
     { at: '.exp-intro h2', id: 'work', name: 'Experience', tip: 'My day job. Open Scribe or Nexus and press the buttons. Nothing breaks. Probably.', more: ['3,389 tests. I know some of them by name.'] },
     { at: '.ai-head h2', id: 'ai', name: 'AI', tip: 'My AI team. The dots in the brain are my real notes, so tap a few.', more: ['They type, I approve. I have the crown for a reason.', 'None of them ask for overtime pay.'] },
@@ -16,6 +16,7 @@
   ];
   const PROJECT = {
     haven: ['nails', 'Gel-X, almond shape. It\'s called research.'], volleyball: ['ball', 'My position? Left side. Of the bench.'], compressor: ['clipplay', 'I tested it on myself first. I used to be taller.'], cis: ['pen', 'Sign here, please. And here. And here.'], office: ['mug', 'I look better at this size.'],
+    lolakad: ['clip', 'I read your ID. Now please check that I read it right.'], clips: ['phone', 'Approve or skip? I\'m waiting. No pressure.'],
     elsewhere: ['lamp', 'Don\'t open the door. Okay, open the door.'], bottle2print: ['bottle', 'It eats bottles. I checked, it doesn\'t eat people.'], notibin: ['trash', 'It tells you when it\'s full. My inbox should try that.'],
     jof: ['scissors', 'Fresh cut. You just can\'t see it under the crown.'], tictactoe: ['xo', 'Try Expert. I\'ll wait.'], lab: ['clip', 'Four labs, one calendar. We survived.'],
     websites: ['shades', 'Yes, I wrote "Keobi the Great". Yes, I\'d do it again.'], site: ['wrench', 'You\'re standing in it.'], scribe: ['phone', 'No signal? No problem. That\'s the whole point.'], nexus: ['check', '3,389 little green lights. Very relaxing.']

@@ -2,7 +2,7 @@
 
 My portfolio: **https://keobiii1.github.io**
 
-It opens with one dot for each commit I made. The dots form my name, then sort themselves into projects. Each project has its own page, most with a case study: the problem, what I built, what went wrong and what I took from it.
+It opens with one dot for each commit I made. The dots form my name, then sort themselves into projects. Each project has its own page, most with the need and what I built, and a label that says if it is live or still in development.
 
 ## Things to try
 
@@ -24,6 +24,7 @@ Plain HTML, CSS and JavaScript. There is no framework, animation library or buil
 | `office.js` | The playable office |
 | `teams.js` | The volleyball demo, with the same team maker code as the real app |
 | `squeeze.js` | The compressor's compare picture and its tile |
+| `clips.js` | The clip pipeline's tile |
 | `buddy.js` | The pixel me beside each heading. Try dragging him |
 | `brain.js` | A map of my notes, exported from my Obsidian vault without the note titles |
 | `track.js`, `back.js` | The side track, and going back to where you were |

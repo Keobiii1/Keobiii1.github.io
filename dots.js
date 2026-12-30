@@ -1,6 +1,7 @@
 // Every dot on the home page is one real commit. Counted on December 22, 2026 from my own repos and the
 // public school ones: no merges, no bot commits, no automatic vault syncs, and only my own commits in team repos.
 // Volleyball (20 commits, two repos) and the compressor (8) were added on December 24, 2026.
+// Lolakad and the clip pipeline were added on December 31, 2026, and the others were counted again.
 // To update: change the numbers below. The page counts everything else from them.
 const COMMITS = {
   websites:  { main: 'web', name: 'My first websites', short: 'First websites', color: ['#d0602b', '#ff935c'], months: { '2023-12': 6, '2024-01': 14 } },
@@ -8,11 +9,13 @@ const COMMITS = {
   jof:       { main: 'php', name: 'Jack of Fades', color: ['#c79400', '#ffd047'], months: { '2025-01': 14, '2025-02': 73 } },
   cis:       { main: 'csharp', name: 'Bank CIS form', color: ['#0b8ba6', '#3fd0ea'], months: { '2026-03': 46, '2026-04': 1 } },
   haven:     { main: 'csharp', name: 'Haven Claws', color: ['#db3f86', '#ff6fae'], months: { '2026-10': 295, '2026-11': 111, '2026-12': 24 } },
-  office:    { main: 'notes', app: 6, name: "Keobi's Office and my-brain", short: 'Office and brain', color: ['#4a5fe0', '#8c9dff'], months: { '2026-10': 85, '2026-11': 24, '2026-12': 18 } },
-  elsewhere: { main: 'python', name: 'The Elsewhere', color: ['#a66200', '#ffb84a'], months: { '2026-11': 1, '2026-12': 1 } },
+  office:    { main: 'notes', app: 8, name: "Keobi's Office and my-brain", short: 'Office and brain', color: ['#4a5fe0', '#8c9dff'], months: { '2026-10': 85, '2026-11': 24, '2026-12': 26 } },
+  elsewhere: { main: 'python', name: 'The Elsewhere', color: ['#a66200', '#ffb84a'], months: { '2026-11': 1, '2026-12': 4 } },
   volleyball: { main: 'web', name: 'Volleyball team maker', short: 'Volleyball', color: ['#99a000', '#dde35a'], months: { '2026-12': 20 } },
   compressor: { main: 'web', name: 'Recording Compressor', short: 'Compressor', color: ['#2d3291', '#b1b5ff'], months: { '2026-12': 8 } },
-  site:      { main: 'web', name: 'This website', color: ['#3c4250', '#d7dbe6'], months: { '2026-12': 17 } }
+  lolakad:   { main: 'csharp', name: 'Lolakad', color: ['#1d5bff', '#7ea6ff'], months: { '2026-12': 5 } },
+  clips:     { main: 'python', name: 'Clip pipeline', color: ['#3f8f2a', '#8fe070'], months: { '2026-12': 1 } },
+  site:      { main: 'web', name: 'This website', color: ['#3c4250', '#d7dbe6'], months: { '2026-12': 28 } }
 };
 // The order and names of the bars in the second scene. `app` above: that many of the project's commits are C#.
 const TOOLS = [['csharp', 'C# and .NET'], ['notes', 'Notes and scripts for my AI agents'], ['php', 'PHP and MySQL'], ['web', 'JavaScript, HTML and CSS'], ['python', 'Python']];
@@ -146,7 +149,7 @@ function story() {
   nodes.sort((a, b) => b.n - a.n);
   for (const o of nodes) {
     o.a = Object.assign(document.createElement('a'), { href: o.href, target: /^http/.test(o.href) ? '_blank' : '', rel: /^http/.test(o.href) ? 'noopener' : '', className: 'node' + (o.n ? '' : ' hollow') });
-    o.a.innerHTML = `<span></span>`; o.a.firstChild.textContent = o.name; o.a.append(Object.assign(document.createElement('small'), { textContent: o.n ? `${o.n} commits` : 'Company code' }));
+    o.a.innerHTML = `<span></span>`; o.a.firstChild.textContent = o.name; o.a.append(Object.assign(document.createElement('small'), { textContent: o.n ? `${o.n} commit${o.n > 1 ? 's' : ''}` : 'Company code' }));
     o.a.style.setProperty('--p', `var(--${o.id},var(--ink))`);
     for (const on of ['pointerenter', 'focus']) o.a.addEventListener(on, () => { dots.only = i => all[i].id === o.id; dots.wake(); });
     for (const off of ['pointerleave', 'blur']) o.a.addEventListener(off, () => { dots.only = null; dots.wake(); });
@@ -234,7 +237,7 @@ function story() {
     if (stage !== 1) return;
     const i = near(...p, phone.matches ? 26 : 20);
     if (i < 0) { hideTip(); dots.only = null; cv.style.cursor = ''; }
-    else { const c = all[i], name = COMMITS[c.id].name; say(`${name}, ${totals[c.id]} commits`, ...p); dots.only = j => all[j].id === c.id; cv.style.cursor = 'pointer'; }
+    else { const c = all[i], name = COMMITS[c.id].name; say(`${name}, ${totals[c.id]} commit${totals[c.id] > 1 ? 's' : ''}`, ...p); dots.only = j => all[j].id === c.id; cv.style.cursor = 'pointer'; }
     dots.wake();
   }
   pin.addEventListener('pointermove', look); pin.addEventListener('pointerdown', look);
