@@ -440,19 +440,5 @@ function brainMap() {
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); dots.size(); birth(); } }, { threshold: .25 }).observe(cv);
 }
 
-// ---------- the relay: one task (a dot) goes through the team ----------
-function relay() {
-  const list = document.getElementById('relay'); if (!list) return;
-  const steps = [...list.children].filter(e => e.tagName === 'LI'), ball = list.querySelector('.ball'), say = document.getElementById('relay-say');
-  const plan = [[0, 'A new task comes in.'], [1, 'I read the plan first.'], [2, 'Approved. Someone writes the code.'], [3, 'A fresh pair of eyes checks it.'], [2, 'Sent back. It happens to all of us.'], [3, 'Checked again.'], [4, 'My turn. I click everything.'], [5, 'Shipped.']];
-  let k = 0, timer = 0, on = false;
-  const put = i => { const box = list.getBoundingClientRect(), last = steps[steps.length - 1].querySelector('i').getBoundingClientRect(), m = i < steps.length ? steps[i].querySelector('i').getBoundingClientRect() : { left: last.left, top: last.top + 0, width: last.width, height: last.height };
-    ball.style.transform = `translate(${m.left - box.left + m.width / 2}px,${m.top - box.top + m.height / 2}px) scale(${i < steps.length ? 1 : 0})`; steps.forEach((s, j) => s.classList.toggle('now', j === i || (i === steps.length && j === steps.length - 1))); };
-  const tick = () => { const [i, text] = plan[k]; put(i); say.textContent = text; k = (k + 1) % plan.length; timer = setTimeout(tick, k === 0 ? 1500 : 2100); };
-  addEventListener('resize', () => { if (on) put(plan[(k + plan.length - 1) % plan.length][0]); });
-  if (calmDots.matches) { put(2); say.textContent = plan[2][1]; on = true; return; }
-  new IntersectionObserver(e => { if (e[0].isIntersecting && !on) { on = true; tick(); } else if (!e[0].isIntersecting && on) { on = false; clearTimeout(timer); } }, { threshold: .3 }).observe(list);
-}
 story();
 brainMap();
-relay();

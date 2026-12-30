@@ -605,5 +605,5 @@ measure(); drawScene();
 // The small map that stays with you while you read
 const mini = el('mini-map'); if (mini) { const k = mini.getContext('2d'); k.drawImage(scene,0,0,mini.width,mini.height); }
 wake();
-window.officeWorld = { walkTo, you, rooms:ROOMS };
+window.officeWorld = { walkTo, you, rooms:ROOMS, spriteFor, LOOKS };
 })();

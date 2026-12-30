@@ -10,6 +10,7 @@ It opens with one dot for each commit I made. The dots form my name, then sort t
 - **Make fair teams:** luck against the real team maker, inside the [volleyball page](https://keobiii1.github.io/#volleyball).
 - **Drag the line:** a screen recording at 27 MB and at 4 MB, side by side, inside the [compressor page](https://keobiii1.github.io/#compressor).
 - **Walk around my office:** a pixel office drawn in code on a canvas.
+- **Approve a plan:** the belt in the AI section stops until you say yes.
 - **Beat Expert** at [Under the Sea TicTacToe](https://keobiii1.github.io/tictactoe/), a 2024 school project by a team of four.
 - **See the old designs:** the first three versions still work, in `versions/`.
 
@@ -24,6 +25,7 @@ Plain HTML, CSS and JavaScript. There is no framework, animation library or buil
 | `office.js` | The playable office |
 | `teams.js` | The volleyball demo, with the same team maker code as the real app |
 | `squeeze.js` | The compressor's compare picture and its tile |
+| `relay.js` | The AI team's conveyor belt. It stops at Approve until you answer |
 | `clips.js` | The clip pipeline's tile |
 | `buddy.js` | The pixel me beside each heading. Try dragging him |
 | `brain.js` | A map of my notes, exported from my Obsidian vault without the note titles |

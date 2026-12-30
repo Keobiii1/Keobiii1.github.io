@@ -9,7 +9,7 @@
     { at: '.key b', id: 'story', only: '(min-width:1200px) and (min-height:700px)', tip: 'Poke the dots in my name. They always come back.', more: ['788 commits. I felt every one of them.'] },
     { at: '.work-head h2', id: 'projects', name: 'Projects', tip: 'Every card opens its own page. The big pink one is live, so start there.', more: ['My first website is at the bottom. Be kind.', 'I counted the cards. Twice. I\'m a professional.'] },
     { at: '.exp-intro h2', id: 'work', name: 'Experience', tip: 'My day job. Open Scribe or Nexus and press the buttons. Nothing breaks. Probably.', more: ['3,389 tests. I know some of them by name.'] },
-    { at: '.ai-head h2', id: 'ai', name: 'AI', tip: 'My AI team. The dots in the brain are my real notes, so tap a few.', more: ['They type, I approve. I have the crown for a reason.', 'None of them ask for overtime pay.'] },
+    { at: '.ai-head h2', id: 'ai', name: 'AI', tip: 'Press Approve. For one minute, you\'re me.', more: ['The dots in the brain are my real notes. Tap a few.', 'They type, I approve. I have the crown for a reason.', 'None of them ask for overtime pay.'] },
     { at: '.walk-in h2', id: 'walk', name: 'Office', tip: 'You can walk around in there. Click the floor or use the arrow keys.', more: ['Yes, that\'s also me at the desk. Don\'t think about it.', 'The arcade works. I checked during work hours.'] },
     { at: '.about h2', id: 'about', name: 'About', tip: 'Tap my photo. The other side is more accurate.', more: ['The suit is real. The height isn\'t.'], flow: '(max-width:900px)' },
     { at: '.contact h2', id: 'contact', name: 'Contact', tip: 'If you\'re hiring, this is my favorite part of the page.', more: ['I\'d shake your hand, but mine is two pixels wide.'], prop: 'sign' }

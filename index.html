@@ -154,18 +154,20 @@ html:not(.js) .story{height:auto}html:not(.js) .pin{position:static;height:auto;
 /* the versions I said no to */
 #site{--wash:var(--bg)}.tries .shot{border-radius:16px;box-shadow:0 0 0 1.5px var(--line)}
 .nopes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);padding:0 clamp(14px,2.4vw,34px);align-items:center}.nopes>span{position:relative;display:block}.nopes img{display:block;width:100%;height:auto;border-radius:10px}.nopes b{position:absolute;left:50%;bottom:-.55em;translate:-50% 0;padding:.35em .8em;border-radius:99px;background:#fff;color:#171625;font:800 clamp(15px,1.5vw,21px)/1.2 var(--head);white-space:nowrap}
-.tries{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;gap:clamp(40px,5vw,72px)}.tries li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(24px,4vw,56px);align-items:center}.tries li:nth-child(even) .shot{order:2}.tries li:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.tries img{display:block;width:100%;height:auto;border-radius:16px}.tries h3{margin:0 0 2px}.tries p{margin:0 0 .8em;max-width:46ch}.tries .when{font-weight:700;color:var(--soft)}.relay-more{margin:14px 0 0;max-width:62ch}
+.tries{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;gap:clamp(40px,5vw,72px)}.tries li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(24px,4vw,56px);align-items:center}.tries li:nth-child(even) .shot{order:2}.tries li:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.tries img{display:block;width:100%;height:auto;border-radius:16px}.tries h3{margin:0 0 2px}.tries p{margin:0 0 .8em;max-width:46ch}.tries .when{font-weight:700;color:var(--soft)}.relay-more{margin:36px 0 0;max-width:62ch}
 /* AI team and brain */
 .ai-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 64px;align-items:end}.ai-head p{margin:0}
-#relay{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-#relay li{position:relative;padding-top:46px}#relay li:not(:last-of-type)::before{content:"";position:absolute;left:34px;right:-14px;top:13px;height:3px;background:radial-gradient(circle,var(--line) 1.5px,transparent 2px) 0 50%/11px 3px repeat-x}
-#relay li i{position:absolute;left:0;top:0;width:28px;height:28px;border:3px solid var(--ink);border-radius:50%;transition:background .3s}
-#relay b{display:block;font:700 23px/1.2 var(--head);letter-spacing:-.02em}#relay em{display:block;margin:4px 0 8px;font-style:normal;font-weight:700;color:var(--p,var(--ink))}#relay span{display:block;color:var(--soft);font-size:16px;line-height:1.5;max-width:26ch}
-#relay li.now b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--haven)}
-.ball{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transition:transform .75s cubic-bezier(.6,-.2,.3,1.3)}.ball::before{content:"";position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#db3f86}
-.relay-say{margin:30px 0 0;font-weight:700;min-height:1.7em}
+.share{display:block;width:100%;height:76px;margin-top:20px}.share-say{font-size:15px;color:var(--soft);margin-top:8px!important}
+.belt{margin-top:clamp(32px,4vw,52px);border-radius:28px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1.5px var(--line)}#line{display:block;width:100%;height:290px}
+.belt-card{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;min-height:92px;padding:16px clamp(18px,2vw,28px)}.belt-card h3{margin:0;font-size:21px}.belt-card p{margin:2px 0 0}
+.belt-card .row{flex:none;flex-wrap:nowrap}.belt-card .btn{transition:opacity .2s,background .2s,scale .15s}.belt-card .btn+.btn{--b:transparent;--c:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.belt-card .btn+.btn:hover{background:var(--ink);color:var(--bg)}
+.belt-card .btn[aria-disabled=true]{opacity:.38;cursor:default;pointer-events:none}.waiting .belt-card .btn:first-child{background:light-dark(#12874d,#3ddc8a);color:light-dark(#fff,#10241a)}
+#relay{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center}
+#relay li{padding:0 12px}#relay b{display:inline-block;font:700 23px/1.25 var(--head);letter-spacing:-.02em;border-bottom:4px solid transparent;transition:border-color .3s}#relay em{display:block;margin:4px 0 6px;font-style:normal;font-weight:700}#relay span{display:block;color:var(--soft);font-size:16px;line-height:1.5}
+#relay li.now b{border-color:var(--haven)}html:not(.js) :is(.belt,.share,.share-say){display:none}
+/* AI brain */
 .brain{position:relative;margin-top:clamp(56px,7vw,96px);border-radius:28px;background:#1b1a2b;color:#f3f2f8;overflow:hidden;--p:#fff}
-.brain{background:light-dark(#1b1a2b,#252239)}html:not(.js) :is(.brain,.relay-say,#skill-say){display:none}
+.brain{background:light-dark(#1b1a2b,#252239)}html:not(.js) :is(.brain,#skill-say){display:none}
 .brain-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:20px 48px;padding:clamp(22px,3vw,40px) clamp(20px,3vw,40px) 0}.brain-top h2{font-size:clamp(28px,3.6vw,46px);margin-bottom:12px}.brain-top p{margin:0;color:#c3c1d6;max-width:62ch}.brain-top p b{color:#fff}
 .brain-mode{display:flex;gap:2px;padding:4px;border-radius:99px;background:#2d2b43}.brain-mode button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:inherit;font:600 15px var(--body);cursor:pointer}.brain-mode button[aria-pressed=true]{background:#fff;color:#1b1a2b}
 .brain-stage{position:relative}#brain-map{display:block;width:100%;height:clamp(420px,42vw,600px);touch-action:pan-y}
@@ -243,7 +245,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
  .clash{grid-template-columns:1fr 1fr;gap:18px 14px}.clash-say{display:contents}.clash-say>*,.clash .clash-say>p{grid-column:1/-1;margin-block:0}.client{order:1}#clash-say{order:2}#clash-reset{order:3;justify-self:start}
  .tries li,.tries li:nth-child(even){grid-template-columns:minmax(0,1fr)}.tries li:nth-child(even) .shot{order:0}
  .walk-in,.about,.exp-intro,.ai-head,.ai-cols{grid-template-columns:minmax(0,1fr)}
- #relay{grid-template-columns:minmax(0,1fr);gap:0}#relay li{padding:0 0 30px 50px}#relay li:not(:last-of-type)::before{left:12px;right:auto;top:36px;bottom:6px;width:3px;height:auto;background:radial-gradient(circle,var(--line) 1.5px,transparent 2px) 50% 0/3px 11px repeat-y}#relay span{max-width:52ch}.relay-say{margin-top:0}
+ #relay{grid-template-columns:minmax(0,1fr);gap:16px;text-align:left}#relay li{padding:0;display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline}#relay em{margin:0}#relay span{grid-column:1/-1}
  .job{grid-template-columns:minmax(0,1fr) auto}.job .when{grid-column:1/-1}.job .what{grid-column:1/-1;grid-row:3}
  .steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;gap:16px;align-items:baseline}
 }
@@ -252,7 +254,8 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
  .menu{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}.menu a{padding:0 11px}.menu a:is([href="#walk"],[href="#about"]){display:none}
  .tile,.grid.few .tile{grid-column:1/-1!important}.tile .pic{aspect-ratio:4/3}
  .tile[data-tags^=school],.grid.few .tile[data-tags^=school]{grid-column:span 6!important}.tile[data-tags^=school] .pic{aspect-ratio:1;border-radius:18px}.tile[data-tags^=school] h3{font-size:17px}.tile[data-tags^=school] .st{margin-top:10px;padding:4px 10px 4px 8px;gap:6px}.tile[data-tags^=school] p{font-size:15px}
- .two,.facts,.shots,.why{grid-template-columns:minmax(0,1fr)}.shots figure+figure{max-width:240px}
+ .two,.facts,.shots,.why{grid-template-columns:minmax(0,1fr)}
+ .belt{margin-inline:-20px;border-radius:0}#line{height:270px}.belt-card{flex-direction:column;align-items:stretch;min-height:176px;justify-content:start}.belt-card>div:first-child{min-height:84px}.belt-card .btn{flex:1;padding:0 12px}.shots figure+figure{max-width:240px}
  .clash{gap:16px 10px}.phone{border-width:6px;border-radius:28px}.bars3{padding:16px 12px 12px}.phone b,.phone .day{padding-inline:12px}.phone b{font-size:18px}.slots{padding:0 12px 16px}.pay{padding:10px 12px 12px}.pay p{min-height:4.2em}
  #teams{margin-inline:-8px}.team h4{flex-wrap:wrap;gap:0 8px;padding:10px;font-size:15px}.team h4 b{font-size:18px}.team ul{padding:2px 10px 6px}.team li{grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;min-height:76px;align-content:center;font-size:15px}.team .pos{grid-column:1/-1;font-size:14px}.team .lv{gap:3px}.team .lv i{width:8px;height:8px}.team em{grid-column:1/-1;justify-self:start;padding:0 7px;font-size:14px}
  .nx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -348,16 +351,19 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 </section>
 
 <section class="wrap" id="ai">
-  <div class="ai-head"><h2>AI types faster. I'm still the boss.</h2><p class="lead">I plan the work, AI agents help write it, and I test it by hand before it ships. They all read the same rules, so I can switch tools without starting over. Of my 430 Haven Claws commits, 229 name an AI as co-author.</p></div>
+  <div class="ai-head"><h2>AI types faster. I'm still the boss.</h2><div><p class="lead">I plan the work, AI agents help write it, and I test it by hand before it ships. They all read the same rules, so I can switch tools without starting over.</p><canvas class="share" id="share" aria-hidden="true"></canvas><p class="share-say">My 430 Haven Claws commits. The 229 pink ones name an AI as co-author.</p></div></div>
+  <div class="belt">
+    <canvas id="line" role="img" aria-label="A pixel-art conveyor belt. A task passes Claude, me, three coding agents, a reviewer and me again. It stops at Approve until you answer."></canvas>
+    <div class="belt-card"><div><h3 id="line-task">Loyalty card</h3><p id="line-say">A new task comes in.</p></div>
+      <div class="row"><button class="btn" type="button" id="line-yes" aria-disabled="true">Approve</button><button class="btn" type="button" id="line-no" aria-disabled="true">Send it back</button></div></div>
+  </div>
   <ol id="relay">
-    <li><i aria-hidden="true"></i><b>Plan</b><em>Claude</em><span>Turns a task into a short plan: what changes and how to test it.</span></li>
-    <li><i aria-hidden="true"></i><b>Approve</b><em>Me</em><span>Nothing starts until I say yes.</span></li>
-    <li><i aria-hidden="true"></i><b>Build</b><em>Claude, Gemini or Codex</em><span>Same rules, same skills. Whoever is free picks it up.</span></li>
-    <li><i aria-hidden="true"></i><b>Review</b><em>A fresh agent</em><span>It never saw the code being written, and it isn't allowed to edit.</span></li>
-    <li><i aria-hidden="true"></i><b>Test</b><em>Me</em><span>I click through everything by hand. Then it ships.</span></li>
-    <div class="ball" aria-hidden="true"></div>
+    <li><b>Plan</b><em>Claude</em><span>Turns a task into a short plan: what changes and how to test it.</span></li>
+    <li><b>Approve</b><em>Me</em><span>Nothing starts until I say yes.</span></li>
+    <li><b>Build</b><em>Claude, Gemini or Codex</em><span>Same rules, same skills. Whoever is free picks it up.</span></li>
+    <li><b>Review</b><em>A fresh agent</em><span>It never saw the code being written, and it isn't allowed to edit.</span></li>
+    <li><b>Test</b><em>Me again</em><span>I click through everything by hand. Then it ships.</span></li>
   </ol>
-  <p class="relay-say" id="relay-say" aria-hidden="true">A new task comes in.</p>
   <p class="relay-more">With a team like this, trying an idea is cheap. This site had four designs in one day, and every one of them still works. <a href="#site">See all four</a></p>
 
   <div class="brain">
@@ -747,11 +753,12 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 
 <script src="brain.js?v=07ef4c31"></script>
 <nav id="track" aria-hidden="true"><i class="line"></i><i class="you"></i><b>Scroll</b></nav>
-<script src="dots.js?v=7fa6aaca"></script>
+<script src="dots.js?v=26c6df9a"></script>
 <script src="teams.js?v=678bd4b2"></script>
 <script src="squeeze.js?v=62e4bdbf"></script>
 <script src="clips.js?v=1f192327"></script>
-<script src="office.js?v=dc5e0c38"></script>
+<script src="office.js?v=85b391a7"></script>
+<script src="relay.js?v=37186739"></script>
 <script>
 {
   const $ = id => document.getElementById(id), root = document.documentElement;
@@ -967,6 +974,6 @@ a[target=_blank]::after{content:"";display:inline-block;flex:none;width:.72em;he
 }
 </script>
 <script src="track.js?v=eed91f05"></script>
-<script src="buddy.js?v=e0dd771f"></script>
+<script src="buddy.js?v=080ba161"></script>
 </body>
 </html>
